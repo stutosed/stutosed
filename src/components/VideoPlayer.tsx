@@ -1285,7 +1285,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 )}
 
                 {/* Video Media Canvas */}
-                {isAbyssUrl && abyssEmbedUrl ? (
+                {abyssEmbedUrl ? (
                   <div
                     className="player-iframe-container"
                     style={{
