@@ -371,7 +371,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Determine media source for <video> element
   const isHrankerHls = isHlsUrl && activeUrl.includes('hranker.com');
-  const videoSourceUrl = isProxyStreamUrl
+  const isDirectHerokuVideo = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
+  const videoSourceUrl = isDirectHerokuVideo
+    ? activeUrl
+    : isProxyStreamUrl
     ? getWorkerProxyUrl(activeUrl, 'stream')
     : isHrankerHls
     ? `/api/v1/hls-proxy?url=${encodeURIComponent(activeUrl)}&provider=hranker`

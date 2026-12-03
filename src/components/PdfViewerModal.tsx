@@ -42,7 +42,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   const viewUrl = resolveDirectMediaUrl(
     activeServer?.downloadUrl || activeServer?.url || item.url || botServer?.downloadUrl || botServer?.url || ''
   );
-  const isArchiveUrl = viewUrl.toLowerCase().includes('archive.org');
+  const isArchiveUrl =
+    viewUrl.toLowerCase().includes('archive.org') ||
+    viewUrl.toLowerCase().includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/watch/');
   const [viewerMode, setViewerMode] = useState<'proxy' | 'google' | 'direct'>(
     isArchiveUrl ? 'direct' : 'proxy'
   );

@@ -17,8 +17,12 @@ export function resolveDirectMediaUrl(rawUrl: string): string {
   if (!rawUrl) return '';
   let url = rawUrl.trim();
 
-  // 1. Preserve publicbotshub.blogspot.com wrappers directly
-  if (url.includes('publicbotshub.blogspot.com') || url.includes('file-stream-bot.html')) {
+  // 1. Preserve publicbotshub.blogspot.com wrappers and live radiant-hill Heroku direct stream URLs
+  if (
+    url.includes('publicbotshub.blogspot.com') ||
+    url.includes('file-stream-bot.html') ||
+    url.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com')
+  ) {
     return url;
   }
 

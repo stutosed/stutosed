@@ -381,23 +381,26 @@ export const CourseModal: React.FC<CourseModalProps> = ({
       return;
     }
     const targetUrl = (item.url || '').toLowerCase();
+    const isRadiantDirect = targetUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
     const isBot =
-      targetUrl.includes('publicbotshub') ||
-      targetUrl.includes('file-stream-bot') ||
-      targetUrl.includes('herokuapp.com') ||
-      targetUrl.includes('t.me') ||
-      item.servers?.some(
-        (s) =>
-          s.url?.toLowerCase().includes('publicbotshub') ||
-          s.url?.toLowerCase().includes('herokuapp.com')
-      );
+      !isRadiantDirect &&
+      (targetUrl.includes('publicbotshub') ||
+        targetUrl.includes('file-stream-bot') ||
+        targetUrl.includes('herokuapp.com') ||
+        targetUrl.includes('t.me') ||
+        item.servers?.some(
+          (s) =>
+            !s.url?.toLowerCase().includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com') &&
+            (s.url?.toLowerCase().includes('publicbotshub') ||
+              s.url?.toLowerCase().includes('herokuapp.com'))
+        ));
     if (isBot) {
       window.open(item.url, '_blank', 'noopener,noreferrer');
       return;
     }
-    if (item.type === 'pdf') {
+    if (item.type === 'pdf' || (isRadiantDirect && item.type === 'external')) {
       const directUrl = item.downloadUrl || item.url;
-      if (directUrl.includes('catbox.moe') || directUrl.toLowerCase().includes('.pdf')) {
+      if (item.type === 'pdf' && (directUrl.includes('catbox.moe') || directUrl.toLowerCase().includes('.pdf'))) {
         window.open(directUrl, '_blank', 'noopener,noreferrer');
         return;
       }
