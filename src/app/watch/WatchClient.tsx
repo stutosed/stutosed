@@ -1570,7 +1570,8 @@ export default function WatchClient() {
                   </button>
                 </div>
               )}
-              {/* TOP OVERLAY (CRWill-style upper-layer toggle for Abyss/Original P2P too) */}
+              {/* TOP OVERLAY (hidden for native-controls direct video) */}
+              {!isDirectHerokuVideo && (
               <div
                 className={`player-top-overlay ${isEmbedMode && !showEmbedUpperBar ? 'is-collapsed' : ''}`}
                 onClick={(e) => e.stopPropagation()}
@@ -1629,6 +1630,7 @@ export default function WatchClient() {
                   )}
                 </div>
               </div>
+              )}
 
               {/* CENTER OVERLAY: Only in custom native video mode */}
               {!isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
@@ -1894,7 +1896,7 @@ export default function WatchClient() {
                     controls={isDirectHerokuVideo}
                     playsInline
                     preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
-                    className="player-native-video"
+                    className={`player-native-video ${isDirectHerokuVideo ? 'is-native-controls' : ''}`}
                     title={currentItem.label}
                   />
 

@@ -1228,6 +1228,11 @@ svg { flex-shrink: 0; }
   pointer-events: none;
 }
 
+.player-native-video.is-native-controls {
+  pointer-events: auto !important;
+  z-index: 15;
+}
+
 .player-iframe-container {
   position: absolute;
   inset: 0;

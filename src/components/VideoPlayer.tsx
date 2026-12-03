@@ -1340,7 +1340,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                       controls={isDirectHerokuVideo}
                       playsInline
                       preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
-                      className="player-native-video"
+                      className={`player-native-video ${isDirectHerokuVideo ? 'is-native-controls' : ''}`}
                       title={currentItem.label}
                     />
 
