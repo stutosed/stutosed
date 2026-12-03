@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation';
 import Hls from 'hls.js';
 import { Course, LectureItem, ServerOption } from '@/types';
+import { ShareModal } from '@/components/ShareModal';
 import { INITIAL_COURSES, getCourseById, loadCourseDetails } from '@/lib/coursesData';
 import { getWorkerProxyUrl, resolveDirectMediaUrl } from '@/lib/proxyConfig';
 import { getLectureTopicDescription } from '@/lib/topicDescriptions';
@@ -1353,12 +1354,20 @@ export default function WatchClient() {
     setIsSaved(next);
   };
 
+  const [isShareOpen, setIsShareOpen] = useState(false);
+
+  const shareUrl = useMemo(() => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams();
+    if (courseInfo.id) params.set('course', courseInfo.id);
+    if (folderParam) params.set('folder', folderParam);
+    if (subjectParam) params.set('subject', subjectParam);
+    params.set('index', String(currentIndex));
+    return `${window.location.origin}/watch?${params.toString()}`;
+  }, [courseInfo.id, folderParam, subjectParam, currentIndex]);
+
   const handleShare = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setCopiedToast(true);
-      setTimeout(() => setCopiedToast(false), 2000);
-    }
+    setIsShareOpen(true);
   };
 
   const handleBackToCourse = () => {
@@ -2367,6 +2376,15 @@ export default function WatchClient() {
         lectureUrl={activeUrl}
         serverName={activeServer?.name}
         theme={theme}
+      />
+
+      {/* YouTube-style Share Lecture Modal */}
+      <ShareModal
+        isOpen={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        shareUrl={shareUrl}
+        title={currentItem.label}
+        courseName={courseInfo.name}
       />
     </div>
   );

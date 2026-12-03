@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import Hls from 'hls.js';
 import { LectureItem, ServerOption } from '@/types';
+import { ShareModal } from '@/components/ShareModal';
 import { LectureThumb } from '@/components/LectureThumb';
 import { getWorkerProxyUrl } from '@/lib/proxyConfig';
 import { getLectureTopicDescription } from '@/lib/topicDescriptions';
@@ -850,13 +851,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     setIsSaved(next);
   };
 
+  const [isShareOpen, setIsShareOpen] = useState(false);
+
+  const shareUrl = useMemo(() => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams();
+    if (courseId) params.set('course', courseId);
+    if (currentItem?.subject) params.set('subject', currentItem.subject);
+    if (currentItem?.folderName) params.set('folder', currentItem.folderName);
+    params.set('index', String(currentIndex));
+    return `${window.location.origin}/watch?${params.toString()}`;
+  }, [courseId, currentItem?.subject, currentItem?.folderName, currentIndex]);
+
   // Share lecture link
   const handleShare = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(`${window.location.origin}/?course=${courseId}&play=${encodeURIComponent(currentItem.url)}`);
-      setCopiedToast(true);
-      setTimeout(() => setCopiedToast(false), 2000);
-    }
+    setIsShareOpen(true);
   };
 
   // Synchronized state refs for keyboard shortcuts (prevents stale closures)
@@ -1833,6 +1842,15 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         lectureTitle={currentItem.label}
         lectureUrl={activeUrl}
         serverName={activeServer?.name}
+      />
+
+      {/* YouTube-style Share Lecture Modal */}
+      <ShareModal
+        isOpen={isShareOpen}
+        onClose={() => setIsShareOpen(false)}
+        shareUrl={shareUrl}
+        title={currentItem.label}
+        courseName={courseName}
       />
     </div>
   );
