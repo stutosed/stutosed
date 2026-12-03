@@ -4,18 +4,11 @@ import React, { useEffect, useState } from 'react';
 import { MessageCircle, ExternalLink, X } from 'lucide-react';
 
 const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l';
-const STORAGE_KEY = 'stutosed_wa_channel_disabled_v1';
 
 export const WhatsAppChannelModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') return;
-    } catch {
-      return;
-    }
-
     const timer = setTimeout(() => {
       setIsOpen(true);
     }, 1500);
@@ -24,13 +17,6 @@ export const WhatsAppChannelModal: React.FC = () => {
   }, []);
 
   const closeForNow = () => {
-    setIsOpen(false);
-  };
-
-  const disableForever = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, '1');
-    } catch {}
     setIsOpen(false);
   };
 
@@ -174,23 +160,6 @@ export const WhatsAppChannelModal: React.FC = () => {
             }}
           >
             Maybe Later
-          </button>
-
-          <button
-            type="button"
-            onClick={disableForever}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-dim, #71717a)',
-              fontSize: '12.5px',
-              fontWeight: 500,
-              padding: '4px 8px',
-              cursor: 'pointer',
-              alignSelf: 'center',
-            }}
-          >
-            Don&apos;t show again
           </button>
         </div>
       </div>

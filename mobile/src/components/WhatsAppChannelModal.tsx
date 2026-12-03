@@ -7,43 +7,25 @@ import {
   StyleSheet,
   Linking,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MessageCircle, ExternalLink, X } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import { radii } from '../theme/spacing';
 
 const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l';
-const STORAGE_KEY = '@stutosed/wa_channel_disabled_v1';
 
 export const WhatsAppChannelModal: React.FC = () => {
   const { colors } = useTheme();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    let timer: ReturnType<typeof setTimeout> | null = null;
+    const timer = setTimeout(() => {
+      setVisible(true);
+    }, 1800);
 
-    AsyncStorage.getItem(STORAGE_KEY)
-      .then((val) => {
-        if (!active || val === '1') return;
-        timer = setTimeout(() => {
-          if (active) setVisible(true);
-        }, 1800);
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-      if (timer) clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, []);
 
   const closeForNow = () => {
-    setVisible(false);
-  };
-
-  const disableForever = () => {
-    AsyncStorage.setItem(STORAGE_KEY, '1').catch(() => {});
     setVisible(false);
   };
 
@@ -110,16 +92,6 @@ export const WhatsAppChannelModal: React.FC = () => {
           >
             <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>
               Maybe Later
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={{ alignItems: 'center', paddingTop: 10, paddingBottom: 2 }}
-            onPress={disableForever}
-            activeOpacity={0.7}
-          >
-            <Text style={{ fontSize: 12.5, color: colors.textDim }}>
-              Don&apos;t show again
             </Text>
           </TouchableOpacity>
         </View>
