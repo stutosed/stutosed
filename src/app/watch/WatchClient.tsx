@@ -479,17 +479,16 @@ export default function WatchClient() {
   const isEarnvidsUrl = activeUrl.includes('morencius.com') || activeUrl.includes('earnvids.');
   const isYouTubeUrl = activeUrl.includes('youtube.com') || activeUrl.includes('youtu.be') || currentItem?.type === 'youtube';
   const isDirectHlsUrl = activeUrl.includes('.m3u8');
-  const isDirectHerokuEmbed = activeUrl.includes(
+  const isDirectHerokuVideo = activeUrl.includes(
     'fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com'
   );
 
   const isProxyStreamUrl =
-    !isDirectHerokuEmbed &&
-    (activeUrl.includes('workers.dev') ||
-      activeUrl.includes('publicbotshub') ||
-      activeUrl.includes('herokuapp.com') ||
-      activeUrl.endsWith('.mp4') ||
-      activeUrl.endsWith('.mkv'));
+    activeUrl.includes('workers.dev') ||
+    activeUrl.includes('publicbotshub') ||
+    activeUrl.includes('herokuapp.com') ||
+    activeUrl.endsWith('.mp4') ||
+    activeUrl.endsWith('.mkv');
 
   const vidmolyCode = isVidmolyUrl ? extractVidmolyCode(activeUrl) : null;
   const earnvidsCode = isEarnvidsUrl ? extractEarnvidsCode(activeUrl) : null;
@@ -524,16 +523,9 @@ export default function WatchClient() {
     return null;
   }, [isStreamP2PUrl, isPendingLecture, activeUrl, currentItem]);
 
-  // Embedded Lecture Mode (Abyss native player, YouTube, StreamP2P & Parmar Toppers /watch/)
+  // Embedded Lecture Mode (Abyss native player, YouTube & StreamP2P)
   const embedUrl = useMemo(() => {
     if (isPendingLecture) return null;
-    if (isDirectHerokuEmbed) {
-      const m = activeUrl.match(/\/(?:dl|watch)\/([a-zA-Z0-9_-]+)/);
-      if (m) {
-        return `https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/watch/${m[1]}`;
-      }
-      return activeUrl;
-    }
     if (isAbyssUrl) {
       if (activeUrl.includes('player.abyssplayer.com')) {
         return activeUrl;
@@ -555,15 +547,15 @@ export default function WatchClient() {
       return activeUrl;
     }
     return null;
-  }, [isPendingLecture, isDirectHerokuEmbed, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
+  }, [isPendingLecture, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(embedUrl);
-  // Abyss, Banking Quant, and Parmar Toppers lectures use the original provider player without
+  // Abyss, Banking Quant, and Parmar Toppers lectures use native/original player without
   // Stutosed's extra player overlay or transparent seek controls.
   const isOriginalP2PMode =
     (courseInfo.id === 'banking-quant-hero' && isStreamP2PUrl) ||
     isAbyssUrl ||
-    isDirectHerokuEmbed;
+    isDirectHerokuVideo;
   const needsApiResolution = !isEmbedMode && !isPendingLecture && (isVidmolyUrl || isEarnvidsUrl);
 
   // Trigger server loading notice whenever lecture or server changes (native video only)
@@ -674,6 +666,8 @@ export default function WatchClient() {
     ? null
     : needsApiResolution
     ? resolvedStreamUrl
+    : isDirectHerokuVideo
+    ? activeUrl
     : isProxyStreamUrl
     ? getWorkerProxyUrl(activeUrl, 'stream')
     : isHrankerHls
@@ -1636,8 +1630,8 @@ export default function WatchClient() {
                 </div>
               </div>
 
-              {/* CENTER OVERLAY: Only in native video mode */}
-              {!isEmbedMode && !isPendingLecture && (
+              {/* CENTER OVERLAY: Only in custom native video mode */}
+              {!isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
                 <div className="player-center-overlay">
                   <button
                     className="player-center-skip-arrow backward"
@@ -1897,8 +1891,9 @@ export default function WatchClient() {
                 <>
                   <video
                     ref={videoRef}
+                    controls={isDirectHerokuVideo}
                     playsInline
-                    preload="auto"
+                    preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
                     className="player-native-video"
                     title={currentItem.label}
                   />
@@ -2015,8 +2010,8 @@ export default function WatchClient() {
                 </>
               )}
 
-              {/* BOTTOM FLOATING OVERLAY: Only in native video mode */}
-              {!isEmbedMode && !isPendingLecture && (
+              {/* BOTTOM FLOATING OVERLAY: Only in custom native video mode */}
+              {!isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
                 <div className="player-bottom-overlay" onClick={(e) => e.stopPropagation()}>
                 {/* Seekbar */}
                 <div

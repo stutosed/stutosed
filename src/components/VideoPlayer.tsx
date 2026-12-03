@@ -289,16 +289,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     currentItem?.type === 'abyss' ||
     activeServer?.type === 'abyss';
 
-  const isDirectHerokuEmbed = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
+  const isDirectHerokuVideo = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
 
   const abyssEmbedUrl = useMemo(() => {
-    if (isDirectHerokuEmbed) {
-      const m = activeUrl.match(/\/(?:dl|watch)\/([a-zA-Z0-9_-]+)/);
-      if (m) {
-        return `https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/watch/${m[1]}`;
-      }
-      return activeUrl;
-    }
     if (!isAbyssUrl) return null;
     if (activeUrl.includes('player.abyssplayer.com')) {
       return activeUrl;
@@ -306,7 +299,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const match = activeUrl.match(/(?:abyss\.to\/|abyssplayer\.com\/|files\/)([a-zA-Z0-9_-]{8,15})/);
     const fileId = match ? match[1] : (currentItem?.id || '');
     return `https://player.abyssplayer.com/${fileId}`;
-  }, [isDirectHerokuEmbed, isAbyssUrl, activeUrl, currentItem]);
+  }, [isAbyssUrl, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(abyssEmbedUrl);
 
@@ -317,12 +310,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   // Direct media streams, mp4 files, Heroku streams
   const isProxyStreamUrl =
-    !isEmbedMode &&
-    (activeUrl.includes('workers.dev') ||
-      activeUrl.includes('publicbotshub') ||
-      activeUrl.includes('herokuapp.com') ||
-      activeUrl.endsWith('.mp4') ||
-      activeUrl.endsWith('.mkv'));
+    activeUrl.includes('workers.dev') ||
+    activeUrl.includes('publicbotshub') ||
+    activeUrl.includes('herokuapp.com') ||
+    activeUrl.endsWith('.mp4') ||
+    activeUrl.endsWith('.mkv');
 
   const needsApiResolution = !isEmbedMode && (isVidmolyUrl || isEarnvidsUrl) && !isHlsUrl;
 
@@ -383,6 +375,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const isHrankerHls = isHlsUrl && activeUrl.includes('hranker.com');
   const videoSourceUrl = isEmbedMode
     ? null
+    : isDirectHerokuVideo
+    ? activeUrl
     : isProxyStreamUrl
     ? getWorkerProxyUrl(activeUrl, 'stream')
     : isHrankerHls
@@ -1201,7 +1195,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 </div>
 
                 {/* 2. CENTER OVERLAY (Frosted Glass Play + Static Skip Arrows) */}
-                {!isEmbedMode && (
+                {!isEmbedMode && !isDirectHerokuVideo && (
                 <div className="player-center-overlay">
                   <button
                     className="player-center-skip-arrow backward"
@@ -1343,8 +1337,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   <>
                     <video
                       ref={videoRef}
+                      controls={isDirectHerokuVideo}
                       playsInline
-                      preload="auto"
+                      preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
                       className="player-native-video"
                       title={currentItem.label}
                     />
@@ -1462,7 +1457,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 )}
 
                 {/* 3. BOTTOM FLOATING OVERLAY (Seekbar, Controls & In-Fullscreen Speed Menu) */}
-                {!isEmbedMode && (
+                {!isEmbedMode && !isDirectHerokuVideo && (
                 <div
                   className="player-bottom-overlay"
                   onClick={(e) => e.stopPropagation()}

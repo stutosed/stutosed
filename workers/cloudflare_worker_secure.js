@@ -13,6 +13,7 @@ const ALLOWED_UPSTREAMS = [
   'streamvaultpro.cc',
   'fs1qydv17g1-161-162e5df28a45.herokuapp.com',
   'fs1enchanted-flower-68930222-873172716e82.herokuapp.com',
+  'fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com',
   'vidmoly.net',
   'vidmoly.me',
   'vidmoly.to',
