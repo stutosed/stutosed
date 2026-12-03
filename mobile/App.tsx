@@ -15,6 +15,7 @@ import { DrawerProvider, useDrawer } from './src/context/DrawerContext';
 import { SidebarDrawer, DRAWER_WIDTH } from './src/components/SidebarDrawer';
 import { PrivacyTermsModal } from './src/components/PrivacyTermsModal';
 import { AppUpdateModal } from './src/components/AppUpdateModal';
+import { WhatsAppChannelModal } from './src/components/WhatsAppChannelModal';
 import { syncRemoteCoursesCatalog } from './src/data/coursesData';
 
 const AppShell: React.FC = () => {
@@ -112,6 +113,7 @@ const AppShell: React.FC = () => {
         onClose={closePrivacyModal}
       />
       <AppUpdateModal />
+      <WhatsAppChannelModal />
     </NavigationContainer>
   );
 };

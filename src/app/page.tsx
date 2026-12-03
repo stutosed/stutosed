@@ -13,6 +13,7 @@ import { AuthModal } from '@/components/AuthModal';
 import { PdfViewerModal } from '@/components/PdfViewerModal';
 import { getAvatarGradient, getInitials } from '@/components/ProfileMenu';
 import { PrivacyTermsModal } from '@/components/PrivacyTermsModal';
+import { WhatsAppChannelModal } from '@/components/WhatsAppChannelModal';
 import { LibraryView } from '@/components/LibraryView';
 import { COURSE_CATEGORIES, getCategoryById } from '@/config/categories';
 import { INITIAL_COURSES, getTotalStats, getCourseById, getCoursesByCategory, loadCourseDetails } from '@/lib/coursesData';
@@ -2753,6 +2754,9 @@ export default function HomePage() {
         initialTab={privacyModalState.tab}
         onClose={() => setPrivacyModalState((prev) => ({ ...prev, isOpen: false }))}
       />
+
+      {/* WhatsApp Channel Join Popup */}
+      <WhatsAppChannelModal />
 
     </div>
   );
