@@ -479,12 +479,17 @@ export default function WatchClient() {
   const isEarnvidsUrl = activeUrl.includes('morencius.com') || activeUrl.includes('earnvids.');
   const isYouTubeUrl = activeUrl.includes('youtube.com') || activeUrl.includes('youtu.be') || currentItem?.type === 'youtube';
   const isDirectHlsUrl = activeUrl.includes('.m3u8');
+  const isDirectHerokuEmbed = activeUrl.includes(
+    'fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com'
+  );
+
   const isProxyStreamUrl =
-    activeUrl.includes('workers.dev') ||
-    activeUrl.includes('publicbotshub') ||
-    activeUrl.includes('herokuapp.com') ||
-    activeUrl.endsWith('.mp4') ||
-    activeUrl.endsWith('.mkv');
+    !isDirectHerokuEmbed &&
+    (activeUrl.includes('workers.dev') ||
+      activeUrl.includes('publicbotshub') ||
+      activeUrl.includes('herokuapp.com') ||
+      activeUrl.endsWith('.mp4') ||
+      activeUrl.endsWith('.mkv'));
 
   const vidmolyCode = isVidmolyUrl ? extractVidmolyCode(activeUrl) : null;
   const earnvidsCode = isEarnvidsUrl ? extractEarnvidsCode(activeUrl) : null;
@@ -519,9 +524,16 @@ export default function WatchClient() {
     return null;
   }, [isStreamP2PUrl, isPendingLecture, activeUrl, currentItem]);
 
-  // Embedded Lecture Mode (Abyss native player, YouTube & StreamP2P)
+  // Embedded Lecture Mode (Abyss native player, YouTube, StreamP2P & Parmar Toppers /watch/)
   const embedUrl = useMemo(() => {
     if (isPendingLecture) return null;
+    if (isDirectHerokuEmbed) {
+      const m = activeUrl.match(/\/(?:dl|watch)\/([a-zA-Z0-9_-]+)/);
+      if (m) {
+        return `https://fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com/watch/${m[1]}`;
+      }
+      return activeUrl;
+    }
     if (isAbyssUrl) {
       if (activeUrl.includes('player.abyssplayer.com')) {
         return activeUrl;
@@ -543,12 +555,15 @@ export default function WatchClient() {
       return activeUrl;
     }
     return null;
-  }, [isPendingLecture, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
+  }, [isPendingLecture, isDirectHerokuEmbed, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(embedUrl);
-  // Abyss and Banking Quant lectures must use the original provider player without
+  // Abyss, Banking Quant, and Parmar Toppers lectures use the original provider player without
   // Stutosed's extra player overlay or transparent seek controls.
-  const isOriginalP2PMode = (courseInfo.id === 'banking-quant-hero' && isStreamP2PUrl) || isAbyssUrl;
+  const isOriginalP2PMode =
+    (courseInfo.id === 'banking-quant-hero' && isStreamP2PUrl) ||
+    isAbyssUrl ||
+    isDirectHerokuEmbed;
   const needsApiResolution = !isEmbedMode && !isPendingLecture && (isVidmolyUrl || isEarnvidsUrl);
 
   // Trigger server loading notice whenever lecture or server changes (native video only)
@@ -1824,6 +1839,7 @@ export default function WatchClient() {
                       cursor: 'default',
                     }}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                    allowFullScreen
                     onLoad={() => {
                       setStreamLoading(false);
                       setLoadingNoticeVisible(false);
