@@ -38,14 +38,18 @@ export const WhatsAppChannelModal: React.FC = () => {
     };
   }, []);
 
-  const dismissForever = () => {
+  const closeForNow = () => {
+    setVisible(false);
+  };
+
+  const disableForever = () => {
     AsyncStorage.setItem(STORAGE_KEY, '1').catch(() => {});
     setVisible(false);
   };
 
   const handleJoin = () => {
     Linking.openURL(WHATSAPP_CHANNEL_URL).catch(() => {});
-    dismissForever();
+    closeForNow();
   };
 
   if (!visible) return null;
@@ -55,7 +59,7 @@ export const WhatsAppChannelModal: React.FC = () => {
       visible={visible}
       transparent
       animationType="fade"
-      onRequestClose={dismissForever}
+      onRequestClose={closeForNow}
     >
       <View style={styles.backdrop}>
         <View
@@ -69,7 +73,7 @@ export const WhatsAppChannelModal: React.FC = () => {
               styles.closeBtn,
               { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
             ]}
-            onPress={dismissForever}
+            onPress={closeForNow}
             activeOpacity={0.8}
           >
             <X size={16} color={colors.textMuted} />
@@ -101,11 +105,21 @@ export const WhatsAppChannelModal: React.FC = () => {
               styles.laterBtn,
               { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
             ]}
-            onPress={dismissForever}
+            onPress={closeForNow}
             activeOpacity={0.8}
           >
             <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>
               Maybe Later
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{ alignItems: 'center', paddingTop: 10, paddingBottom: 2 }}
+            onPress={disableForever}
+            activeOpacity={0.7}
+          >
+            <Text style={{ fontSize: 12.5, color: colors.textDim }}>
+              Don&apos;t show again
             </Text>
           </TouchableOpacity>
         </View>

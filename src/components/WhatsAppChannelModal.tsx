@@ -23,7 +23,11 @@ export const WhatsAppChannelModal: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const dismissForever = () => {
+  const closeForNow = () => {
+    setIsOpen(false);
+  };
+
+  const disableForever = () => {
     try {
       localStorage.setItem(STORAGE_KEY, '1');
     } catch {}
@@ -37,7 +41,7 @@ export const WhatsAppChannelModal: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="wa-channel-title"
-      onClick={dismissForever}
+      onClick={closeForNow}
       style={{
         position: 'fixed',
         inset: 0,
@@ -67,7 +71,7 @@ export const WhatsAppChannelModal: React.FC = () => {
       >
         <button
           type="button"
-          onClick={dismissForever}
+          onClick={closeForNow}
           aria-label="Close"
           style={{
             position: 'absolute',
@@ -133,7 +137,7 @@ export const WhatsAppChannelModal: React.FC = () => {
             href={WHATSAPP_CHANNEL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={dismissForever}
+            onClick={closeForNow}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -156,7 +160,7 @@ export const WhatsAppChannelModal: React.FC = () => {
 
           <button
             type="button"
-            onClick={dismissForever}
+            onClick={closeForNow}
             style={{
               width: '100%',
               padding: '11px 16px',
@@ -170,6 +174,23 @@ export const WhatsAppChannelModal: React.FC = () => {
             }}
           >
             Maybe Later
+          </button>
+
+          <button
+            type="button"
+            onClick={disableForever}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--text-dim, #71717a)',
+              fontSize: '12.5px',
+              fontWeight: 500,
+              padding: '4px 8px',
+              cursor: 'pointer',
+              alignSelf: 'center',
+            }}
+          >
+            Don&apos;t show again
           </button>
         </div>
       </div>
