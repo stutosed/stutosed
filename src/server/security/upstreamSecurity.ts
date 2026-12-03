@@ -12,6 +12,7 @@ const SECURE_HOST_SIGNATURES = [
   'c3ZjZG4tZGwzLndvcmtlcnMuZGV2',
   'ZnMxcXlkdjE3ZzEtMTYxLTE2MmU1ZGYyOGE0NS5oZXJva3VhcHAuY29t',
   'ZnMxZW5jaGFudGVkLWZsb3dlci02ODkzMDIyMi04NzMxNzI3MTZlODIuaGVyb2t1YXBwLmNvbQ==', // fs1enchanted-flower-68930222-873172716e82.herokuapp.com
+  'ZnMxcmFkaWFudC1oaWxsLTc1NDMzNDEwLTJkOGM0NTYxZGNkYi5oZXJva3VhcHAuY29t', // fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com
   'dmlkbW9seS5uZXQ=',
   'dmlkbW9seS5tZQ==',
   'dmlkbW9seS50bw==',

@@ -65,7 +65,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({
   const [activeMediaFilter, setActiveMediaFilter] = useState<'all' | 'videos' | 'pdfs'>('all');
   const [filterSearch, setFilterSearch] = useState<string>('');
   const [isSearchExpanded, setIsSearchExpanded] = useState<boolean>(false);
-  const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [visibleLimit, setVisibleLimit] = useState<number>(40);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
@@ -83,10 +83,10 @@ export const CourseModal: React.FC<CourseModalProps> = ({
     setVisibleLimit(40);
   }, [activeTabId, activeFolderTabId, activeModuleFilter, activeMediaFilter, filterSearch]);
 
-  // Load saved view mode preference (defaults to grid)
+  // Load saved view mode preference (defaults to list)
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('stutosed_lecture_view_mode_v2') as 'list' | 'grid';
+      const saved = localStorage.getItem('stutosed_lecture_view_mode_v3') as 'list' | 'grid';
       if (saved === 'list' || saved === 'grid') setViewMode(saved);
     } catch {}
   }, []);
@@ -94,7 +94,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({
   const handleViewModeChange = (mode: 'list' | 'grid') => {
     setViewMode(mode);
     try {
-      localStorage.setItem('stutosed_lecture_view_mode_v2', mode);
+      localStorage.setItem('stutosed_lecture_view_mode_v3', mode);
     } catch {}
   };
 

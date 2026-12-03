@@ -1050,10 +1050,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   });
                 }}
               >
-                {/* Busy Server Loading Notice Overlay */}
-                {loadingNoticeVisible && (
+                {/* Show status banner only when stream actually errors or times out */}
+                {loadingNoticeVisible && (loadingSeconds > 18 || Boolean(streamError)) && (
                   <div
-                    className={`player-loading-notice-card ${loadingSeconds > 18 || Boolean(streamError) ? 'is-unavailable' : ''}`}
+                    className={`player-loading-notice-card is-unavailable`}
                     role="status"
                     aria-live="polite"
                   >

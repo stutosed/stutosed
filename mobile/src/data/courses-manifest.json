@@ -255,6 +255,23 @@
     }
   },
   {
+    "id": "parmar-toppers",
+    "name": "Parmar Toppers",
+    "subname": "Parmar Toppers Batch • GK, Reasoning, English & Maths",
+    "teacher": "Parmar Sir",
+    "subject": "General Knowledge",
+    "thumb": "/thumbnails/subjects/parmar_academy_gk.svg",
+    "category": "government",
+    "desc": "Complete Parmar Toppers Batch with GK, Reasoning, English, and Maths sections including video lectures, slides, notes, and quizzes.",
+    "isParmar": false,
+    "isPratham": false,
+    "isFolderMode": true,
+    "stats": {
+      "videos": 164,
+      "resources": 497
+    }
+  },
+  {
     "id": "parmar",
     "name": "Parmar Academy GK",
     "subname": "Parmar 4.0 GK • General Awareness & GS",

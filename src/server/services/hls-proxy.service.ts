@@ -125,6 +125,9 @@ export async function proxyHlsRequest(
     'Sec-Fetch-Mode': 'cors',
     'Sec-Fetch-Site': 'cross-site',
   };
+  if (isVidmoly) {
+    upstreamHeaders['X-Api-Key'] = '6291329n0dmrkj5rpzyd50';
+  }
   if (clientRange) {
     upstreamHeaders['Range'] = clientRange;
   }

@@ -84,6 +84,7 @@ const COURSE_MODULES: Record<string, () => Promise<{ default: Course }>> = {
   'maths-spl-b42': () => import('./courses/maths-spl-b42.json') as any,
   'maths-spl-b43': () => import('./courses/maths-spl-b43.json') as any,
   'maths-spl38': () => import('./courses/maths-spl38.json') as any,
+  'parmar-toppers': () => import('./courses/parmar-toppers.json') as any,
   'parmar-gk-3-0': () => import('./courses/parmar-gk-3-0.json') as any,
   'parmar': () => import('./courses/parmar.json') as any,
   'pratham': () => import('./courses/pratham.json') as any,

@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -30,17 +30,14 @@ import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { API_BASE_URL } from '../lib/config';
 import { loadCourseDetails } from '../data/coursesData';
 import { resolveMobileMedia, fetchResolvedStreamUrl, getWorkerProxyUrl } from '../lib/streamResolver';
-import { LiquidGlassVideoPlayer } from '../components/LiquidGlassVideoPlayer';
+import { VideoView, useVideoPlayer } from 'expo-video';
 import { LectureRow } from '../components/LectureRow';
 import { spacing, radii } from '../theme/spacing';
 import {
   ArrowLeft,
   RefreshCw,
-  CheckCircle2,
   Maximize2,
   Minimize2,
-  SlidersHorizontal,
-  X,
   FileText,
   Bookmark,
   BookmarkCheck,
@@ -105,10 +102,8 @@ export const WatchScreen: React.FC = () => {
   const { width, height } = useWindowDimensions();
   const { colors } = useTheme();
   const {
-    watchedMap,
     bookmarks,
     savedVideos,
-    toggleLectureWatched,
     markLectureWatched,
     recordCourseMemory,
     toggleCourseBookmark,
@@ -182,23 +177,21 @@ export const WatchScreen: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [webViewKey, setWebViewKey] = useState(0);
   const [isManualFullscreen, setIsManualFullscreen] = useState(false);
-  const [showUpperOverlay, setShowUpperOverlay] = useState(false);
+  const webViewRef = useRef<React.ComponentRef<typeof WebView>>(null);
+  const [webViewSpeed, setWebViewSpeed] = useState<number>(1);
   const [apiStreamUrl, setApiStreamUrl] = useState<string | null>(null);
   const [nativeFallbackToWebView, setNativeFallbackToWebView] = useState(false);
   const [embedFallbackToInlineHtml, setEmbedFallbackToInlineHtml] = useState(false);
-  const [playerEngine, setPlayerEngine] = useState<'edge' | 'html5' | 'chrome'>('edge');
   const [pdfLoadError, setPdfLoadError] = useState(false);
 
-  const webViewUserAgent = useMemo(() => {
-    if (playerEngine === 'html5') {
-      return 'Mozilla/5.0 (Linux; U; Android 13; en-US; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.0.0 UCBrowser/15.0.0.1306 Mobile Safari/537.36';
-    }
-    if (playerEngine === 'chrome') {
-      return 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
-    }
-    // EdgA bypasses Abyss broken ServiceWorker (/sw.import.v3.js) and serves direct mp4_native streams to JWPlayer
-    return 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 EdgA/126.0.0.0';
-  }, [playerEngine]);
+  // Native video player (expo-video) for direct HLS/MP4 streams
+  const videoPlayer = useVideoPlayer('', (p) => {
+    p.loop = false;
+  });
+
+  // EdgA bypasses Abyss broken ServiceWorker (/sw.import.v3.js) and serves direct mp4_native streams to JWPlayer
+  const webViewUserAgent =
+    'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 EdgA/126.0.0.0';
 
   const { refreshControl } = usePullToRefresh(() => {
     setPdfLoadError(false);
@@ -211,16 +204,35 @@ export const WatchScreen: React.FC = () => {
   const isExpandedPlayer = isLandscape || isManualFullscreen;
 
   const servers: ServerOption[] = useMemo(() => {
-    if (!lecture.servers || lecture.servers.length === 0) return [];
     const seen = new Set<string>();
     const out: ServerOption[] = [];
-    for (const s of lecture.servers) {
+    const baseServers: ServerOption[] =
+      lecture.servers && lecture.servers.length > 0
+        ? lecture.servers
+        : lecture.url
+        ? [{ name: 'Server 1 (Abyss)', url: lecture.url }]
+        : [];
+
+    for (const s of baseServers) {
       const k = s.url?.trim().toLowerCase();
       if (k && !seen.has(k)) {
         seen.add(k);
-        out.push(s);
+        out.push({
+          ...s,
+          name:
+            !s.name || s.name.toLowerCase() === 'abyss server'
+              ? 'Server 1 (Abyss)'
+              : s.name,
+        });
       }
     }
+
+    const botUrl = lecture.streamBotUrl?.trim();
+    if (botUrl && !seen.has(botUrl.toLowerCase())) {
+      seen.add(botUrl.toLowerCase());
+      out.push({ name: 'Server 2 (Bot)', url: botUrl, type: 'external' });
+    }
+
     return out;
   }, [lecture]);
 
@@ -245,6 +257,11 @@ export const WatchScreen: React.FC = () => {
     setApiStreamUrl(null);
 
     if (!mediaConfig.needsApiResolution || !mediaConfig.provider || !mediaConfig.code) {
+      // Not API-resolved: feed direct URL straight into videoPlayer if native mode
+      if (mediaConfig.mode === 'native-video' && mediaConfig.resolvedUrl) {
+        videoPlayer.replace({ uri: mediaConfig.resolvedUrl });
+        videoPlayer.play();
+      }
       return;
     }
 
@@ -254,6 +271,8 @@ export const WatchScreen: React.FC = () => {
       .then((url) => {
         if (url) {
           setApiStreamUrl(url);
+          videoPlayer.replace({ uri: url });
+          videoPlayer.play();
         } else {
           setNativeFallbackToWebView(true);
         }
@@ -267,6 +286,7 @@ export const WatchScreen: React.FC = () => {
       });
 
     return () => controller.abort();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mediaConfig]);
 
   const exitLandscapeFullscreen = useCallback(async () => {
@@ -309,14 +329,6 @@ export const WatchScreen: React.FC = () => {
     mediaConfig.rawUrl ||
     lecture.id ||
     '';
-  const isWatched = [
-    watchKey,
-    mediaConfig.rawUrl,
-    lecture.url,
-    lecture.links?.url,
-    ...(lecture.servers?.map((s) => s.url) || []),
-    lecture.id,
-  ].some((k) => Boolean(k && watchedMap[k]));
 
   const isBookmarked = Boolean(courseId && bookmarks.includes(courseId));
   const isSaved = savedVideos.some(
@@ -534,20 +546,6 @@ export const WatchScreen: React.FC = () => {
               {courseTitle}
             </Text>
           </View>
-
-          <TouchableOpacity
-            style={[
-              styles.pdfHeaderIconBtn,
-              {
-                backgroundColor: isWatched ? `${colors.green}18` : colors.bgCardSubtle,
-                borderColor: isWatched ? colors.green : colors.borderSubtle,
-              },
-            ]}
-            onPress={() => toggleLectureWatched(courseId, watchKey)}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <CheckCircle2 size={16} color={isWatched ? colors.green : colors.textMuted} />
-          </TouchableOpacity>
 
           <TouchableOpacity
             style={[
@@ -825,37 +823,21 @@ export const WatchScreen: React.FC = () => {
       {/* Player Container */}
       <View style={[styles.playerContainer, playerBoxStyle]}>
         {isNativeVideoActive && finalNativeStreamUrl ? (
-          <LiquidGlassVideoPlayer
+          <VideoView
             key={`${finalNativeStreamUrl}-${selectedServerIdx}-${currentIdx}`}
-            sourceUrl={finalNativeStreamUrl}
-            title={lecture.label}
-            isFullscreen={isExpandedPlayer}
-            onToggleFullscreen={toggleManualFullscreen}
-            onPlaybackError={() => {
-              setNativeFallbackToWebView(true);
-              setLoading(true);
-            }}
+            player={videoPlayer}
+            style={styles.webView}
+            allowsPictureInPicture
+            contentFit="contain"
+            nativeControls
           />
         ) : mediaConfig.needsApiResolution && !nativeFallbackToWebView ? (
-          <View style={styles.loadingOverlay}>
-            <ActivityIndicator size="large" color={colors.accent} />
-            <Text style={[styles.loadingText, { color: colors.textMuted }]}>
-              Preparing Stream...
-            </Text>
-          </View>
+          <View style={styles.webView} />
         ) : (
           <>
-            {loading && (
-              <View style={styles.loadingOverlay}>
-                <ActivityIndicator size="large" color={colors.accent} />
-                <Text style={[styles.loadingText, { color: colors.textMuted }]}>
-                  Connecting to High-Speed Stream...
-                </Text>
-              </View>
-            )}
-
             <WebView
-              key={`${webViewKey}-${selectedServerIdx}-${currentIdx}-${playerEngine}-${embedFallbackToInlineHtml ? 'html' : 'url'}`}
+              ref={webViewRef}
+              key={`${webViewKey}-${selectedServerIdx}-${currentIdx}-${embedFallbackToInlineHtml ? 'html' : 'url'}`}
               source={webViewSource}
               style={styles.webView}
               userAgent={webViewUserAgent}
@@ -884,103 +866,23 @@ export const WatchScreen: React.FC = () => {
               setSupportMultipleWindows={false}
             />
 
-            {/* CRWill-style Upper-Layer Toggle Overlay */}
-            <View style={styles.upperLayerWrap} pointerEvents="box-none">
-              {showUpperOverlay ? (
+            {isManualFullscreen && (
+              <TouchableOpacity
+                style={styles.exitFsPillWrap}
+                onPress={exitLandscapeFullscreen}
+                activeOpacity={0.82}
+              >
                 <BlurView
-                  intensity={48}
+                  intensity={52}
                   tint="dark"
                   blurMethod="dimezisBlurViewSdk31Plus"
-                  style={styles.upperBarExpanded}
+                  style={styles.exitFsPill}
                 >
-                  <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text style={styles.upperCourseText} numberOfLines={1}>
-                      {courseTitle}
-                    </Text>
-                    <Text style={styles.upperTitleText} numberOfLines={1}>
-                      {lecture.label}
-                    </Text>
-                  </View>
-
-                  <View style={styles.upperActions}>
-                    <TouchableOpacity
-                      style={styles.upperIconBtn}
-                      onPress={() => {
-                        setLoading(true);
-                        setWebViewKey((k) => k + 1);
-                      }}
-                    >
-                      <RefreshCw size={13} color="#ffffff" />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={[
-                        styles.upperIconBtn,
-                        isWatched && {
-                          backgroundColor: 'rgba(34, 197, 94, 0.25)',
-                          borderColor: 'rgba(34, 197, 94, 0.55)',
-                        },
-                      ]}
-                      onPress={() => toggleLectureWatched(courseId, watchKey)}
-                    >
-                      <CheckCircle2 size={13} color={isWatched ? '#4ade80' : '#ffffff'} />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={styles.upperIconBtn}
-                      onPress={toggleManualFullscreen}
-                    >
-                      {isExpandedPlayer ? (
-                        <Minimize2 size={13} color="#ffffff" />
-                      ) : (
-                        <Maximize2 size={13} color="#ffffff" />
-                      )}
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={styles.upperIconBtn}
-                      onPress={() => setShowUpperOverlay(false)}
-                    >
-                      <X size={13} color="#ffffff" />
-                    </TouchableOpacity>
-                  </View>
+                  <Minimize2 size={14} color="#ffffff" />
+                  <Text style={styles.exitFsText}>Exit Fullscreen</Text>
                 </BlurView>
-              ) : (
-                <View style={styles.upperCollapsedRow} pointerEvents="box-none">
-                  <TouchableOpacity
-                    onPress={() => setShowUpperOverlay(true)}
-                    activeOpacity={0.8}
-                  >
-                    <BlurView
-                      intensity={48}
-                      tint="dark"
-                      blurMethod="dimezisBlurViewSdk31Plus"
-                      style={styles.upperTogglePill}
-                    >
-                      <SlidersHorizontal size={12} color="#ffffff" />
-                      <Text style={styles.upperToggleText}>Controls</Text>
-                    </BlurView>
-                  </TouchableOpacity>
-
-                  {isManualFullscreen && (
-                    <TouchableOpacity
-                      onPress={exitLandscapeFullscreen}
-                      activeOpacity={0.8}
-                    >
-                      <BlurView
-                        intensity={48}
-                        tint="dark"
-                        blurMethod="dimezisBlurViewSdk31Plus"
-                        style={styles.upperTogglePill}
-                      >
-                        <Minimize2 size={12} color="#ffffff" />
-                        <Text style={styles.upperToggleText}>Exit</Text>
-                      </BlurView>
-                    </TouchableOpacity>
-                  )}
-                </View>
-              )}
-            </View>
+              </TouchableOpacity>
+            )}
           </>
         )}
 
@@ -1057,20 +959,51 @@ export const WatchScreen: React.FC = () => {
 
             <Text style={[styles.cardLectureLabel, { color: colors.text }]}>{lecture.label}</Text>
 
-              {/* Engine Switcher for Abyss Embed (Edge Native / HTML5 Direct / Chrome) */}
-              {mediaConfig.mode === 'abyss' && (
+              {/* Server Switcher Pills (Server 1 Abyss / Server 2 Bot) */}
+              {servers.length > 1 && (
                 <View style={styles.serverRow}>
-                  {(
-                    [
-                      { key: 'edge' as const, label: 'Direct MP4 (Edge)' },
-                      { key: 'html5' as const, label: 'HTML5 Video' },
-                      { key: 'chrome' as const, label: 'Standard Stream' },
-                    ] as const
-                  ).map(({ key, label }) => {
-                    const active = playerEngine === key;
+                  {servers.map((srv, idx) => {
+                    const active = idx === selectedServerIdx;
                     return (
                       <TouchableOpacity
-                        key={key}
+                        key={`${srv.url}-${idx}`}
+                        style={[
+                          styles.serverPill,
+                          {
+                            backgroundColor: active ? colors.accent : colors.bgCardSubtle,
+                            borderColor: active ? colors.accent : colors.border,
+                          },
+                        ]}
+                        onPress={() => {
+                          setSelectedServerIdx(idx);
+                          setWebViewSpeed(1);
+                          setLoading(true);
+                          setWebViewKey((k) => k + 1);
+                        }}
+                        activeOpacity={0.8}
+                      >
+                        <Text
+                          style={[
+                            styles.serverPillText,
+                            { color: active ? '#ffffff' : colors.textMuted },
+                          ]}
+                        >
+                          {srv.name || `Server ${idx + 1}`}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              )}
+
+              {/* Speed Controls for WebView Player (Vidmoly fallback / Bot) without overlaying player */}
+              {(mediaConfig.mode === 'webview' || nativeFallbackToWebView) && (
+                <View style={styles.serverRow}>
+                  {[1, 1.25, 1.5, 2].map((spd) => {
+                    const active = webViewSpeed === spd;
+                    return (
+                      <TouchableOpacity
+                        key={`spd-${spd}`}
                         style={[
                           styles.serverPill,
                           {
@@ -1079,9 +1012,16 @@ export const WatchScreen: React.FC = () => {
                           },
                         ]}
                         onPress={() => {
-                          setPlayerEngine(key);
-                          setLoading(true);
-                          setWebViewKey((k) => k + 1);
+                          setWebViewSpeed(spd);
+                          webViewRef.current?.injectJavaScript(`
+                            (function(){
+                              try {
+                                document.querySelectorAll('video').forEach(function(v){ v.playbackRate = ${spd}; });
+                                if (typeof jwplayer === 'function' && jwplayer().setPlaybackRate) { jwplayer().setPlaybackRate(${spd}); }
+                              } catch(e) {}
+                            })();
+                            true;
+                          `);
                         }}
                         activeOpacity={0.8}
                       >
@@ -1091,48 +1031,13 @@ export const WatchScreen: React.FC = () => {
                             { color: active ? colors.accent : colors.textMuted },
                           ]}
                         >
-                          {label}
+                          {spd}x
                         </Text>
                       </TouchableOpacity>
                     );
                   })}
                 </View>
               )}
-
-              {/* Server Switcher Pills when multiple servers exist */}
-              {servers.length > 1 && (
-              <View style={styles.serverRow}>
-                {servers.map((srv, idx) => {
-                  const active = idx === selectedServerIdx;
-                  return (
-                    <TouchableOpacity
-                      key={`${srv.url}-${idx}`}
-                      style={[
-                        styles.serverPill,
-                        {
-                          backgroundColor: active ? colors.accent : colors.bgCardSubtle,
-                          borderColor: active ? colors.accent : colors.border,
-                        },
-                      ]}
-                      onPress={() => {
-                        setSelectedServerIdx(idx);
-                        setLoading(true);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <Text
-                        style={[
-                          styles.serverPillText,
-                          { color: active ? '#ffffff' : colors.textMuted },
-                        ]}
-                      >
-                        {srv.name || `Server ${idx + 1}`}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
-            )}
 
             {/* Web-Matching Action Buttons Dock */}
             <View style={styles.actionDock}>
@@ -1187,28 +1092,6 @@ export const WatchScreen: React.FC = () => {
                   ]}
                 >
                   {isSaved ? 'Saved' : 'Save Video'}
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.actionBtn,
-                  {
-                    backgroundColor: isWatched ? `${colors.green}18` : colors.bgCardSubtle,
-                    borderColor: isWatched ? colors.green : colors.border,
-                  },
-                ]}
-                onPress={() => toggleLectureWatched(courseId, watchKey)}
-                activeOpacity={0.8}
-              >
-                <CheckCircle2 size={15} color={isWatched ? colors.green : colors.textDim} />
-                <Text
-                  style={[
-                    styles.actionBtnText,
-                    { color: isWatched ? colors.green : colors.text },
-                  ]}
-                >
-                  {isWatched ? 'Watched' : 'Mark Watched'}
                 </Text>
               </TouchableOpacity>
 
@@ -1308,15 +1191,6 @@ export const WatchScreen: React.FC = () => {
               <View style={styles.playlistItems}>
                 {playlist.map((item, idx) => {
                   const isCurrent = idx === currentIdx;
-                  const itemKey =
-                    item.url || item.links?.url || item.servers?.[0]?.url || item.id || '';
-                  const itemWatched = [
-                    itemKey,
-                    item.url,
-                    item.links?.url,
-                    ...(item.servers?.map((s) => s.url) || []),
-                    item.id,
-                  ].some((k) => Boolean(k && watchedMap[k]));
 
                   return (
                     <View
@@ -1333,10 +1207,9 @@ export const WatchScreen: React.FC = () => {
                       <LectureRow
                         item={item}
                         index={idx}
-                        isWatched={itemWatched}
+                        isWatched={false}
                         variant="list"
                         onPress={() => handleSelectPlaylistLecture(idx)}
-                        onToggleWatched={() => toggleLectureWatched(courseId, itemKey)}
                       />
                     </View>
                   );

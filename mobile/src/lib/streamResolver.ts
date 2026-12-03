@@ -18,6 +18,9 @@ function resolveDirectMediaUrl(rawUrl: string): string {
   if (url.includes('publicbotshub.blogspot.com') || url.includes('file-stream-bot.html')) {
     return url;
   }
+  if (url.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com')) {
+    return url;
+  }
   if (url.includes('herokuapp.com')) {
     const idMatch = url.match(/\/dl\/([a-zA-Z0-9_-]+)/);
     if (idMatch) {
@@ -119,15 +122,33 @@ export function resolveMobileMedia(
     };
   }
 
+  // 2b. PublicBotsHub File Stream Bot (hardcoded in-app WebView player in mobile app)
+  if (lowerUrl.includes('publicbotshub') || lowerUrl.includes('file-stream-bot.html')) {
+    return {
+      mode: 'webview',
+      rawUrl,
+      resolvedUrl: rawUrl,
+      needsApiResolution: false,
+    };
+  }
+
   // 4. Direct Native Video Streams (HLS .m3u8, MP4, MKV, Worker Proxy, Vidmoly, Earnvids)
   const isHls = lowerUrl.includes('.m3u8') || lecture.type === 'hls';
   const isProxyStream =
     lowerUrl.includes('workers.dev') ||
-    lowerUrl.includes('publicbotshub') ||
     lowerUrl.includes('herokuapp.com') ||
     lowerUrl.endsWith('.mp4') ||
     lowerUrl.endsWith('.mkv') ||
     lowerUrl.endsWith('.webm');
+
+  if (lowerUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com')) {
+    return {
+      mode: 'native-video',
+      rawUrl,
+      resolvedUrl: rawUrl,
+      needsApiResolution: false,
+    };
+  }
 
   if (isProxyStream) {
     return {

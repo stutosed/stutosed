@@ -66,7 +66,10 @@ export const LiquidGlassVideoPlayer: React.FC<LiquidGlassVideoPlayerProps> = ({
   const [muted, setMuted] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(0);
   const [controlsVisible, setControlsVisible] = useState(true);
+  const seekTouchRef = useRef<React.ComponentRef<typeof View>>(null);
   const trackWidthRef = useRef(1);
+  const trackPageXRef = useRef(0);
+  const isSeekingRef = useRef(false);
   const durationRef = useRef(0);
   durationRef.current = duration;
 
@@ -110,7 +113,9 @@ export const LiquidGlassVideoPlayer: React.FC<LiquidGlassVideoPlayerProps> = ({
   });
 
   useEventListener(player, 'timeUpdate', (payload) => {
-    setCurrentTime(payload.currentTime);
+    if (!isSeekingRef.current) {
+      setCurrentTime(payload.currentTime);
+    }
     setBufferedTime(payload.bufferedPosition);
     if (player.duration > 0) {
       setDuration(player.duration);
@@ -247,22 +252,33 @@ export const LiquidGlassVideoPlayer: React.FC<LiquidGlassVideoPlayerProps> = ({
     scheduleHideControls();
   };
 
+  const measureSeekTrack = useCallback(() => {
+    seekTouchRef.current?.measureInWindow((x: number, _y: number, w: number) => {
+      if (Number.isFinite(x)) trackPageXRef.current = x;
+      if (w > 0) trackWidthRef.current = w;
+    });
+  }, []);
+
   const handleTrackLayout = (e: LayoutChangeEvent) => {
     const w = e.nativeEvent.layout.width;
     if (w > 0) {
       trackWidthRef.current = w;
     }
+    measureSeekTrack();
   };
 
-  const seekToX = useCallback(
-    (x: number) => {
+  const seekToPageX = useCallback(
+    (pageX: number, commitToPlayer: boolean) => {
       const dur = durationRef.current;
       const w = trackWidthRef.current;
       if (dur <= 0 || w <= 0) return;
-      const ratio = Math.max(0, Math.min(1, x / w));
+      const relX = pageX - trackPageXRef.current;
+      const ratio = Math.max(0, Math.min(1, relX / w));
       const target = ratio * dur;
-      player.currentTime = target;
       setCurrentTime(target);
+      if (commitToPlayer) {
+        player.currentTime = target;
+      }
     },
     [player]
   );
@@ -271,14 +287,28 @@ export const LiquidGlassVideoPlayer: React.FC<LiquidGlassVideoPlayerProps> = ({
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt) => {
-        seekToX(evt.nativeEvent.locationX);
+        isSeekingRef.current = true;
+        const pageX = evt.nativeEvent.pageX;
+        seekTouchRef.current?.measureInWindow((x: number, _y: number, w: number) => {
+          if (Number.isFinite(x)) trackPageXRef.current = x;
+          if (w > 0) trackWidthRef.current = w;
+          seekToPageX(pageX, true);
+        });
       },
-      onPanResponderMove: (evt) => {
-        seekToX(evt.nativeEvent.locationX);
+      onPanResponderMove: (evt, gestureState) => {
+        const pageX = gestureState.moveX > 0 ? gestureState.moveX : evt.nativeEvent.pageX;
+        seekToPageX(pageX, false);
       },
-      onPanResponderRelease: () => {
+      onPanResponderRelease: (evt, gestureState) => {
+        const pageX = gestureState.moveX > 0 ? gestureState.moveX : evt.nativeEvent.pageX;
+        seekToPageX(pageX, true);
+        isSeekingRef.current = false;
         scheduleHideControls();
+      },
+      onPanResponderTerminate: () => {
+        isSeekingRef.current = false;
       },
     })
   ).current;
@@ -410,19 +440,21 @@ export const LiquidGlassVideoPlayer: React.FC<LiquidGlassVideoPlayerProps> = ({
         >
           {/* Seekbar */}
           <View
+            ref={seekTouchRef}
             style={styles.seekTouchArea}
             onLayout={handleTrackLayout}
             {...seekPanResponder.panHandlers}
           >
-            <View style={styles.seekTrack}>
-              <View style={[styles.seekBuffered, { width: `${bufferedPct}%` }]} />
+            <View style={styles.seekTrack} pointerEvents="none">
+              <View style={[styles.seekBuffered, { width: `${bufferedPct}%` }]} pointerEvents="none" />
               <View
+                pointerEvents="none"
                 style={[
                   styles.seekPlayed,
                   { width: `${playedPct}%`, backgroundColor: colors.accent },
                 ]}
               />
-              <View style={[styles.seekThumb, { left: `${playedPct}%` }]} />
+              <View style={[styles.seekThumb, { left: `${playedPct}%` }]} pointerEvents="none" />
             </View>
           </View>
 
