@@ -13,7 +13,7 @@
 
 <br/>
 
-[![Launch Portal](https://img.shields.io/badge/🌐%20Live%20Portal-stutosed.7atva.workers.dev-F38020?style=for-the-badge&logoColor=white)](https://stutosed.7atva.workers.dev/)
+[![Launch Portal](https://img.shields.io/badge/🌐%20Live%20Portal-web.stutosed.workers.dev-F38020?style=for-the-badge&logoColor=white)](https://web.stutosed.workers.dev/)
 [![GitHub Repo](https://img.shields.io/badge/Source-stutosed%2Fstutosed-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/stutosed/stutosed)
 
 <br/>
@@ -21,7 +21,6 @@
 [![Next.js](https://img.shields.io/badge/Next.js-15.1_App_Router-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers_Edge-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict_Mode-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Streaming](https://img.shields.io/badge/Streaming-Abyss_%26_HLS-6366f1?style=flat-square&logo=vlc&logoColor=white)](https://abyss.to)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS_4.0-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=flat-square)](LICENSE)
 
@@ -39,7 +38,7 @@
 
 **stutosed** is an ad-free, open-access academic learning platform built to deliver university engineering curricula and premier government exam series directly to students with zero friction, paywalls, or algorithm clutter.
 
-Running entirely at the Edge via **Cloudflare Workers** and powered by **Abyss Cloud Streaming**, stutosed organizes thousands of structured video lectures, handwritten notes, and topic-wise practice modules into streamlined hubs for:
+Running entirely at the Edge via **Cloudflare Workers** and powered by **High-Speed Cloud Streaming**, stutosed organizes thousands of structured video lectures, handwritten notes, and topic-wise practice modules into streamlined hubs for:
 - 🏛️ **Bihar Engineering University (BEU) B.Tech**: All branches across all academic semesters.
 - 🎯 **Government Competitive Exams**: Comprehensive SSC CGL, CHSL, Parmar GK, Quantitative Aptitude, English, and Reasoning batches.
 - ⚙️ **GATE Engineering**: Dedicated subject tracks including Made Easy Signal & System 36-lecture master series.
@@ -50,7 +49,7 @@ Running entirely at the Edge via **Cloudflare Workers** and powered by **Abyss C
 
 | | Capability | Description |
 |---|---|---|
-| 🎬 | **Abyss Cloud Video Engine** | High-definition, buffer-free video lectures with native iframe streaming and HTTP Range support (`bytes=0-`) |
+| 🎬 | **Cloud Video Engine** | High-definition, buffer-free video lectures with adaptive streaming and HTTP Range support (`bytes=0-`) |
 | 📑 | **Lossless Vector PDF Reader** | Crystal-clear in-browser PDF notes previewer with native typography, full-screen reading & single-click downloads |
 | 🌐 | **Zero-Egress Edge Proxy** | Cloudflare Worker media proxies routing high-volume video and PDF traffic with 0 egress bandwidth limits |
 | 📊 | **Study Dashboard & Resume Memory** | Instant last-played lecture resume tracking and watch completion memory stored securely in local browser storage |
@@ -92,9 +91,9 @@ stutosed
 
 ## ⚡ Core Engineering Breakdown
 
-### 1. Abyss Cloud Video Streaming Pipeline
-- **Abyss Native Player**: High-definition video playback hosted on resilient cloud infrastructure with HTTP Range support (`bytes=0-`).
-- **HLS Segment Bridge**: Adaptive bitrate playback via `hls.js` ensuring smooth playback on low-bandwidth mobile networks.
+### 1. Cloud Video Streaming Pipeline
+- **Native Cloud Player**: High-definition video playback hosted on resilient cloud infrastructure with HTTP Range support (`bytes=0-`).
+- **Adaptive Bitrate Playback**: Smooth playback engineered for both high-speed Wi-Fi and low-bandwidth mobile networks.
 - **Dedicated Watch Workspace**: Split-view player with interactive syllabus queue, lecture search filter, and instant next/previous controls.
 
 ### 2. Lossless Crystal-Clear PDF Reading
@@ -130,7 +129,7 @@ Pressing the Android back gesture or browser back arrow steps cleanly through ea
                                              ▼
                              ┌───────────────────────────────┐
                              │    Cloudflare Workers Edge    │
-                             │ (stutosed.7atva.workers.dev)  │
+                             │  (web.stutosed.workers.dev)   │
                              └───────────────┬───────────────┘
                                              │
                 ┌────────────────────────────┼────────────────────────────┐
@@ -139,7 +138,7 @@ Pressing the Android back gesture or browser back arrow steps cleanly through ea
     ┌───────────────────────┐   ┌───────────────────────────┐   ┌───────────────────────┐
     │  Layered REST API     │   │  Security & Protection    │   │  Streaming & Worker   │
     │  - /api/v1/stream     │   │  - SSRF Domain Allowlist  │   │  - Cloudflare Worker  │
-    │  - /api/v1/pdf        │   │  - In-Memory Rate Limiter │   │  - HLS Segment Bridge │
+    │  - /api/v1/pdf        │   │  - In-Memory Rate Limiter │   │  - Edge Stream Bridge │
     │  - /api/v1/thumbnail  │   │  - Zod Request Validation │   │  - Edge Range Offload │
     │  - /api/health        │   │  - Server-Only Isolation  │   │  - 0 Egress Bandwidth │
     └───────────┬───────────┘   └─────────────┬─────────────┘   └───────────┬───────────┘
@@ -147,9 +146,9 @@ Pressing the Android back gesture or browser back arrow steps cleanly through ea
                 ▼                             ▼                             ▼
     ┌───────────────────────┐   ┌───────────────────────────┐   ┌───────────────────────┐
     │  Server Repositories  │   │  Server Services Logic    │   │  External Media CDNs  │
-    │  - course.repo        │   │  - stream.service         │   │  - Abyss Video Player │
+    │  - course.repo        │   │  - stream.service         │   │  - Cloud Video Player │
     │  - coursesData json   │   │  - pdf.service            │   │  - Cloudflare Workers │
-    │  - Static Manifests   │   │  - hls-proxy.service      │   │  - Vidmoly / HLS      │
+    │  - Static Manifests   │   │  - media-proxy.service    │   │  - Adaptive Streams   │
     └───────────────────────┘   └───────────────────────────┘   └───────────────────────┘
 ```
 
@@ -173,13 +172,13 @@ Pressing the Android back gesture or browser back arrow steps cleanly through ea
 ## 🛠 Tech Stack Spec
 
 ```yaml
-Live Endpoint:       https://stutosed.7atva.workers.dev/
+Live Endpoint:       https://web.stutosed.workers.dev/
 Frontend Framework:  Next.js 15.1 (Turbopack, React 19, App Router)
 Language:            TypeScript 5.0 (Strict Type Checking)
 Styling & Design:    Tailwind CSS 4.0 · Custom CSS Variables · Plus Jakarta Sans
 Hosting Platform:    Cloudflare Workers (via @opennextjs/cloudflare)
 Database & Auth:     Turso (libSQL Edge SQLite) · Better Auth
-Media Streaming:     Abyss Player (Iframe) · HLS.js (Adaptive Bitrate)
+Media Streaming:     Cloud Video Player (Adaptive Bitrate)
 Smart Proxy:         Cloudflare Workers (0 Egress Media Forwarder)
 Icons:               Lucide React
 Data Management:     Turso Cloud Sync · Offline LocalStorage
