@@ -292,7 +292,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const isDirectHerokuVideo = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
 
-  const isByseUrl = activeUrl.includes('byse.sx');
+  const isByseUrl = activeUrl.includes('byse.sx') || activeUrl.includes('bysejikuar.com');
 
   const abyssEmbedUrl = useMemo(() => {
     if (isByseUrl) {

@@ -524,7 +524,9 @@ export default function WatchClient() {
     return null;
   }, [isStreamP2PUrl, isPendingLecture, activeUrl, currentItem]);
 
-  const isByseUrl = !isPendingLecture && activeUrl.includes('byse.sx');
+  const isByseUrl =
+    !isPendingLecture &&
+    (activeUrl.includes('byse.sx') || activeUrl.includes('bysejikuar.com'));
 
   // Embedded Lecture Mode (Abyss native player, Byse, YouTube & StreamP2P)
   const embedUrl = useMemo(() => {
