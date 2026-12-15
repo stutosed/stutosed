@@ -204,35 +204,16 @@ export const WatchScreen: React.FC = () => {
   const isExpandedPlayer = isLandscape || isManualFullscreen;
 
   const servers: ServerOption[] = useMemo(() => {
+    if (!lecture.servers || lecture.servers.length === 0) return [];
     const seen = new Set<string>();
     const out: ServerOption[] = [];
-    const baseServers: ServerOption[] =
-      lecture.servers && lecture.servers.length > 0
-        ? lecture.servers
-        : lecture.url
-        ? [{ name: 'Server 1 (Abyss)', url: lecture.url }]
-        : [];
-
-    for (const s of baseServers) {
+    for (const s of lecture.servers) {
       const k = s.url?.trim().toLowerCase();
       if (k && !seen.has(k)) {
         seen.add(k);
-        out.push({
-          ...s,
-          name:
-            !s.name || s.name.toLowerCase() === 'abyss server'
-              ? 'Server 1 (Abyss)'
-              : s.name,
-        });
+        out.push(s);
       }
     }
-
-    const botUrl = lecture.streamBotUrl?.trim();
-    if (botUrl && !seen.has(botUrl.toLowerCase())) {
-      seen.add(botUrl.toLowerCase());
-      out.push({ name: 'Server 2 (Bot)', url: botUrl, type: 'external' });
-    }
-
     return out;
   }, [lecture]);
 
@@ -959,44 +940,7 @@ export const WatchScreen: React.FC = () => {
 
             <Text style={[styles.cardLectureLabel, { color: colors.text }]}>{lecture.label}</Text>
 
-              {/* Server Switcher Pills (Server 1 Abyss / Server 2 Bot) */}
-              {servers.length > 1 && (
-                <View style={styles.serverRow}>
-                  {servers.map((srv, idx) => {
-                    const active = idx === selectedServerIdx;
-                    return (
-                      <TouchableOpacity
-                        key={`${srv.url}-${idx}`}
-                        style={[
-                          styles.serverPill,
-                          {
-                            backgroundColor: active ? colors.accent : colors.bgCardSubtle,
-                            borderColor: active ? colors.accent : colors.border,
-                          },
-                        ]}
-                        onPress={() => {
-                          setSelectedServerIdx(idx);
-                          setWebViewSpeed(1);
-                          setLoading(true);
-                          setWebViewKey((k) => k + 1);
-                        }}
-                        activeOpacity={0.8}
-                      >
-                        <Text
-                          style={[
-                            styles.serverPillText,
-                            { color: active ? '#ffffff' : colors.textMuted },
-                          ]}
-                        >
-                          {srv.name || `Server ${idx + 1}`}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              )}
-
-              {/* Speed Controls for WebView Player (Vidmoly fallback / Bot) without overlaying player */}
+              {/* Speed Controls for WebView Player without overlaying player */}
               {(mediaConfig.mode === 'webview' || nativeFallbackToWebView) && (
                 <View style={styles.serverRow}>
                   {[1, 1.25, 1.5, 2].map((spd) => {

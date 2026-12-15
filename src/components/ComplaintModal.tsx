@@ -456,7 +456,7 @@ ${userNote.trim() ? `• Note: ${userNote.trim()}\n` : ''}• Time: ${new Date()
             </button>
 
             <a
-              href="https://t.me/stutosed"
+              href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
               target="_blank"
               rel="noopener noreferrer"
               style={{

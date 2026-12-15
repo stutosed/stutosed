@@ -1587,8 +1587,8 @@ export default function WatchClient() {
                   </button>
                 </div>
               )}
-              {/* TOP OVERLAY (hidden for native-controls direct video) */}
-              {!isDirectHerokuVideo && (
+              {/* TOP OVERLAY (Embed mode only — native video uses simple clean player) */}
+              {isEmbedMode && (
               <div
                 className={`player-top-overlay ${isEmbedMode && !showEmbedUpperBar ? 'is-collapsed' : ''}`}
                 onClick={(e) => e.stopPropagation()}
@@ -1649,8 +1649,8 @@ export default function WatchClient() {
               </div>
               )}
 
-              {/* CENTER OVERLAY: Only in custom native video mode */}
-              {!isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
+              {/* CENTER OVERLAY: Disabled for simple native video player */}
+              {(false as boolean) && !isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
                 <div className="player-center-overlay">
                   <button
                     className="player-center-skip-arrow backward"
@@ -1910,10 +1910,10 @@ export default function WatchClient() {
                 <>
                   <video
                     ref={videoRef}
-                    controls={isDirectHerokuVideo}
+                    controls
                     playsInline
-                    preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
-                    className={`player-native-video ${isDirectHerokuVideo ? 'is-native-controls' : ''}`}
+                    preload="metadata"
+                    className="player-native-video is-native-controls"
                     title={currentItem.label}
                   />
 
@@ -2029,8 +2029,8 @@ export default function WatchClient() {
                 </>
               )}
 
-              {/* BOTTOM FLOATING OVERLAY: Only in custom native video mode */}
-              {!isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
+              {/* BOTTOM FLOATING OVERLAY: Disabled for simple native video player */}
+              {(false as boolean) && !isEmbedMode && !isPendingLecture && !isDirectHerokuVideo && (
                 <div className="player-bottom-overlay" onClick={(e) => e.stopPropagation()}>
                 {/* Seekbar */}
                 <div

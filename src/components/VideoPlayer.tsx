@@ -1142,7 +1142,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     </button>
                   </div>
                 )}
-                {/* 1. TOP OVERLAY (Fullscreen & In-Video; Upper-layer toggle on Abyss) */}
+                {/* 1. TOP OVERLAY (Embed mode only — native video uses simple clean player) */}
+                {isEmbedMode && (
                 <div
                   className={`player-top-overlay ${isEmbedMode && !showEmbedUpperBar ? 'is-collapsed' : ''}`}
                   onClick={(e) => e.stopPropagation()}
@@ -1207,9 +1208,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                     )}
                   </div>
                 </div>
+                )}
 
-                {/* 2. CENTER OVERLAY (Frosted Glass Play + Static Skip Arrows) */}
-                {!isEmbedMode && !isDirectHerokuVideo && (
+                {/* 2. CENTER OVERLAY (Disabled for simple native video player) */}
+                {(false as boolean) && !isEmbedMode && !isDirectHerokuVideo && (
                 <div className="player-center-overlay">
                   <button
                     className="player-center-skip-arrow backward"
@@ -1351,10 +1353,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   <>
                     <video
                       ref={videoRef}
-                      controls={isDirectHerokuVideo}
+                      controls
                       playsInline
-                      preload={isDirectHerokuVideo ? 'metadata' : 'auto'}
-                      className={`player-native-video ${isDirectHerokuVideo ? 'is-native-controls' : ''}`}
+                      preload="metadata"
+                      className="player-native-video is-native-controls"
                       title={currentItem.label}
                     />
 
@@ -1470,8 +1472,8 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   </>
                 )}
 
-                {/* 3. BOTTOM FLOATING OVERLAY (Seekbar, Controls & In-Fullscreen Speed Menu) */}
-                {!isEmbedMode && !isDirectHerokuVideo && (
+                {/* 3. BOTTOM FLOATING OVERLAY (Disabled for simple native video player) */}
+                {(false as boolean) && !isEmbedMode && !isDirectHerokuVideo && (
                 <div
                   className="player-bottom-overlay"
                   onClick={(e) => e.stopPropagation()}

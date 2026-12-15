@@ -1614,9 +1614,9 @@ export default function HomePage() {
                 </p>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
-                  {/* Telegram Channel Pill */}
+                  {/* WhatsApp Channel Pill */}
                   <a
-                    href="https://t.me/stutosed"
+                    href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -1634,7 +1634,7 @@ export default function HomePage() {
                     }}
                   >
                     <Send width={15} height={15} />
-                    Telegram Channel
+                    WhatsApp Channel
                   </a>
 
                   {/* Developer DM Pill */}
@@ -1662,7 +1662,7 @@ export default function HomePage() {
 
                   {/* Discord Pill */}
                   <button
-                    onClick={() => alert('Discord server invite will be added soon! Join our Telegram channel in the meantime.')}
+                    onClick={() => alert('Discord server invite will be added soon! Join our WhatsApp channel in the meantime.')}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -2401,7 +2401,7 @@ export default function HomePage() {
                     3. How do I report a broken video link or missing notes?
                   </h3>
                   <p className="faq-answer">
-                    You can directly report any broken link to the developer via Telegram @chatstubot or post in our official discussion channel for quick resolution.
+                    You can directly report any broken link to the developer via Telegram @chatstubot or post in our official WhatsApp channel for quick resolution.
                   </p>
                 </div>
               </div>
@@ -2414,9 +2414,9 @@ export default function HomePage() {
               </h2>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {/* Official Telegram Channel */}
+                {/* Official WhatsApp Channel */}
                 <a
-                  href="https://t.me/stutosed"
+                  href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="help-channel-btn"
@@ -2428,7 +2428,7 @@ export default function HomePage() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
                     <Send width={16} height={16} />
-                    <span>Official Telegram Channel (@stutosed)</span>
+                    <span>Official WhatsApp Channel</span>
                   </div>
                   <ArrowRight width={15} height={15} />
                 </a>
@@ -2454,7 +2454,7 @@ export default function HomePage() {
 
                 {/* Discord Community */}
                 <button
-                  onClick={() => alert('Discord server link will be updated shortly! Please connect via our Telegram channel.')}
+                  onClick={() => alert('Discord server link will be updated shortly! Please connect via our WhatsApp channel.')}
                   className="help-channel-btn"
                   style={{
                     background: '#5865F2',
@@ -2595,7 +2595,7 @@ export default function HomePage() {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <a
-                    href="https://t.me/stutosed"
+                    href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -2615,7 +2615,7 @@ export default function HomePage() {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Send width={14} height={14} style={{ color: '#229ED9', flexShrink: 0 }} />
-                      <span>Telegram Channel</span>
+                      <span>WhatsApp Channel</span>
                     </div>
                     <ExternalLink width={13} height={13} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
                   </a>
