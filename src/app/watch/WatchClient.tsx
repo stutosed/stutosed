@@ -524,9 +524,14 @@ export default function WatchClient() {
     return null;
   }, [isStreamP2PUrl, isPendingLecture, activeUrl, currentItem]);
 
-  // Embedded Lecture Mode (Abyss native player, YouTube & StreamP2P)
+  const isByseUrl = !isPendingLecture && activeUrl.includes('byse.sx');
+
+  // Embedded Lecture Mode (Abyss native player, Byse, YouTube & StreamP2P)
   const embedUrl = useMemo(() => {
     if (isPendingLecture) return null;
+    if (isByseUrl) {
+      return activeUrl;
+    }
     if (isAbyssUrl) {
       if (activeUrl.includes('player.abyssplayer.com')) {
         return activeUrl;
@@ -548,14 +553,15 @@ export default function WatchClient() {
       return activeUrl;
     }
     return null;
-  }, [isPendingLecture, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
+  }, [isPendingLecture, isByseUrl, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(embedUrl);
-  // Abyss, Banking Quant, and Parmar Toppers lectures use native/original player without
+  // Abyss, Byse, Banking Quant, and Parmar Toppers lectures use native/original player without
   // Stutosed's extra player overlay or transparent seek controls.
   const isOriginalP2PMode =
     (courseInfo.id === 'banking-quant-hero' && isStreamP2PUrl) ||
     isAbyssUrl ||
+    isByseUrl ||
     isDirectHerokuVideo;
   const needsApiResolution = !isEmbedMode && !isPendingLecture && (isVidmolyUrl || isEarnvidsUrl);
 

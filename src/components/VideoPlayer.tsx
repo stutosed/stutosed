@@ -292,7 +292,12 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const isDirectHerokuVideo = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
 
+  const isByseUrl = activeUrl.includes('byse.sx');
+
   const abyssEmbedUrl = useMemo(() => {
+    if (isByseUrl) {
+      return activeUrl;
+    }
     if (!isAbyssUrl) return null;
     if (activeUrl.includes('player.abyssplayer.com')) {
       return activeUrl;
@@ -300,7 +305,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const match = activeUrl.match(/(?:abyss\.to\/|abyssplayer\.com\/|files\/)([a-zA-Z0-9_-]{8,15})/);
     const fileId = match ? match[1] : (currentItem?.id || '');
     return `https://player.abyssplayer.com/${fileId}`;
-  }, [isAbyssUrl, activeUrl, currentItem]);
+  }, [isByseUrl, isAbyssUrl, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(abyssEmbedUrl);
 
