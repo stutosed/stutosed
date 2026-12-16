@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { Sidebar, AppView } from '@/components/Sidebar';
 import { MobileHeader } from '@/components/MobileHeader';
@@ -30,11 +31,13 @@ import {
   getCanonicalLectureKey,
 } from '@/lib/progressSync';
 import { authClient } from '@/lib/auth-client';
+import { getBookmarkedCourseIds, getSavedVideosGroupedByBatch } from '@/lib/libraryStorage';
 import {
   BookOpen,
   BookmarkCheck,
   Send,
   Sparkles,
+  LogIn,
   Play,
   CheckCircle2,
   HelpCircle,
@@ -60,6 +63,10 @@ import {
   Megaphone,
   Atom,
   Cpu,
+  ChevronDown,
+  Clock,
+  Target,
+  Bookmark,
 } from 'lucide-react';
 
 // Animated Counter Sub-Component for Hero Stats
@@ -143,6 +150,9 @@ const ResumeThumbnail: React.FC<{
 
 export default function HomePage() {
   const router = useRouter();
+  useEffect(() => {
+    router.prefetch('/watch');
+  }, [router]);
   const [activeView, setActiveView] = useState<AppView>('home');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -155,6 +165,7 @@ export default function HomePage() {
   const [gateBranch, setGateBranch] = useState<string | null>('ECE');
   const [gateInstitute, setGateInstitute] = useState<string | null>('Made Easy');
   const [gateSubject, setGateSubject] = useState<string | null>('Signal and System');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const syncGateNavigation = (
     step: GateViewStep,
@@ -213,6 +224,20 @@ export default function HomePage() {
   const [userName, setUserName] = useState<string>('Student');
   const [memberSince, setMemberSince] = useState<string>('August 2026');
   const [isEditingName, setIsEditingName] = useState<boolean>(false);
+  const [primaryTrack, setPrimaryTrack] = useState<'all' | 'ssc-banking' | 'gate-ece'>('all');
+  const [showChangePassword, setShowChangePassword] = useState<boolean>(false);
+  const [currentPasswordInput, setCurrentPasswordInput] = useState<string>('');
+  const [newPasswordInput, setNewPasswordInput] = useState<string>('');
+  const [passwordStatus, setPasswordStatus] = useState<{ text: string; ok: boolean } | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('stutosed_primary_track_v1');
+      if (saved === 'all' || saved === 'ssc-banking' || saved === 'gate-ece') {
+        setPrimaryTrack(saved);
+      }
+    } catch {}
+  }, []);
   const [nameInput, setNameInput] = useState<string>('');
   const [watchedUrls, setWatchedUrls] = useState<Set<string>>(new Set());
 
@@ -236,33 +261,46 @@ export default function HomePage() {
 
   // Dynamic Time-Based Greeting calculation
   const greetingData = useMemo(() => {
+    const displayUser = user ? userName : 'Student';
     const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) {
+    if (hour >= 5 && hour < 9) {
       return {
-        greeting: `Good Morning, ${userName}`,
-        subtext: "Let's start strong today. Ready to conquer your study goals?",
+        greeting: `Early start, ${displayUser}`,
+        subtext: '',
+        timeSlot: 'morning' as const,
+      };
+    } else if (hour >= 9 && hour < 12) {
+      return {
+        greeting: `Ready for today's target, ${displayUser}?`,
+        subtext: '',
         timeSlot: 'morning' as const,
       };
     } else if (hour >= 12 && hour < 17) {
       return {
-        greeting: `Good Afternoon, ${userName}`,
-        subtext: 'Keep up the study momentum. Every lecture completed is a step forward.',
+        greeting: `Keep the momentum going, ${displayUser}`,
+        subtext: '',
         timeSlot: 'afternoon' as const,
       };
-    } else if (hour >= 17 && hour < 22) {
+    } else if (hour >= 17 && hour < 21) {
       return {
-        greeting: `Good Evening, ${userName}`,
-        subtext: "Finish today's study target and review your notes before you wrap up.",
+        greeting: `Evening revision time, ${displayUser}`,
+        subtext: '',
         timeSlot: 'evening' as const,
+      };
+    } else if (hour >= 21 && hour < 24) {
+      return {
+        greeting: `One last session, ${displayUser}`,
+        subtext: '',
+        timeSlot: 'night' as const,
       };
     } else {
       return {
-        greeting: `Late Night Focus, ${userName}`,
-        subtext: 'Quiet hours, sharp focus. Power through your study session.',
+        greeting: `Late night grind, ${displayUser}`,
+        subtext: '',
         timeSlot: 'night' as const,
       };
     }
-  }, [userName]);
+  }, [user, userName]);
 
   // Helper to sync URL search parameters, sessionStorage, and browser history
   const syncNavigationState = (
@@ -765,12 +803,101 @@ export default function HomePage() {
     };
   }, [isSidebarOpen, selectedCourse, pdfModalData, privacyModalState.isOpen, playerPlaylist]);
 
-  // Toggle Theme
-  const handleToggleTheme = () => {
+  // Toggle Theme with Terracotta Halo Boundary & Bouncy 80% Pause Sweep
+  const handleToggleTheme = (e?: React.MouseEvent<HTMLElement>) => {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('stutosed-theme', nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    const applyTheme = () => {
+      setTheme(nextTheme);
+      localStorage.setItem('stutosed-theme', nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (
+      typeof window === 'undefined' ||
+      !doc.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      applyTheme();
+      return;
+    }
+
+    const x = e?.clientX ?? window.innerWidth / 2;
+    const y = e?.clientY ?? window.innerHeight / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const r80 = endRadius * 0.78;
+    const r84 = endRadius * 0.83;
+    const duration = 680;
+
+    // Synchronized glowing terracotta halo ring riding on the clipPath boundary
+    const halo = document.createElement('div');
+    halo.setAttribute('aria-hidden', 'true');
+    Object.assign(halo.style, {
+      position: 'fixed',
+      left: `${x}px`,
+      top: `${y}px`,
+      width: '0px',
+      height: '0px',
+      borderRadius: '9999px',
+      transform: 'translate(-50%, -50%)',
+      pointerEvents: 'none',
+      zIndex: '2147483647',
+      border: '3px solid rgba(232, 98, 56, 0.9)',
+      boxShadow:
+        '0 0 24px 6px rgba(232, 98, 56, 0.5), inset 0 0 18px 4px rgba(204, 120, 92, 0.35)',
+    });
+    document.body.appendChild(halo);
+
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
+        applyTheme();
+      });
+    });
+
+    transition.ready
+      .then(() => {
+        const clipAnim = document.documentElement.animate(
+          [
+            { clipPath: `circle(0px at ${x}px ${y}px)`, offset: 0 },
+            { clipPath: `circle(${r80}px at ${x}px ${y}px)`, offset: 0.48 },
+            { clipPath: `circle(${r84}px at ${x}px ${y}px)`, offset: 0.68 },
+            { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, offset: 1 },
+          ],
+          {
+            duration,
+            easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+
+        halo.animate(
+          [
+            { width: '0px', height: '0px', opacity: 0.95, offset: 0 },
+            { width: `${r80 * 2}px`, height: `${r80 * 2}px`, opacity: 1, offset: 0.48 },
+            { width: `${r84 * 2}px`, height: `${r84 * 2}px`, opacity: 0.9, offset: 0.68 },
+            { width: `${endRadius * 2}px`, height: `${endRadius * 2}px`, opacity: 0, offset: 1 },
+          ],
+          {
+            duration,
+            easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+            fill: 'forwards',
+          }
+        );
+
+        clipAnim.finished.finally(() => {
+          halo.remove();
+        });
+      })
+      .catch(() => {
+        halo.remove();
+      });
   };
 
   const selectedCourseRef = useRef(selectedCourse);
@@ -832,8 +959,8 @@ export default function HomePage() {
     syncNavigationState(activeView, selectedCourse?.id || null, folderId, folderId !== null);
   };
 
-  // Open Video Player with background stream prefetch and smooth transition
-  const handlePlayVideo = async (
+  // Open Video Player with instant navigation & background sync
+  const handlePlayVideo = (
     playlist: LectureItem[],
     index: number,
     overrideCourseName?: string,
@@ -844,43 +971,23 @@ export default function HomePage() {
     const activeCourseId = courseContext?.id || selectedCourse?.id || '';
     const activeCategory = courseContext?.category || selectedCourse?.category || 'all';
     const activeThumb = courseContext?.thumb || selectedCourse?.thumb || '';
-
-    setPlayerCourseInfo({
-      id: activeCourseId,
-      name: activeCourseName,
-      category: activeCategory,
-      thumb: activeThumb,
-    });
-
     const watchKey = current ? getCanonicalLectureKey(current) : '';
-    if (watchKey) {
-      handleMarkWatched(watchKey, activeCourseId, current.label);
-      if (selectedCourse || activeCourseName) {
-        const memoryObj = {
-          courseId: activeCourseId,
-          courseName: activeCourseName,
-          courseThumb: activeThumb,
-          lectureTitle: current.label,
-          url: watchKey,
-          timestamp: Date.now(),
-        };
-        setLastPlayed(memoryObj);
-      }
 
-      // If YouTube URL, open directly in YouTube in a new tab
-      if (
-        watchKey.includes('youtube.com') ||
+    // If YouTube URL, open directly in YouTube in a new tab
+    if (
+      watchKey &&
+      (watchKey.includes('youtube.com') ||
         watchKey.includes('youtu.be') ||
-        current.type === 'youtube'
-      ) {
-        window.open(watchKey, '_blank', 'noopener,noreferrer');
-        return;
-      }
+        current.type === 'youtube')
+    ) {
+      handleMarkWatched(watchKey, activeCourseId, current.label);
+      window.open(watchKey, '_blank', 'noopener,noreferrer');
+      return;
     }
 
     const activeSubject = playlist[index]?.folderName || playlist[index]?.subject || selectedCourse?.name || '';
 
-    // Persist full session data for the dedicated /watch page
+    // Persist full session data for the dedicated /watch page synchronously before routing
     try {
       sessionStorage.setItem(
         'stutosed_watch_data',
@@ -895,31 +1002,54 @@ export default function HomePage() {
       );
     } catch {}
 
-    // Eagerly prefetch stream resolution in the background so it arrives instantly
-    const targetItem = playlist[index];
-    if (targetItem?.url) {
-      const vidmolyMatch = targetItem.url.match(/(?:embed-|w\/|vidmoly\.(?:net|me)\/)([a-zA-Z0-9]{10,16})/);
-      const earnvidsMatch = targetItem.url.match(/morencius\.com\/v\/([a-zA-Z0-9]{10,16})/);
-      const code = vidmolyMatch?.[1] || earnvidsMatch?.[1];
-      const provider = earnvidsMatch ? 'earnvids' : 'vidmoly';
-      if (code) {
-        fetch(`/api/v1/stream?code=${encodeURIComponent(code)}&provider=${provider}`)
-          .then((r) => r.json())
-          .then((json: any) => {
-            const streamData = json?.data || json;
-            if (streamData?.streamUrl) {
-              sessionStorage.setItem(
-                'stutosed_prefetched_stream',
-                JSON.stringify({ url: targetItem.url, streamUrl: streamData.streamUrl })
-              );
-            }
-          })
-          .catch(() => {});
-      }
-    }
-
-    // Instant navigation — /watch page displays a smooth skeleton screen while stream resolves
+    // Navigate immediately so /watch opens without waiting on home re-renders
     router.push(`/watch?course=${encodeURIComponent(activeCourseId)}&index=${index}`);
+
+    // Defer non-blocking state updates & background stream prefetch
+    queueMicrotask(() => {
+      setPlayerCourseInfo({
+        id: activeCourseId,
+        name: activeCourseName,
+        category: activeCategory,
+        thumb: activeThumb,
+      });
+
+      if (watchKey) {
+        handleMarkWatched(watchKey, activeCourseId, current.label);
+        if (selectedCourse || activeCourseName) {
+          setLastPlayed({
+            courseId: activeCourseId,
+            courseName: activeCourseName,
+            courseThumb: activeThumb,
+            lectureTitle: current.label,
+            url: watchKey,
+            timestamp: Date.now(),
+          });
+        }
+      }
+
+      const targetItem = playlist[index];
+      if (targetItem?.url) {
+        const vidmolyMatch = targetItem.url.match(/(?:embed-|w\/|vidmoly\.(?:net|me)\/)([a-zA-Z0-9]{10,16})/);
+        const earnvidsMatch = targetItem.url.match(/morencius\.com\/v\/([a-zA-Z0-9]{10,16})/);
+        const code = vidmolyMatch?.[1] || earnvidsMatch?.[1];
+        const provider = earnvidsMatch ? 'earnvids' : 'vidmoly';
+        if (code) {
+          fetch(`/api/v1/stream?code=${encodeURIComponent(code)}&provider=${provider}`)
+            .then((r) => r.json())
+            .then((json: any) => {
+              const streamData = json?.data || json;
+              if (streamData?.streamUrl) {
+                sessionStorage.setItem(
+                  'stutosed_prefetched_stream',
+                  JSON.stringify({ url: targetItem.url, streamUrl: streamData.streamUrl })
+                );
+              }
+            })
+            .catch(() => {});
+        }
+      }
+    });
   };
 
   // Resume last played lecture
@@ -1069,620 +1199,68 @@ export default function HomePage() {
         />
 
         {/* ============================================================
-            VIEW 1: HOME VIEW (Dashboard with Greeting Banner & Portals)
+            VIEW 1: HOME VIEW (Minimal Cinematic Hero)
             ============================================================ */}
         {activeView === 'home' && (
-          <div className="animate-fade-in">
-            {/* HERO SECTION */}
-            <section id="hero">
-              <div className="hero-ambient"></div>
-              {/* Soft Animated Floating Mesh Blob */}
-              <div
-                className="hero-ambient-blob"
+          <div
+            className="animate-fade-in relative w-full min-h-[calc(100vh-128px)] md:min-h-screen flex items-center justify-center px-6 py-12 overflow-hidden select-none"
+          >
+            {/* Morphing Organic Claude Terracotta Aura Shapes */}
+            <div
+              aria-hidden="true"
+              className="home-halo-primary pointer-events-none absolute top-1/2 left-1/2 w-[min(82vw,540px)] md:w-[min(78vw,780px)] h-[min(64vw,420px)] md:h-[min(60vw,580px)] blur-[56px] md:blur-[64px]"
+              style={{
+                background:
+                  theme === 'dark'
+                    ? 'linear-gradient(135deg, rgba(232, 98, 56, 0.44) 0%, rgba(204, 120, 92, 0.32) 50%, rgba(245, 158, 11, 0.24) 100%)'
+                    : 'linear-gradient(135deg, rgba(232, 98, 56, 0.38) 0%, rgba(204, 120, 92, 0.30) 50%, rgba(245, 158, 11, 0.24) 100%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="home-halo-secondary pointer-events-none absolute top-1/2 left-1/2 w-[min(68vw,440px)] md:w-[min(66vw,640px)] h-[min(56vw,360px)] md:h-[min(52vw,500px)] blur-[52px] md:blur-[60px]"
+              style={{
+                background:
+                  theme === 'dark'
+                    ? 'linear-gradient(225deg, rgba(249, 115, 22, 0.34) 0%, rgba(217, 119, 87, 0.28) 55%, rgba(180, 62, 32, 0.22) 100%)'
+                    : 'linear-gradient(225deg, rgba(249, 115, 22, 0.32) 0%, rgba(217, 119, 87, 0.28) 55%, rgba(204, 120, 92, 0.2) 100%)',
+              }}
+            />
+
+            {/* Centered Editorial Statement */}
+            <div className="relative z-10 max-w-[900px] w-full flex flex-col items-center">
+              <h1
+                className="text-center pt-[1.15em]"
                 style={{
-                  top: '10%',
-                  left: '25%',
-                  background: 'radial-gradient(circle, var(--accent) 0%, rgba(204,120,92,0) 70%)',
-                }}
-              />
-              <div
-                className="hero-ambient-blob"
-                style={{
-                  bottom: '10%',
-                  right: '25%',
-                  background: 'radial-gradient(circle, var(--beu-blue) 0%, rgba(59,130,246,0) 70%)',
-                  animationDelay: '-7s',
-                }}
-              />
-
-              <div className="hero-content">
-                {/* Trust & Credibility Badge */}
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: 'var(--r-pill)', background: 'var(--bg-card-subtle)', border: '1px solid var(--border)', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '20px' }}>
-                  <ShieldCheck width={15} height={15} style={{ color: 'var(--green)' }} />
-                  <span>Trusted by Students Across India</span>
-                  <span style={{ color: 'var(--border)' }}>•</span>
-                  <span style={{ color: 'var(--accent)' }}>100% Free & Open</span>
-                </div>
-
-                <div style={{ marginBottom: '16px' }}>
-                  <div className="hero-eyebrow">
-                    <span className="eyebrow-dot"></span>
-                    Your Complete Study Companion
-                  </div>
-                </div>
-
-                <h1 className="hero-title" style={{ fontFamily: 'var(--font-display)' }}>
-                  Study Smart.<br />
-                  Score <span className="hero-accent">Higher.</span>
-                </h1>
-                <p className="hero-lead">
-                  All your SSC, Competitive Exams &amp; GATE Engineering lectures, notes and resources — organized in one clean, ad-free portal.
-                </p>
-
-                <div className="hero-actions">
-                  <button
-                    className="btn-primary"
-                    onClick={() => {
-                      const el = document.getElementById('explore-categories');
-                      if (el) {
-                        el.scrollIntoView({ behavior: 'smooth' });
-                      } else {
-                        handleViewChange('gov-exams');
-                      }
-                    }}
-                  >
-                    <BookOpen width={16} height={16} />
-                    Explore Courses
-                  </button>
-
-                  <button
-                    className="btn-ghost"
-                    onClick={() => handleViewChange('help')}
-                  >
-                    <HelpCircle width={16} height={16} />
-                    Help &amp; Community
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* PERSONALIZED TIME-BASED GREETING BANNER */}
-            {user && (
-              <div style={{ maxWidth: '1100px', margin: '0 auto 28px', padding: '0 24px' }}>
-                <div
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--r-xl)',
-                    padding: '20px 24px',
-                    boxShadow: 'var(--sh-card)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    flexWrap: 'wrap',
-                    gap: '16px',
-                    position: 'relative',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: '1 1 300px', minWidth: 0 }}>
-                    <div
-                      style={{
-                        width: '46px',
-                        height: '46px',
-                        borderRadius: '50%',
-                        background: user?.avatar_url ? 'transparent' : avatarBg,
-                        color: '#ffffff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '17px',
-                        fontWeight: 700,
-                        flexShrink: 0,
-                        boxShadow: '0 4px 14px rgba(0,0,0,0.12)',
-                        overflow: 'hidden',
-                        border: '2px solid var(--border)',
-                      }}
-                    >
-                      {user?.avatar_url ? (
-                        <img
-                          src={user.avatar_url}
-                          alt={userName}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        />
-                      ) : (
-                        initials
-                      )}
-                    </div>
-
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <div
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: '26px',
-                            height: '26px',
-                            borderRadius: '6px',
-                            background: 'var(--bg-card-subtle)',
-                            border: '1px solid var(--border)',
-                            flexShrink: 0,
-                          }}
-                        >
-                          {greetingData.timeSlot === 'morning' && (
-                            <Sunrise width={14} height={14} style={{ color: '#f59e0b' }} />
-                          )}
-                          {greetingData.timeSlot === 'afternoon' && (
-                            <Sun width={14} height={14} style={{ color: '#eab308' }} />
-                          )}
-                          {greetingData.timeSlot === 'evening' && (
-                            <Sunset width={14} height={14} style={{ color: '#f97316' }} />
-                          )}
-                          {greetingData.timeSlot === 'night' && (
-                            <Moon width={14} height={14} style={{ color: '#818cf8' }} />
-                          )}
-                        </div>
-                        <h2
-                          style={{
-                            fontFamily: 'var(--font-display)',
-                            fontSize: '18px',
-                            fontWeight: 700,
-                            color: 'var(--text)',
-                            margin: 0,
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            lineHeight: 1.3,
-                          }}
-                        >
-                          <span>{greetingData.greeting}</span>
-                          <svg
-                            className="brand-spike"
-                            viewBox="0 0 24 24"
-                            width="18"
-                            height="18"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            style={{ color: 'var(--accent)', flexShrink: 0 }}
-                          >
-                            <circle cx="12" cy="12" r="3.5" fill="currentColor" />
-                            <circle cx="12" cy="12" r="6.5" stroke="currentColor" strokeWidth="1.2" />
-                            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="0.8" />
-                            <path d="M12 3.5V1M12 20.5v2.5M3.5 12H1M20.5 12h2.5M6 6L4 4M18 18l2 2M6 18l-2 2M18 6l2-2" />
-                          </svg>
-                        </h2>
-                      </div>
-                      <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '3px 0 0', lineHeight: 1.45 }}>
-                        {greetingData.subtext}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => handleViewChange('profile')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '8px 16px',
-                      borderRadius: 'var(--r-pill)',
-                      background: 'var(--bg-card-subtle)',
-                      border: '1px solid var(--border)',
-                      color: 'var(--accent)',
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'all 0.2s',
-                      whiteSpace: 'nowrap',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <span>View Progress</span>
-                    <ArrowRight width={14} height={14} />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* CONTINUE WATCHING / RECENTLY OPENED SECTION */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px 32px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Flame width={20} height={20} color="var(--accent)" />
-                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
-                    Continue Learning
-                  </h2>
-                </div>
-              </div>
-
-              {lastPlayed ? (() => {
-                const fallbackCourse = lastPlayed.courseId ? getCourseById(lastPlayed.courseId) : undefined;
-                const rawCourseName = lastPlayed.courseName || fallbackCourse?.name || 'Enrolled Course';
-                const safeCourseName = rawCourseName.replace(/PARMAR GK 3\.0/g, 'Parmar GK 3.0').replace(/\s*RATNA\s*/gi, ' ').trim();
-
-                let fallbackLectureTitle = '';
-                if (fallbackCourse?.tabs && lastPlayed.url) {
-                  for (const tab of fallbackCourse.tabs) {
-                    const item = tab.items.find((i) => i.url === lastPlayed.url);
-                    if (item) {
-                      fallbackLectureTitle = item.label;
-                      break;
-                    }
-                  }
-                }
-                const rawLectureTitle = lastPlayed.lectureTitle || fallbackLectureTitle || 'Continue Lecture';
-                const safeLectureTitle = rawLectureTitle.replace(/\s*RATNA\s*/gi, ' ').trim();
-                const safeThumb = lastPlayed.courseThumb || fallbackCourse?.thumb || '';
-
-                return (
-                  /* Last Played Course Card */
-                  <div
-                    style={{
-                      background: 'var(--bg-card)',
-                      border: '1px solid var(--border)',
-                      borderRadius: 'var(--r-lg)',
-                      padding: '20px',
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '20px',
-                      boxShadow: 'var(--sh-card)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: 1, minWidth: '260px' }}>
-                      <ResumeThumbnail
-                        thumb={safeThumb}
-                        courseName={safeCourseName}
-                        lectureTitle={safeLectureTitle}
-                        theme={theme}
-                      />
-                      <div>
-                        <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 700, letterSpacing: '0.5px' }}>
-                          {safeCourseName}
-                        </div>
-                        <div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text)', margin: '2px 0' }}>
-                          {safeLectureTitle}
-                        </div>
-                        <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                          Last studied recently • Click to resume
-                        </div>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={handleResumeLastPlayed}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '10px 20px',
-                        background: 'var(--accent)',
-                        color: '#ffffff',
-                        borderRadius: 'var(--r-pill)',
-                        border: 'none',
-                        fontWeight: 700,
-                        fontSize: '13px',
-                        cursor: 'pointer',
-                        boxShadow: '0 4px 14px rgba(204,120,92,0.3)',
-                      }}
-                    >
-                      <Play width={14} height={14} fill="#fff" />
-                      Resume Lecture
-                    </button>
-                  </div>
-                );
-              })() : (
-                /* Illustrated Empty State Component */
-                <div
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px dashed var(--border)',
-                    borderRadius: 'var(--r-xl)',
-                    padding: '40px 24px',
-                    textAlign: 'center',
-                    boxShadow: 'var(--sh-card)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      background: 'rgba(204,120,92,0.12)',
-                      color: 'var(--accent)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginBottom: '14px',
-                    }}
-                  >
-                    <BookOpen width={26} height={26} strokeWidth={2} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>
-                    Ready to Start Learning?
-                  </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '440px', margin: '0 auto 20px', lineHeight: 1.5 }}>
-                    Select a Government Exam batch or GATE Engineering track below to begin watching lectures and track your progress.
-                  </p>
-                  <button
-                    className="btn-primary"
-                    onClick={() => {
-                      const el = document.getElementById('explore-categories');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                      else handleViewChange('gov-exams');
-                    }}
-                    style={{ padding: '10px 22px', fontSize: '13px' }}
-                  >
-                    <Compass width={15} height={15} />
-                    Explore Course Portals
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* DEDICATED TWO CORE STUDY DOMAINS / PORTALS */}
-            <div id="explore-categories" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px 36px' }}>
-              <div style={{ marginBottom: '18px' }}>
-                <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--accent)', fontWeight: 700 }}>
-                  Curated Learning Tracks
-                </div>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 700, margin: '2px 0 0', color: 'var(--text)' }}>
-                  Explore Course Sections
-                </h2>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                  gap: '20px',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(28px, 4.4vw, 54px)',
+                  fontWeight: 700,
+                  lineHeight: 1.18,
+                  letterSpacing: '-0.025em',
+                  color: 'var(--text)',
+                  margin: 0,
                 }}
               >
-                {/* Domain Card 1: Government Exam Prep */}
-                <div
-                  onClick={() => {
-                    handleViewChange('gov-exams');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="domain-portal-card"
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--r-xl)',
-                    padding: '28px',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--sh-card)',
-                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                  }}
-                >
-                  <div style={{ position: 'absolute', right: '-15px', top: '-15px', opacity: 0.04, pointerEvents: 'none' }}>
-                    <Landmark width={160} height={160} />
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
-                    <div
-                      style={{
-                        width: '52px',
-                        height: '52px',
-                        borderRadius: 'var(--r-lg)',
-                        background: 'var(--govt-dim)',
-                        color: 'var(--govt-indigo)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Landmark width={26} height={26} strokeWidth={2} />
-                    </div>
-                    <span
-                      style={{
-                        background: 'var(--govt-dim)',
-                        color: 'var(--govt-indigo)',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        padding: '5px 12px',
-                        borderRadius: 'var(--r-pill)',
-                        border: '1px solid rgba(99,102,241,0.2)',
-                      }}
-                    >
-                      9 Batches • 1,400+ Classes
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>
-                    Government Exam Section
-                  </h3>
-                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '0 0 20px' }}>
-                    Complete preparation for SSC CGL, CHSL, MTS, Railway & State exams with Parmar GK 3.0, Static GK, Maths, Reasoning & English.
-                  </p>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'var(--govt-dim)', border: '1px solid rgba(99,102,241,0.18)', color: 'var(--govt-indigo)', fontWeight: 600 }}>SSC CGL/CHSL</span>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'var(--govt-dim)', border: '1px solid rgba(99,102,241,0.18)', color: 'var(--govt-indigo)', fontWeight: 600 }}>General Studies</span>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'var(--govt-dim)', border: '1px solid rgba(99,102,241,0.18)', color: 'var(--govt-indigo)', fontWeight: 600 }}>Aptitude</span>
-                    </div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '13px', fontWeight: 700, color: 'var(--accent)' }}>
-                      <span>Explore</span>
-                      <ArrowRight width={14} height={14} />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Domain Card 2: GATE Engineering */}
-                <div
-                  onClick={() => {
-                    handleViewChange('cat-gate');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="domain-portal-card"
-                  style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--r-xl)',
-                    padding: '28px',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--sh-card)',
-                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                  }}
-                >
-                  <div style={{ position: 'absolute', right: '-15px', top: '-15px', opacity: 0.04, pointerEvents: 'none' }}>
-                    <Cpu width={160} height={160} />
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
-                    <div
-                      style={{
-                        width: '52px',
-                        height: '52px',
-                        borderRadius: 'var(--r-lg)',
-                        background: 'rgba(245, 158, 11, 0.12)',
-                        color: '#f59e0b',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Cpu width={26} height={26} strokeWidth={2} />
-                    </div>
-                    <span
-                      style={{
-                        background: 'rgba(245, 158, 11, 0.12)',
-                        color: '#d97706',
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        padding: '5px 12px',
-                        borderRadius: 'var(--r-pill)',
-                        border: '1px solid rgba(245,158,11,0.22)',
-                      }}
-                    >
-                      ECE • 36 Lectures
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>
-                    GATE Engineering Section
-                  </h3>
-                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '0 0 20px' }}>
-                    Structured GATE ECE preparation featuring Made Easy Signals &amp; Systems full video series, Fourier, Laplace &amp; Z-Transform.
-                  </p>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245,158,11,0.2)', color: '#d97706', fontWeight: 600 }}>GATE ECE</span>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245,158,11,0.2)', color: '#d97706', fontWeight: 600 }}>Made Easy</span>
-                      <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245,158,11,0.2)', color: '#d97706', fontWeight: 600 }}>Signals</span>
-                    </div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '13px', fontWeight: 700, color: '#d97706' }}>
-                      <span>Explore</span>
-                      <ArrowRight width={14} height={14} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* HELP & COMMUNITY BOX */}
-            <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 24px 60px' }}>
-              <div
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--r-xl)',
-                  padding: '36px 28px',
-                  textAlign: 'center',
-                  boxShadow: 'var(--sh-card)',
-                }}
-              >
-                <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '52px', height: '52px', borderRadius: '50%', background: 'rgba(204,120,92,0.12)', color: 'var(--accent)', marginBottom: '14px' }}>
-                  <HelpCircle width={28} height={28} strokeWidth={2} />
-                </div>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>
-                  Need Help or Have Questions?
-                </h3>
-                <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '520px', margin: '0 auto 24px', lineHeight: 1.55 }}>
-                  Get direct support for lecture queries, study material issues, or course updates via our official community channels.
-                </p>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
-                  {/* WhatsApp Channel Pill */}
-                  <a
-                    href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <span className="relative inline-block mr-[0.26em] align-baseline">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[-0.12em] bottom-[48%] whitespace-nowrap line-through decoration-[2.5px] opacity-45"
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '11px 22px',
-                      borderRadius: 'var(--r-pill)',
-                      background: '#229ED9',
-                      color: '#ffffff',
-                      textDecoration: 'none',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      boxShadow: '0 3px 12px rgba(34,158,217,0.3)',
+                      color: 'var(--text-muted)',
+                      textDecorationColor: 'var(--text-muted)',
                     }}
                   >
-                    <Send width={15} height={15} />
-                    WhatsApp Channel
-                  </a>
-
-                  {/* Developer DM Pill */}
-                  <a
-                    href="https://t.me/chatstubot"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '11px 22px',
-                      borderRadius: 'var(--r-pill)',
-                      background: 'var(--accent)',
-                      color: '#ffffff',
-                      textDecoration: 'none',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      boxShadow: '0 3px 12px rgba(204,120,92,0.3)',
-                    }}
+                    Education
+                  </span>
+                  <span
+                    className="inline-block translate-y-[0.2em]"
+                    style={{ color: '#e86238' }}
                   >
-                    <MessageSquare width={15} height={15} />
-                    Contact Developer
-                  </a>
-
-                  {/* Discord Pill */}
-                  <button
-                    onClick={() => alert('Discord server invite will be added soon! Join our WhatsApp channel in the meantime.')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '11px 22px',
-                      borderRadius: 'var(--r-pill)',
-                      background: '#5865F2',
-                      color: '#ffffff',
-                      border: 'none',
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      boxShadow: '0 3px 12px rgba(88,101,242,0.3)',
-                    }}
-                  >
-                    <ExternalLink width={15} height={15} />
-                    Discord Community
-                  </button>
-                </div>
-              </div>
+                    stutosed
+                  </span>
+                </span>
+                <span>is the key to success.</span>
+              </h1>
             </div>
           </div>
         )}
@@ -1691,27 +1269,7 @@ export default function HomePage() {
             VIEW 2A: GOVERNMENT EXAM PREP VIEW (Hierarchical Redesign)
             ============================================================ */}
         {activeView === 'gov-exams' && (
-          <div className="animate-fade-in" style={{ padding: '20px 0 40px' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px 12px' }}>
-              <button
-                onClick={() => handleViewChange('home')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--accent)',
-                  fontWeight: 700,
-                  fontSize: '13px',
-                  cursor: 'pointer',
-                  padding: 0,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                }}
-              >
-                ← Return to Home Dashboard
-              </button>
-            </div>
-
+          <div className="animate-fade-in" style={{ padding: '16px 0 36px' }}>
             <GovernmentExamsView
               courses={INITIAL_COURSES.filter((c) => c.id !== 'beu-1st-year')}
               onSelectCourse={(course) => handleOpenCourse(course)}
@@ -2093,33 +1651,41 @@ export default function HomePage() {
         {/* ============================================================
             VIEW 3: REDESIGNED USER PROFILE & LEARNING HISTORY
             ============================================================ */}
-        {activeView === 'profile' && (
+        {activeView === 'profile' && (() => {
+          const savedFolders = typeof window !== 'undefined' ? getSavedVideosGroupedByBatch() : [];
+          const totalSavedCount = savedFolders.reduce((sum, f) => sum + f.videos.length, 0);
+          const bookmarkedCount = typeof window !== 'undefined' ? getBookmarkedCourseIds().length : 0;
+          const watchedCount = user ? watchedUrls.size : 0;
+          const isGoogleUser = Boolean(user?.avatar_url && user.avatar_url !== '/profile_icon.jpg');
+
+          return (
           <div className="animate-fade-in profile-page-container">
-            <div className="profile-page-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <User width={20} height={20} color="var(--accent)" />
+            <div className="profile-page-header" style={{ marginBottom: '18px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <User width={22} height={22} color="var(--accent)" />
                 <h1 className="profile-page-title">
                   Student Profile
                 </h1>
               </div>
             </div>
 
-            {/* Profile Overview Card (ZERO EMAIL DISPLAYED) */}
-            <div className="profile-overview-card">
+            {/* 1. Main Profile Card (Top) */}
+            <div className="profile-overview-card" style={{ marginBottom: '20px' }}>
               <div className="profile-overview-main">
-                {user?.avatar_url && user.avatar_url !== '/profile_icon.jpg' ? (
+                {user && user.avatar_url && user.avatar_url !== '/profile_icon.jpg' ? (
                   <img
                     src={user.avatar_url}
                     alt={userName}
                     className="profile-avatar-box"
-                    style={{ objectFit: 'cover', border: '2px solid var(--accent)' }}
+                    style={{ objectFit: 'cover', border: '2px solid rgba(204, 120, 92, 0.45)' }}
                   />
                 ) : (
                   <div
                     className="profile-avatar-box"
                     style={{
-                      background: avatarBg,
-                      color: '#ffffff',
+                      background: 'rgba(204, 120, 92, 0.14)',
+                      border: '1px solid rgba(204, 120, 92, 0.35)',
+                      color: 'var(--accent)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -2127,12 +1693,12 @@ export default function HomePage() {
                       textAlign: 'center',
                     }}
                   >
-                    {initials}
+                    {user ? initials : 'GU'}
                   </div>
                 )}
 
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  {isEditingName ? (
+                  {user && isEditingName ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px', flexWrap: 'wrap' }}>
                       <input
                         type="text"
@@ -2147,17 +1713,15 @@ export default function HomePage() {
                           fontSize: '14px',
                           fontWeight: 600,
                           outline: 'none',
-                          maxWidth: '160px',
+                          maxWidth: '200px',
                         }}
-                        placeholder="Enter name"
+                        placeholder="Enter full name"
                       />
                       <button
                         onClick={() => {
                           const clean = nameInput.trim() || 'Student';
                           setUserName(clean);
-                          if (user) {
-                            setUser({ ...user, full_name: clean });
-                          }
+                          setUser({ ...user, full_name: clean });
                           setIsEditingName(false);
                         }}
                         style={{
@@ -2191,44 +1755,59 @@ export default function HomePage() {
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
                       <h2 className="profile-user-name">
-                        {userName}
+                        {user ? userName : 'Guest User'}
                       </h2>
-                      <button
-                        onClick={() => {
-                          setNameInput(userName);
-                          setIsEditingName(true);
-                        }}
-                        style={{
-                          background: 'rgba(204,120,92,0.1)',
-                          border: '1px solid rgba(204,120,92,0.2)',
-                          color: 'var(--accent)',
-                          borderRadius: 'var(--r-pill)',
-                          padding: '2px 8px',
-                          fontSize: '10.5px',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '3px',
-                        }}
-                      >
-                        <Edit3 width={11} height={11} />
-                        <span>Edit</span>
-                      </button>
+                      {user && (
+                        <button
+                          onClick={() => {
+                            setNameInput(userName);
+                            setIsEditingName(true);
+                          }}
+                          style={{
+                            background: 'rgba(204,120,92,0.1)',
+                            border: '1px solid rgba(204,120,92,0.2)',
+                            color: 'var(--accent)',
+                            borderRadius: 'var(--r-pill)',
+                            padding: '2px 8px',
+                            fontSize: '10.5px',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                          }}
+                        >
+                          <Edit3 width={11} height={11} />
+                          <span>Edit</span>
+                        </button>
+                      )}
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--green)', fontWeight: 600 }}>
-                      <ShieldCheck width={13} height={13} />
-                      <span>Verified Account</span>
-                    </div>
-                    <span style={{ color: 'var(--border)' }}>•</span>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Calendar width={12} height={12} />
-                      <span>Member since {memberSince}</span>
-                    </div>
-                  </div>
+                  {user ? (
+                    <>
+                      {user.email && (
+                        <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                          {user.email}
+                        </div>
+                      )}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--green)', fontWeight: 600 }}>
+                          <ShieldCheck width={13} height={13} />
+                          <span>{isGoogleUser ? 'Google Account' : 'Email Verified'}</span>
+                        </div>
+                        <span style={{ color: 'var(--border)' }}>•</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <Calendar width={12} height={12} />
+                          <span>Joined {memberSince}</span>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '2px 0 0', lineHeight: 1.45 }}>
+                      Sign in to save your watch history, bookmarks, and profile across devices.
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -2246,12 +1825,12 @@ export default function HomePage() {
                       setIsAuthOpen(false);
                     }}
                     style={{
-                      padding: '7px 16px',
+                      padding: '8px 16px',
                       borderRadius: 'var(--r-md)',
-                      background: 'rgba(239,68,68,0.1)',
+                      background: 'rgba(239,68,68,0.08)',
                       color: '#ef4444',
-                      border: '1px solid rgba(239,68,68,0.25)',
-                      fontSize: '12px',
+                      border: '1px solid rgba(239,68,68,0.28)',
+                      fontSize: '12.5px',
                       fontWeight: 600,
                       cursor: 'pointer',
                       transition: 'background 0.2s',
@@ -2266,254 +1845,464 @@ export default function HomePage() {
                       setIsAuthOpen(true);
                     }}
                     className="btn-primary"
-                    style={{ padding: '7px 16px', fontSize: '12px' }}
+                    style={{ padding: '8px 18px', fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                   >
-                    <Sparkles width={13} height={13} />
-                    Sign In
+                    <LogIn width={14} height={14} />
+                    <span>Sign In</span>
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Quick Navigation Cards */}
+            {/* 2. Quick Study Stats (3 small stat cards) */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
               gap: '14px',
+              marginBottom: '20px',
             }}>
-              <div
-                onClick={() => handleViewChange('library')}
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--r-xl)',
-                  padding: '18px 20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '14px',
-                  cursor: 'pointer',
-                  boxShadow: 'var(--sh-card)',
-                }}
-                className="profile-action-card"
-              >
-                <div style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: 'var(--r-lg)',
-                  background: 'rgba(204,120,92,0.12)',
-                  color: 'var(--accent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <BookmarkCheck width={20} height={20} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '2px' }}>
-                    My Library
+              {[
+                { label: 'Lectures Watched', value: watchedCount, icon: CheckCircle2, color: 'var(--green)' },
+                { label: 'Saved Videos', value: user ? totalSavedCount : 0, icon: Play, color: 'var(--accent)' },
+                { label: 'Bookmarked Batches', value: user ? bookmarkedCount : 0, icon: BookmarkCheck, color: '#f59e0b' },
+              ].map((stat) => {
+                const StatIcon = stat.icon;
+                return (
+                  <div
+                    key={stat.label}
+                    style={{
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--r-xl)',
+                      padding: '18px 20px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      boxShadow: 'var(--sh-card)',
+                      opacity: user ? 1 : 0.78,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: 'var(--r-lg)',
+                        background: 'var(--bg-card-subtle)',
+                        color: stat.color,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <StatIcon width={19} height={19} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.15 }}>
+                        {stat.value}
+                      </div>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                        {stat.label}
+                      </div>
+                    </div>
                   </div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Access your bookmarked courses & saved lectures
-                  </div>
-                </div>
-              </div>
+                );
+              })}
+            </div>
 
-              <div
-                onClick={() => handleViewChange('help')}
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--r-xl)',
-                  padding: '18px 20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '14px',
-                  cursor: 'pointer',
-                  boxShadow: 'var(--sh-card)',
-                }}
-                className="profile-action-card"
-              >
-                <div style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: 'var(--r-lg)',
-                  background: 'rgba(59,130,246,0.12)',
-                  color: 'var(--beu-blue)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <HelpCircle width={20} height={20} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '2px' }}>
-                    Help & Community
-                  </div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Get support, report issues & join community
-                  </div>
-                </div>
+            {/* 3. Target Exam / Track Preference */}
+            <div
+              style={{
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--r-xl)',
+                padding: '20px 24px',
+                boxShadow: 'var(--sh-card)',
+                marginBottom: user ? '20px' : '0',
+              }}
+            >
+              <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>
+                Target Exam Preference
+              </div>
+              <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', margin: '0 0 14px' }}>
+                Choose your primary study track for quick focus across the portal.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                {(
+                  [
+                    { id: 'ssc-banking', label: 'SSC / Banking' },
+                    { id: 'gate-ece', label: 'GATE ECE' },
+                    { id: 'all', label: 'Both (All Tracks)' },
+                  ] as const
+                ).map((opt) => {
+                  const active = primaryTrack === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setPrimaryTrack(opt.id);
+                        try {
+                          localStorage.setItem('stutosed_primary_track_v1', opt.id);
+                        } catch {}
+                      }}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: 'var(--r-pill)',
+                        border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
+                        background: active ? 'rgba(204,120,92,0.14)' : 'var(--bg-card-subtle)',
+                        color: active ? 'var(--accent)' : 'var(--text-muted)',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
+            {/* 4. Account & Security (Logged-in only) */}
+            {user && (
+              <div
+                style={{
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--r-xl)',
+                  padding: '20px 24px',
+                  boxShadow: 'var(--sh-card)',
+                }}
+              >
+                <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '12px' }}>
+                  Account &amp; Security
+                </div>
+
+                {isGoogleUser ? (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)' }}>
+                      <ShieldCheck width={16} height={16} color="var(--green)" />
+                      <span>Signed in with Google ({user.email})</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    {!showChangePassword ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowChangePassword(true);
+                          setPasswordStatus(null);
+                        }}
+                        style={{
+                          padding: '8px 16px',
+                          borderRadius: 'var(--r-md)',
+                          background: 'var(--bg-card-subtle)',
+                          border: '1px solid var(--border)',
+                          color: 'var(--text)',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Change Password
+                      </button>
+                    ) : (
+                      <form
+                        onSubmit={async (e) => {
+                          e.preventDefault();
+                          setPasswordStatus(null);
+                          if (newPasswordInput.length < 8) {
+                            setPasswordStatus({ text: 'New password must be at least 8 characters.', ok: false });
+                            return;
+                          }
+                          try {
+                            const res = await (authClient as any).changePassword({
+                              currentPassword: currentPasswordInput,
+                              newPassword: newPasswordInput,
+                              revokeOtherSessions: false,
+                            });
+                            if (res?.error) {
+                              setPasswordStatus({ text: res.error.message || 'Could not update password.', ok: false });
+                            } else {
+                              setPasswordStatus({ text: 'Password updated successfully.', ok: true });
+                              setCurrentPasswordInput('');
+                              setNewPasswordInput('');
+                            }
+                          } catch {
+                            setPasswordStatus({ text: 'Could not update password.', ok: false });
+                          }
+                        }}
+                        style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '360px' }}
+                      >
+                        <input
+                          type="password"
+                          required
+                          value={currentPasswordInput}
+                          onChange={(e) => setCurrentPasswordInput(e.target.value)}
+                          placeholder="Current password"
+                          className="auth-input-field"
+                        />
+                        <input
+                          type="password"
+                          required
+                          value={newPasswordInput}
+                          onChange={(e) => setNewPasswordInput(e.target.value)}
+                          placeholder="New password (min. 8 characters)"
+                          className="auth-input-field"
+                        />
+                        {passwordStatus && (
+                          <div style={{ fontSize: '12px', color: passwordStatus.ok ? 'var(--green)' : '#ef4444' }}>
+                            {passwordStatus.text}
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', gap: '8px' }}>
+                          <button
+                            type="submit"
+                            style={{
+                              padding: '8px 16px',
+                              borderRadius: 'var(--r-md)',
+                              background: 'var(--accent)',
+                              color: '#ffffff',
+                              border: 'none',
+                              fontSize: '13px',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            Update Password
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShowChangePassword(false)}
+                            style={{
+                              padding: '8px 14px',
+                              borderRadius: 'var(--r-md)',
+                              background: 'var(--bg-card-subtle)',
+                              border: '1px solid var(--border)',
+                              color: 'var(--text-muted)',
+                              fontSize: '13px',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
-        )}
+          );
+        })()}
 
         {/* ============================================================
             VIEW 4: HELP & COMMUNITY VIEW
             ============================================================ */}
         {activeView === 'help' && (
           <div className="animate-fade-in help-page-container">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '18px' }}>
-              <HelpCircle width={20} height={20} color="var(--accent)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
+              <HelpCircle width={22} height={22} color="var(--accent)" />
               <h1 className="help-page-title">
                 Help & Community Support
               </h1>
             </div>
 
-            {/* Frequently Asked Questions */}
-            <div className="help-card">
-              <h2 className="help-card-title">
-                Frequently Asked Questions
-              </h2>
-              <div className="faq-list">
-                <div>
-                  <h3 className="faq-question">
-                    1. Is everything on this website really 100% free?
-                  </h3>
-                  <p className="faq-answer">
-                    Yes! All lectures, PDF notes, and resources are curated and accessible completely free with no subscriptions or paywalls.
-                  </p>
-                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* LEFT COLUMN (7 cols): Frequently Asked Questions Accordion */}
+              <div className="lg:col-span-7">
+                <div
+                  className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--r-xl)] p-5 sm:p-6"
+                  style={{ boxShadow: 'var(--sh-card)' }}
+                >
+                  <h2 className="help-card-title" style={{ marginBottom: '14px' }}>
+                    Frequently Asked Questions
+                  </h2>
 
-                <div>
-                  <h3 className="faq-question">
-                    2. Why is student login required?
-                  </h3>
-                  <p className="faq-answer">
-                    Creating a student account syncs your watched lecture history, progress percentage, and last-played lectures across all your devices securely.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="faq-question">
-                    3. How do I report a broken video link or missing notes?
-                  </h3>
-                  <p className="faq-answer">
-                    You can directly report any broken link to the developer via Telegram @chatstubot or post in our official WhatsApp channel for quick resolution.
-                  </p>
+                  <div className="flex flex-col divide-y divide-[var(--border)]">
+                    {[
+                      {
+                        q: '1. Is everything on this website really 100% free?',
+                        a: 'Yes! All lectures, PDF notes, and resources are curated and accessible completely free with no subscriptions or paywalls.',
+                      },
+                      {
+                        q: '2. Why is student login required?',
+                        a: 'Creating a student account syncs your watched lecture history, saved videos, bookmarked batches, and last-played lectures across all your devices securely.',
+                      },
+                      {
+                        q: '3. How do I report a broken video link or missing notes?',
+                        a: 'You can directly report any broken link to the developer via Telegram @chatstubot or check updates in our official WhatsApp channel for quick resolution.',
+                      },
+                      {
+                        q: '4. Can I watch lectures offline or on mobile?',
+                        a: 'You can use the Stutosed Android app or bookmark your favorite batches in My Library so you can resume right where you left off on any device.',
+                      },
+                    ].map((item, idx) => {
+                      const isOpen = openFaqIndex === idx;
+                      return (
+                        <div key={item.q} className="py-3.5 first:pt-1 last:pb-1">
+                          <button
+                            type="button"
+                            onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                            aria-expanded={isOpen}
+                            className="w-full flex items-center justify-between gap-3 text-left cursor-pointer bg-transparent border-0 p-0"
+                          >
+                            <span className="faq-question" style={{ margin: 0 }}>
+                              {item.q}
+                            </span>
+                            <ChevronDown
+                              width={16}
+                              height={16}
+                              className={`shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                                isOpen ? 'rotate-180 text-[var(--accent)]' : ''
+                              }`}
+                            />
+                          </button>
+                          {isOpen && (
+                            <p className="faq-answer" style={{ marginTop: '8px', paddingRight: '20px' }}>
+                              {item.a}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Direct Community Channels */}
-            <div className="help-card">
-              <h2 className="help-card-title">
-                Connect Directly with Community
-              </h2>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {/* Official WhatsApp Channel */}
-                <a
-                  href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="help-channel-btn"
-                  style={{
-                    background: '#229ED9',
-                    color: '#ffffff',
-                    boxShadow: '0 2px 10px rgba(34,158,217,0.25)',
-                  }}
+              {/* RIGHT COLUMN (5 cols): Community Channels + Privacy & Terms */}
+              <div className="lg:col-span-5 flex flex-col gap-5">
+                {/* Direct Community Channels */}
+                <div
+                  className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--r-xl)] p-5 sm:p-6"
+                  style={{ boxShadow: 'var(--sh-card)' }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                    <Send width={16} height={16} />
-                    <span>Official WhatsApp Channel</span>
+                  <h2 className="help-card-title" style={{ marginBottom: '14px' }}>
+                    Connect Directly with Community
+                  </h2>
+
+                  <div className="flex flex-col gap-2.5">
+                    {/* Official WhatsApp Channel */}
+                    <a
+                      href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-black/[0.025] dark:bg-white/[0.04] px-3.5 py-3 no-underline transition-all duration-150 hover:border-[#25D366]/45 hover:bg-[#25D366]/[0.06]"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+                          </svg>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] font-semibold text-[var(--text)] leading-tight">
+                            Official WhatsApp Channel
+                          </div>
+                          <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
+                            New batch alerts, lecture drops & PDF updates
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowRight width={15} height={15} className="shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#25D366]" />
+                    </a>
+
+                    {/* Contact Developer DM */}
+                    <a
+                      href="https://t.me/chatstubot"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-black/[0.025] dark:bg-white/[0.04] px-3.5 py-3 no-underline transition-all duration-150 hover:border-[var(--accent)]/45 hover:bg-[var(--accent)]/[0.06]"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0">
+                          <MessageSquare width={17} height={17} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] font-semibold text-[var(--text)] leading-tight">
+                            Contact Developer (@chatstubot)
+                          </div>
+                          <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
+                            Report broken links & request missing lectures
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowRight width={15} height={15} className="shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                    </a>
+
+                    {/* Discord Community (Dimmed / Coming Soon) */}
+                    <div
+                      aria-disabled="true"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-black/[0.02] dark:bg-white/[0.02] px-3.5 py-3 opacity-50 cursor-not-allowed select-none"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-neutral-500/15 text-neutral-500 dark:text-neutral-400 flex items-center justify-center shrink-0">
+                          <ExternalLink width={16} height={16} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[13.5px] font-semibold text-[var(--text)] leading-tight">
+                            Discord Community
+                          </div>
+                          <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
+                            Peer study groups & doubt discussions
+                          </div>
+                        </div>
+                      </div>
+                      <span className="shrink-0 text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] text-[var(--text-muted)]">
+                        Soon
+                      </span>
+                    </div>
                   </div>
-                  <ArrowRight width={15} height={15} />
-                </a>
+                </div>
 
-                {/* Contact Developer DM */}
-                <a
-                  href="https://t.me/chatstubot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="help-channel-btn"
-                  style={{
-                    background: 'var(--accent)',
-                    color: '#ffffff',
-                    boxShadow: '0 2px 10px rgba(204,120,92,0.25)',
-                  }}
+                {/* Legal & Privacy Center */}
+                <div
+                  className="bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--r-xl)] p-5 sm:p-6"
+                  style={{ boxShadow: 'var(--sh-card)' }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                    <MessageSquare width={16} height={16} />
-                    <span>Contact Developer (@chatstubot)</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                    <ShieldCheck width={17} height={17} color="var(--green)" />
+                    <h2 className="help-card-title" style={{ margin: 0 }}>
+                      Privacy, Transparency & Terms
+                    </h2>
                   </div>
-                  <ArrowRight width={15} height={15} />
-                </a>
-
-                {/* Discord Community */}
-                <button
-                  onClick={() => alert('Discord server link will be updated shortly! Please connect via our WhatsApp channel.')}
-                  className="help-channel-btn"
-                  style={{
-                    background: '#5865F2',
-                    color: '#ffffff',
-                    border: 'none',
-                    cursor: 'pointer',
-                    boxShadow: '0 2px 10px rgba(88,101,242,0.25)',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                    <ExternalLink width={16} height={16} />
-                    <span>Discord Community</span>
+                  <p className="faq-answer" style={{ marginBottom: '14px' }}>
+                    stutosed is built on strict student-first principles. We do not sell personal data, we do not host ads, and we respect educational fair use guidelines.
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    <button
+                      onClick={() => setPrivacyModalState({ isOpen: true, tab: 'privacy' })}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-black/[0.03] dark:bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text)] hover:border-[var(--accent)]/45 transition-colors cursor-pointer"
+                    >
+                      <ShieldCheck width={13} height={13} className="text-[var(--green)]" />
+                      <span>Read Privacy Policy</span>
+                    </button>
+                    <button
+                      onClick={() => setPrivacyModalState({ isOpen: true, tab: 'terms' })}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-black/[0.03] dark:bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text)] hover:border-[var(--accent)]/45 transition-colors cursor-pointer"
+                    >
+                      <Scale width={13} height={13} className="text-[var(--accent)]" />
+                      <span>Terms & Conditions</span>
+                    </button>
                   </div>
-                  <span style={{ fontSize: '10.5px', background: 'rgba(255,255,255,0.2)', padding: '2px 7px', borderRadius: '100px' }}>Soon</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Legal & Privacy Center */}
-            <div className="help-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '6px' }}>
-                <ShieldCheck width={17} height={17} color="var(--green)" />
-                <h2 className="help-card-title" style={{ margin: 0 }}>
-                  Privacy, Transparency & Terms
-                </h2>
-              </div>
-              <p className="faq-answer" style={{ marginBottom: '14px' }}>
-                stutosed is built on strict student-first principles. We do not sell personal data, we do not host ads, and we respect educational fair use guidelines.
-              </p>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                <button
-                  onClick={() => setPrivacyModalState({ isOpen: true, tab: 'privacy' })}
-                  className="btn-outline"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', padding: '6px 14px', cursor: 'pointer' }}
-                >
-                  <ShieldCheck width={13} height={13} />
-                  <span>Read Privacy Policy</span>
-                </button>
-                <button
-                  onClick={() => setPrivacyModalState({ isOpen: true, tab: 'terms' })}
-                  className="btn-outline"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', padding: '6px 14px', cursor: 'pointer' }}
-                >
-                  <Scale width={13} height={13} />
-                  <span>Terms & Conditions</span>
-                </button>
+                </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* UPGRADED MULTI-COLUMN FOOTER */}
+        {/* UPGRADED MULTI-COLUMN FOOTER (Hidden on Home) */}
+        {activeView !== 'home' && (
         <footer
           id="site-footer"
           style={{
             background: 'var(--bg-card)',
             borderTop: '1px solid var(--border)',
             padding: '48px 24px 32px',
-            marginTop: '60px',
+            marginTop: 'auto',
           }}
         >
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -2679,6 +2468,7 @@ export default function HomePage() {
             </div>
           </div>
         </footer>
+        )}
       </div>
 
       {/* Mobile Bottom Navigation Bar */}

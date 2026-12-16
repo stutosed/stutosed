@@ -17,6 +17,8 @@
     "@better-auth/infra": "^0.4.28",
     "@libsql/client": "^0.18.0",
     "@libsql/kysely-libsql": "^0.4.1",
+    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/react": "^0.1.0-beta.13",
     "better-auth": "^1.7.19",
     "hls.js": "^1.5.15",
     "kysely": "^0.29.8",

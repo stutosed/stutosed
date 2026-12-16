@@ -9,7 +9,7 @@ interface ProfileMenuProps {
   user: UserProfile | null;
   userName: string;
   theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  onToggleTheme: (e?: React.MouseEvent<HTMLElement>) => void;
   onSelectView: (view: AppView) => void;
   onOpenAuth: () => void;
   onSignOut: () => void;
@@ -338,8 +338,8 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
             </button>
 
             <button
-              onClick={() => {
-                onToggleTheme();
+              onClick={(e) => {
+                onToggleTheme(e);
               }}
               style={{
                 display: 'flex',

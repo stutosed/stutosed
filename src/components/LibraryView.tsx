@@ -36,7 +36,7 @@ import {
   GraduationCap,
   Sparkles,
   CheckCircle2,
-  RefreshCw,
+  ArrowRight,
 } from 'lucide-react';
 
 interface LibraryViewProps {
@@ -60,7 +60,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   const [expandedFolderId, setExpandedFolderId] = useState<string | null>(null);
   const [watchedMap, setWatchedMap] = useState<Record<string, number>>({});
   const [watchedLookup, setWatchedLookup] = useState<Record<string, WatchedLectureMatch>>({});
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
   // Sync state from in-memory Turso store and listen to real-time updates
   const reloadLibrary = () => {
@@ -83,11 +82,16 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     pullCloudUserData().catch(() => {});
 
     const handleUpdate = () => reloadLibrary();
+    const handleFocusSync = () => {
+      pullCloudUserData().then(() => reloadLibrary()).catch(() => {});
+    };
     window.addEventListener('stutosed_library_updated', handleUpdate);
     window.addEventListener('stutosed_progress_updated', handleUpdate);
+    window.addEventListener('focus', handleFocusSync);
     return () => {
       window.removeEventListener('stutosed_library_updated', handleUpdate);
       window.removeEventListener('stutosed_progress_updated', handleUpdate);
+      window.removeEventListener('focus', handleFocusSync);
     };
   }, []);
 
@@ -111,15 +115,94 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     };
   }, [watchedMap]);
 
-  const handleManualSync = async () => {
-    setIsRefreshing(true);
-    try {
-      await pullCloudUserData();
-      reloadLibrary();
-    } finally {
-      setIsRefreshing(false);
-    }
-  };
+  const suggestedCourses = useMemo(() => {
+    const preferredIds = ['parmar', 'banking-quant-hero', 'maths-spl-b43', 'english-spl'];
+    const picked = preferredIds
+      .map((id) => INITIAL_COURSES.find((c) => c.id === id))
+      .filter((c): c is Course => Boolean(c));
+    return picked.length > 0 ? picked : INITIAL_COURSES.slice(0, 4);
+  }, []);
+
+  const renderSuggestedBatches = () => (
+    <div style={{ marginTop: '28px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+          Suggested Batches to Explore
+        </h3>
+        <button
+          onClick={onExploreCourses}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--accent)',
+            fontSize: '13px',
+            fontWeight: 600,
+            cursor: 'pointer',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+          }}
+        >
+          <span>View All</span>
+          <ArrowRight width={14} height={14} />
+        </button>
+      </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+          gap: '14px',
+        }}
+      >
+        {suggestedCourses.map((course) => (
+          <div
+            key={course.id}
+            onClick={() => onSelectCourse(course)}
+            style={{
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--r-xl)',
+              padding: '18px',
+              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '12px',
+              boxShadow: 'var(--sh-card)',
+              transition: 'transform 0.2s ease',
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  padding: '3px 9px',
+                  borderRadius: 'var(--r-pill)',
+                  background: 'rgba(204, 120, 92, 0.12)',
+                  color: 'var(--accent)',
+                  marginBottom: '10px',
+                }}
+              >
+                {course.subject || 'Batch'}
+              </span>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }}>
+                {course.name}
+              </div>
+              <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '4px' }}>
+                {course.teacher || course.subname}
+              </div>
+            </div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12.5px', fontWeight: 700, color: 'var(--accent)' }}>
+              <span>Start Learning</span>
+              <ArrowRight width={14} height={14} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   const bookmarkedCourses = INITIAL_COURSES.filter((c) => bookmarkedIds.includes(c.id));
   const totalSavedVideos = batchFolders.reduce((acc, f) => acc + f.videos.length, 0);
@@ -140,22 +223,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
   return (
     <div className="library-view-container animate-fade-in">
-      {/* Top Navigation Header */}
-      <div className="library-header-bar">
-        <button className="library-back-btn" onClick={onBackHome}>
-          <ArrowLeft width={18} height={18} />
-          <span>Back to Home</span>
-        </button>
-
+      {/* Top Header */}
+      <div className="library-header-bar" style={{ marginBottom: '16px' }}>
         <div className="library-header-title-box">
-          <div className="library-badge">
-            <BookmarkCheck width={14} height={14} />
-            <span>Personalized Learning Hub</span>
-          </div>
           <h1 className="library-main-title">My Study Library</h1>
-          <p className="library-subtitle">
-            Your bookmarked batches and saved video lectures are automatically organized here.
-          </p>
         </div>
       </div>
 
@@ -187,38 +258,31 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           <span>Bookmarked Batches</span>
           <span className="tab-count-tag">{bookmarkedCourses.length}</span>
         </button>
-
-        <button
-          className="library-tab-pill"
-          onClick={handleManualSync}
-          disabled={isRefreshing}
-          title="Refresh from Turso Cloud"
-        >
-          <RefreshCw width={14} height={14} className={isRefreshing ? 'animate-spin' : ''} />
-          <span>{isRefreshing ? 'Syncing...' : 'Sync Turso'}</span>
-        </button>
       </div>
 
       {/* =========================================================================
-          TAB 0: WATCHED ACTIVITY (SYNCED FROM TURSO CLOUD)
+          TAB 0: WATCHED ACTIVITY
           ========================================================================= */}
       {activeTab === 'history' && (
         <div className="library-section">
           {watchedEntries.length === 0 ? (
-            <div className="library-empty-state">
-              <div className="empty-icon-wrap">
-                <CheckCircle2 width={36} height={36} color="var(--accent)" />
+            <>
+              <div className="library-empty-state">
+                <div className="empty-icon-wrap">
+                  <CheckCircle2 width={36} height={36} color="var(--accent)" />
+                </div>
+                <h3>No Watched Lectures Yet</h3>
+                <p>
+                  Sign in and watch any lecture or PDF across web or mobile — your progress syncs
+                  automatically here.
+                </p>
+                <button className="library-action-btn" onClick={onExploreCourses}>
+                  <BookOpen width={16} height={16} />
+                  <span>Explore All Batches</span>
+                </button>
               </div>
-              <h3>No Watched Lectures Yet</h3>
-              <p>
-                Sign in and watch any lecture or PDF across web or mobile — your progress syncs
-                live with Turso here.
-              </p>
-              <button className="library-action-btn" onClick={onExploreCourses}>
-                <BookOpen width={16} height={16} />
-                <span>Explore All Batches</span>
-              </button>
-            </div>
+              {renderSuggestedBatches()}
+            </>
           ) : (
             <div className="batch-folders-list">
               {watchedEntries.map(([watchKey, timestamp], idx) => {
@@ -291,20 +355,23 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       {activeTab === 'saved-videos' && (
         <div className="library-section">
           {batchFolders.length === 0 ? (
-            <div className="library-empty-state">
-              <div className="empty-icon-wrap">
-                <FolderHeart width={36} height={36} color="var(--accent)" />
+            <>
+              <div className="library-empty-state">
+                <div className="empty-icon-wrap">
+                  <FolderHeart width={36} height={36} color="var(--accent)" />
+                </div>
+                <h3>No Saved Videos Yet</h3>
+                <p>
+                  When you click <b>Save Video</b> while watching any lecture,
+                  it will automatically be saved into its batch folder here.
+                </p>
+                <button className="library-action-btn" onClick={onExploreCourses}>
+                  <BookOpen width={16} height={16} />
+                  <span>Explore All Batches</span>
+                </button>
               </div>
-              <h3>No Saved Videos Yet</h3>
-              <p>
-                When you click <b>Save Video</b> while watching any lecture,
-                it will automatically be saved into its batch folder here.
-              </p>
-              <button className="library-action-btn" onClick={onExploreCourses}>
-                <BookOpen width={16} height={16} />
-                <span>Explore All Batches</span>
-              </button>
-            </div>
+              {renderSuggestedBatches()}
+            </>
           ) : (
             <div className="batch-folders-list">
               {batchFolders.map((folder) => {
@@ -416,19 +483,22 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       {activeTab === 'bookmarks' && (
         <div className="library-section">
           {bookmarkedCourses.length === 0 ? (
-            <div className="library-empty-state">
-              <div className="empty-icon-wrap">
-                <BookmarkCheck width={36} height={36} color="var(--accent)" />
+            <>
+              <div className="library-empty-state">
+                <div className="empty-icon-wrap">
+                  <BookmarkCheck width={36} height={36} color="var(--accent)" />
+                </div>
+                <h3>No Bookmarked Batches Yet</h3>
+                <p>
+                  Click <b>Bookmark Batch</b> on any course card or video page to pin it here for quick access.
+                </p>
+                <button className="library-action-btn" onClick={onExploreCourses}>
+                  <BookOpen width={16} height={16} />
+                  <span>Explore All Batches</span>
+                </button>
               </div>
-              <h3>No Bookmarked Batches Yet</h3>
-              <p>
-                Click <b>Bookmark Batch</b> on any course card or video page to pin it here for quick access.
-              </p>
-              <button className="library-action-btn" onClick={onExploreCourses}>
-                <BookOpen width={16} height={16} />
-                <span>Explore All Batches</span>
-              </button>
-            </div>
+              {renderSuggestedBatches()}
+            </>
           ) : (
             <div className="bookmarked-courses-grid">
               {bookmarkedCourses.map((course) => (

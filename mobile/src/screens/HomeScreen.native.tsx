@@ -52,10 +52,12 @@ import {
 
 function getGreetingPrefix(): string {
   const hour = new Date().getHours();
-  if (hour >= 5 && hour < 12) return 'Good Morning';
-  if (hour >= 12 && hour < 17) return 'Good Afternoon';
-  if (hour >= 17 && hour < 21) return 'Good Evening';
-  return 'Good Night';
+  if (hour >= 5 && hour < 9) return 'Early start';
+  if (hour >= 9 && hour < 12) return "Ready for today's target";
+  if (hour >= 12 && hour < 17) return 'Keep the momentum going';
+  if (hour >= 17 && hour < 21) return 'Evening revision time';
+  if (hour >= 21 && hour < 24) return 'One last session';
+  return 'Late night grind';
 }
 
 function getInitials(name: string): string {
@@ -452,7 +454,7 @@ export const HomeScreen: React.FC = () => {
               </View>
               <View style={styles.trackTextWrap}>
                 <Text style={[styles.trackName, { color: colors.text }]} numberOfLines={1}>
-                  Government Exams
+                  Govt Exams
                 </Text>
                 <Text style={[styles.trackCount, { color: colors.govtIndigo }]}>
                   {govtBatchesCount} Batches

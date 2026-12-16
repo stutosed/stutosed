@@ -11,7 +11,7 @@ interface MobileHeaderProps {
   user: UserProfile | null;
   userName: string;
   theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  onToggleTheme: (e?: React.MouseEvent<HTMLElement>) => void;
   onSelectView: (view: AppView) => void;
   onSignOut: () => void;
   watchedCount: number;

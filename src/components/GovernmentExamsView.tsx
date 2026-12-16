@@ -57,9 +57,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['Banking'],
     description: 'SBI PO/Clerk, IBPS PO/Clerk, RRB, and RBI preparation with Complete Quantitative Aptitude & Speed Maths.',
     icon: Landmark,
-    accentColor: '#0ea5e9',
-    accentDim: 'rgba(14, 165, 233, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Aashish Arora Sir', 'Banking Quant Faculty'],
   },
   {
@@ -69,9 +69,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['Maths'],
     description: 'Complete Arithmetic, Advanced Algebra, Geometry, Trigonometry, and Calculation Speed mastery.',
     icon: Calculator,
-    accentColor: '#6366f1',
-    accentDim: 'rgba(99, 102, 241, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Gagan Pratap Sir', 'Abhinay Sharma Sir', 'Maths Faculty'],
   },
   {
@@ -81,9 +81,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['English'],
     description: 'Comprehensive Grammar rules, Vocabulary flashcards, Cloze tests, and Reading Comprehension.',
     icon: BookOpen,
-    accentColor: '#10b981',
-    accentDim: 'rgba(16, 185, 129, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Gopal Verma Sir', 'English Faculty'],
   },
   {
@@ -93,9 +93,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['Reasoning'],
     description: 'Verbal, Non-Verbal, Analytical puzzles, Syllogisms, Critical thinking, and Speed test series.',
     icon: Brain,
-    accentColor: '#f59e0b',
-    accentDim: 'rgba(245, 158, 11, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Piyush Varshney Sir', 'Reasoning Faculty'],
   },
   {
@@ -105,9 +105,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['General Knowledge'],
     description: 'Static GK, General Science, Indian History, Polity, Geography, and Revision lectures.',
     icon: Globe,
-    accentColor: '#06b6d4',
-    accentDim: 'rgba(6, 182, 212, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Parmar Sir'],
   },
   {
@@ -117,9 +117,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['Computer'],
     description: 'Computer fundamentals, hardware/software, networking, MS Office, and SSC qualifying syllabus.',
     icon: Monitor,
-    accentColor: '#3b82f6',
-    accentDim: 'rgba(59, 130, 246, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Yatendra Sir'],
   },
   {
@@ -129,9 +129,9 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     subjectMatches: ['SSC Complete'],
     description: 'All 4 Subjects (Maths + English + Reasoning + GS) bundled in integrated, exam-targeted programs.',
     icon: Trophy,
-    accentColor: '#8b5cf6',
-    accentDim: 'rgba(139, 92, 246, 0.12)',
-    accentGradient: 'linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%)',
+    accentColor: 'var(--accent)',
+    accentDim: 'rgba(204, 120, 92, 0.14)',
+    accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
     featuredEducators: ['Selection Faculty', 'Multiple Teachers', 'SSC Faculty'],
   },
 ];
@@ -166,6 +166,26 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [activityRevision, setActivityRevision] = useState(0);
   const lastTrackedDiscipline = useRef<{ id: GovtDisciplineId | null; scope: string }>({ id: null, scope: 'guest' });
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (activeDiscipline) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      } else if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeDiscipline]);
 
   // Refresh ordering when activity changes in this tab or another open tab.
   useEffect(() => {
@@ -215,24 +235,36 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
     [folderActivity]
   );
 
-  // Map courses to disciplines
+  // Map courses to disciplines + folder progress
   const disciplineStats = useMemo(() => {
-    const map = new Map<GovtDisciplineId, { courses: Course[]; videoCount: number; pdfCount: number }>();
+    const map = new Map<
+      GovtDisciplineId,
+      { courses: Course[]; videoCount: number; pdfCount: number; watchedCount: number }
+    >();
 
     GOVT_DISCIPLINES.forEach((disc) => {
       const discCourses = courses.filter((c) => disc.subjectMatches.includes(c.subject || ''));
       let vCount = 0;
       let pCount = 0;
+      let watchedBatches = 0;
       discCourses.forEach((c) => {
         const stats = countCourseStats(c);
         vCount += stats.videos;
         pCount += stats.resources;
+        if ((folderActivity[`course:${c.id}`]?.count || 0) > 0) {
+          watchedBatches += 1;
+        }
       });
-      map.set(disc.id, { courses: discCourses, videoCount: vCount, pdfCount: pCount });
+      map.set(disc.id, {
+        courses: discCourses,
+        videoCount: vCount,
+        pdfCount: pCount,
+        watchedCount: watchedBatches,
+      });
     });
 
     return map;
-  }, [courses]);
+  }, [courses, folderActivity]);
 
   // Overall Govt Exams Stats
   const overallStats = useMemo(() => {
@@ -312,45 +344,39 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
         {/* =========================================================
             HEADER & BREADCRUMBS
             ========================================================= */}
-        <div style={{ marginBottom: '24px' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontSize: '13px',
-              marginBottom: '10px',
-              flexWrap: 'wrap',
-            }}
-          >
-            {activeDiscipline ? (
-              <>
-                <button
-                  onClick={() => handleSelectDiscipline(null)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--accent)',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    padding: 0,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  <ArrowLeft width={14} height={14} />
-                  <span>All Govt Subjects</span>
-                </button>
-                <span style={{ color: 'var(--text-muted)' }}>/</span>
-                <span style={{ color: 'var(--text)', fontWeight: 600 }}>{currentDisciplineDef?.shortTitle}</span>
-              </>
-            ) : (
-              <>
-                <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Government Exam Preparation Hub</span>
-              </>
-            )}
-          </div>
+        <div style={{ marginBottom: '20px' }}>
+          {activeDiscipline && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '13px',
+                marginBottom: '10px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <button
+                onClick={() => handleSelectDiscipline(null)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--accent)',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  padding: 0,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <ArrowLeft width={14} height={14} />
+                <span>All Govt Subjects</span>
+              </button>
+              <span style={{ color: 'var(--text-muted)' }}>/</span>
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>{currentDisciplineDef?.shortTitle}</span>
+            </div>
+          )}
 
           <div
             style={{
@@ -361,11 +387,12 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            {/* Left: Icon + Title + Inline Batches Pill */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  width: '46px',
-                  height: '46px',
+                  width: '42px',
+                  height: '42px',
                   borderRadius: 'var(--r-lg)',
                   background: activeDiscipline ? currentDisciplineDef?.accentDim : 'rgba(99, 102, 241, 0.12)',
                   color: activeDiscipline ? currentDisciplineDef?.accentColor : '#6366f1',
@@ -378,61 +405,153 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                 }}
               >
                 {activeDiscipline && currentDisciplineDef ? (
-                  <currentDisciplineDef.icon width={24} height={24} />
+                  <currentDisciplineDef.icon width={22} height={22} />
                 ) : (
-                  <Layers width={24} height={24} />
+                  <Layers width={22} height={22} />
                 )}
               </div>
               <div>
-                <h1
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '24px',
-                    fontWeight: 700,
-                    color: 'var(--text)',
-                    margin: 0,
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {activeDiscipline && currentDisciplineDef
-                    ? currentDisciplineDef.title
-                    : 'Government Exam Courses'}
-                </h1>
-                <p
-                  style={{
-                    fontSize: '13.5px',
-                    color: 'var(--text-muted)',
-                    margin: '3px 0 0',
-                    lineHeight: 1.45,
-                  }}
-                >
-                  {activeDiscipline && currentDisciplineDef
-                    ? currentDisciplineDef.description
-                    : 'Structured curriculum folders for SSC CGL, CHSL, MTS, CPO, Railway, and State Examinations.'}
-                </p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <h1
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '23px',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      margin: 0,
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {activeDiscipline && currentDisciplineDef
+                      ? currentDisciplineDef.title
+                      : 'Government Exam Courses'}
+                  </h1>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--r-pill)',
+                      padding: '4px 11px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      boxShadow: 'var(--sh-card)',
+                    }}
+                  >
+                    <Layers width={13} height={13} style={{ color: 'var(--accent)' }} />
+                    <span>
+                      {(() => {
+                        const count = activeDiscipline
+                          ? currentDisciplineCourses.length
+                          : overallStats.totalCourses;
+                        return count === 1 ? '1 Batch' : `${count} Batches`;
+                      })()}
+                    </span>
+                  </div>
+                </div>
+
+                {activeDiscipline && currentDisciplineDef && (
+                  <p
+                    style={{
+                      fontSize: '13.5px',
+                      color: 'var(--text-muted)',
+                      margin: '3px 0 0',
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {currentDisciplineDef.description}
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Overall Quick Stats Badge Cluster */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--r-pill)',
-                padding: '6px 14px',
-                boxShadow: 'var(--sh-card)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
-                <Layers width={14} height={14} style={{ color: 'var(--accent)' }} />
-                <span>
-                  {activeDiscipline ? currentDisciplineCourses.length : overallStats.totalCourses} Batches
-                </span>
+            {/* Right: Inline Search Bar (Level 1) */}
+            {!activeDiscipline && (
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  maxWidth: '360px',
+                  flex: '1 1 280px',
+                }}
+              >
+                <Search
+                  width={16}
+                  height={16}
+                  style={{
+                    position: 'absolute',
+                    left: '14px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: 'var(--text-muted)',
+                    pointerEvents: 'none',
+                  }}
+                />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={globalSearch}
+                  onChange={(e) => setGlobalSearch(e.target.value)}
+                  placeholder="Search courses, teachers, or topics..."
+                  style={{
+                    width: '100%',
+                    padding: '10px 64px 10px 40px',
+                    borderRadius: 'var(--r-pill)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border)',
+                    fontSize: '13.5px',
+                    color: 'var(--text)',
+                    boxShadow: 'var(--sh-card)',
+                    outline: 'none',
+                    transition: 'all 0.2s ease',
+                  }}
+                />
+                {globalSearch ? (
+                  <button
+                    onClick={() => setGlobalSearch('')}
+                    aria-label="Clear search"
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--text-muted)',
+                      cursor: 'pointer',
+                      padding: '4px',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <X width={15} height={15} />
+                  </button>
+                ) : (
+                  <kbd
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--text-muted)',
+                      background: 'var(--bg-card-subtle)',
+                      border: '1px solid var(--border)',
+                      borderRadius: '6px',
+                      padding: '2px 6px',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    Ctrl K
+                  </kbd>
+                )}
               </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -441,66 +560,6 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
             ========================================================= */}
         {!activeDiscipline && (
           <div className="gov-level-1-hub">
-            {/* Global Search Bar */}
-            <div style={{ marginBottom: '28px' }}>
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '720px',
-                  margin: '0 auto',
-                }}
-              >
-                <Search
-                  width={18}
-                  height={18}
-                  style={{
-                    position: 'absolute',
-                    left: '16px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    color: 'var(--text-muted)',
-                    pointerEvents: 'none',
-                  }}
-                />
-                <input
-                  type="search"
-                  value={globalSearch}
-                  onChange={(e) => setGlobalSearch(e.target.value)}
-                  placeholder="Quick search all Govt courses, teachers, or topics (e.g. Gagan Sir, Geometry, English)..."
-                  style={{
-                    width: '100%',
-                    padding: '13px 44px 13px 46px',
-                    borderRadius: 'var(--r-pill)',
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border)',
-                    fontSize: '14px',
-                    color: 'var(--text)',
-                    boxShadow: 'var(--sh-card)',
-                    outline: 'none',
-                    transition: 'all 0.2s ease',
-                  }}
-                />
-                {globalSearch && (
-                  <button
-                    onClick={() => setGlobalSearch('')}
-                    style={{
-                      position: 'absolute',
-                      right: '16px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--text-muted)',
-                      cursor: 'pointer',
-                      padding: '4px',
-                    }}
-                  >
-                    <X width={16} height={16} />
-                  </button>
-                )}
-              </div>
-            </div>
 
             {/* IF GLOBAL SEARCH IS ACTIVE: Show Instant Search Results */}
             {globalSearch.trim() !== '' ? (
@@ -559,23 +618,6 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
               </div>
             ) : (
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ marginBottom: '18px' }}>
-                  <h2
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '20px',
-                      fontWeight: 700,
-                      color: 'var(--text)',
-                      margin: 0,
-                    }}
-                  >
-                    Explore by Subject Discipline
-                  </h2>
-                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
-                    Select a subject folder below to discover specialized faculty batches and focused study material. Your frequently opened folders appear first.
-                  </p>
-                </div>
-
                   <div
                     style={{
                       display: 'grid',
@@ -584,7 +626,12 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                     }}
                   >
                     {sortedDisciplines.map((disc) => {
-                      const stat = disciplineStats.get(disc.id) || { courses: [], videoCount: 0, pdfCount: 0 };
+                      const stat = disciplineStats.get(disc.id) || {
+                        courses: [],
+                        videoCount: 0,
+                        pdfCount: 0,
+                        watchedCount: 0,
+                      };
                       const DiscIcon = disc.icon;
 
                       return (
@@ -607,18 +654,6 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                             transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                           }}
                         >
-                          {/* Corner Glow Accent */}
-                          <div
-                            style={{
-                              position: 'absolute',
-                              top: 0,
-                              left: 0,
-                              right: 0,
-                              height: '4px',
-                              background: disc.accentGradient,
-                            }}
-                          />
-
                           <div>
                             {/* Card Top: Icon & Folder Badge */}
                             <div
@@ -655,7 +690,7 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                                   color: disc.accentColor,
                                 }}
                               >
-                                {stat.courses.length} Batches
+                                {stat.courses.length === 1 ? '1 Batch' : `${stat.courses.length} Batches`}
                               </span>
                             </div>
 
@@ -705,28 +740,17 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                             </div>
                           </div>
 
-                          {/* Card Footer: Metadata Counts & Arrow Action */}
+                          {/* Card Footer: Explore Action */}
                           <div
                             style={{
                               paddingTop: '14px',
                               borderTop: '1px solid var(--border)',
                               display: 'flex',
                               alignItems: 'center',
-                              justifyContent: 'space-between',
+                              justifyContent: 'flex-end',
                               fontSize: '12px',
                             }}
                           >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-muted)' }}>
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
-                                <Video width={12} height={12} style={{ color: disc.accentColor }} />
-                                <span>{stat.videoCount} Videos</span>
-                              </span>
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
-                                <FileText width={12} height={12} style={{ color: disc.accentColor }} />
-                                <span>{stat.pdfCount} PDFs</span>
-                              </span>
-                            </div>
-
                             <div
                               style={{
                                 display: 'inline-flex',

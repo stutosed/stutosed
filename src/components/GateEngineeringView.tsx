@@ -151,7 +151,28 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
   const [activeLectureIndex, setActiveLectureIndex] = useState<number>(0);
 
   const [lectureSearch, setLectureSearch] = useState<string>('');
+  const [gateSearch, setGateSearch] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const gateSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (currentStep !== 'branches') return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        gateSearchInputRef.current?.focus();
+      } else if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        e.preventDefault();
+        gateSearchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentStep]);
 
   // Sync with incoming step/branch/institute/subject prop
   useEffect(() => {
@@ -298,13 +319,14 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
   }
 
   return (
-    <div className="gate-view-container animate-fade-in" style={{ padding: '8px 0 48px' }}>
+    <div className="gate-view-container animate-fade-in" style={{ padding: '28px 0 48px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
         {/* =========================================================
             HEADER & BREADCRUMBS
             ========================================================= */}
         <div style={{ marginBottom: '28px' }}>
           {/* Breadcrumb Navigation Trail */}
+          {currentStep !== 'branches' && (
           <div
             style={{
               display: 'flex',
@@ -315,10 +337,6 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
               flexWrap: 'wrap',
             }}
           >
-            {currentStep === 'branches' && (
-              <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>GATE Engineering Hub</span>
-            )}
-
             {currentStep === 'institutes' && (
               <>
                 <button
@@ -393,8 +411,9 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
               </>
             )}
           </div>
+          )}
 
-          {/* Section Title & Description */}
+          {/* Section Title & Inline Search */}
           <div
             style={{
               display: 'flex',
@@ -404,39 +423,62 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  width: '46px',
-                  height: '46px',
+                  width: '42px',
+                  height: '42px',
                   borderRadius: 'var(--r-lg)',
-                  background: 'rgba(245, 158, 11, 0.12)',
-                  color: '#f59e0b',
+                  background: 'rgba(204, 120, 92, 0.14)',
+                  color: 'var(--accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 4px 14px rgba(245, 158, 11, 0.2)',
+                  boxShadow: '0 4px 14px rgba(204, 120, 92, 0.2)',
                 }}
               >
-                <Cpu width={24} height={24} />
+                <Cpu width={22} height={22} />
               </div>
 
               <div>
-                <h1
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '24px',
-                    fontWeight: 700,
-                    color: 'var(--text)',
-                    margin: 0,
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {currentStep === 'branches' && 'GATE Engineering Preparation'}
-                  {currentStep === 'institutes' && 'ECE — Electronics & Communication'}
-                  {currentStep === 'subjects' && 'Made Easy — GATE ECE'}
-                </h1>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <h1
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '23px',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      margin: 0,
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {currentStep === 'branches' && 'GATE Engineering Preparation'}
+                    {currentStep === 'institutes' && 'ECE — Electronics & Communication'}
+                    {currentStep === 'subjects' && 'Made Easy — GATE ECE'}
+                  </h1>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--r-pill)',
+                      padding: '4px 11px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: 'var(--text)',
+                      boxShadow: 'var(--sh-card)',
+                    }}
+                  >
+                    <Layers width={13} height={13} style={{ color: 'var(--accent)' }} />
+                    <span>1 Branch (ECE)</span>
+                  </div>
+                </div>
+
+                {currentStep !== 'branches' && (
                 <p
                   style={{
                     fontSize: '13.5px',
@@ -445,39 +487,97 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                     lineHeight: 1.45,
                   }}
                 >
-                  {currentStep === 'branches' &&
-                    'Syllabus-aligned preparation for Electronics, Electrical, Mechanical & Computer Science branches.'}
                   {currentStep === 'institutes' &&
                     'Select coaching provider to explore specialized modules for Electronics & Communication Engineering.'}
                   {currentStep === 'subjects' &&
                     'Curated subject playlists and full-length video courses from Made Easy faculty.'}
                 </p>
+                )}
               </div>
             </div>
 
-            {/* Quick Stats Pill */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--r-pill)',
-                padding: '6px 14px',
-                boxShadow: 'var(--sh-card)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
-                <Layers width={14} height={14} style={{ color: '#f59e0b' }} />
-                <span>1 Branch (ECE)</span>
+            {currentStep === 'branches' && (
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  maxWidth: '360px',
+                  flex: '1 1 280px',
+                }}
+              >
+                <Search
+                  width={16}
+                  height={16}
+                  style={{
+                    position: 'absolute',
+                    left: '14px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: 'var(--text-muted)',
+                    pointerEvents: 'none',
+                  }}
+                />
+                <input
+                  ref={gateSearchInputRef}
+                  type="search"
+                  value={gateSearch}
+                  onChange={(e) => setGateSearch(e.target.value)}
+                  placeholder="Search GATE courses, subjects, or topics..."
+                  style={{
+                    width: '100%',
+                    padding: '10px 64px 10px 40px',
+                    borderRadius: 'var(--r-pill)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border)',
+                    fontSize: '13.5px',
+                    color: 'var(--text)',
+                    boxShadow: 'var(--sh-card)',
+                    outline: 'none',
+                    transition: 'all 0.2s ease',
+                  }}
+                />
+                {gateSearch ? (
+                  <button
+                    onClick={() => setGateSearch('')}
+                    aria-label="Clear search"
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--text-muted)',
+                      cursor: 'pointer',
+                      padding: '4px',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <X width={15} height={15} />
+                  </button>
+                ) : (
+                  <kbd
+                    style={{
+                      position: 'absolute',
+                      right: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--text-muted)',
+                      background: 'var(--bg-card-subtle)',
+                      border: '1px solid var(--border)',
+                      borderRadius: '6px',
+                      padding: '2px 6px',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    Ctrl K
+                  </kbd>
+                )}
               </div>
-              <span style={{ color: 'var(--border)' }}>•</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
-                <Video width={13} height={13} style={{ color: '#10b981' }} />
-                <span>36 Lectures</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -486,22 +586,89 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
             ========================================================= */}
         {currentStep === 'branches' && (
           <div className="gate-branches-step animate-fade-in">
-            <div style={{ marginBottom: '18px' }}>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '20px',
-                  fontWeight: 700,
-                  color: 'var(--text)',
-                  margin: 0,
-                }}
-              >
-                Select Engineering Branch
-              </h2>
-              <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0 0' }}>
-                Explore comprehensive coaching modules curated by engineering disciplines.
-              </p>
-            </div>
+            {gateSearch.trim() !== '' ? (() => {
+              const q = gateSearch.trim().toLowerCase();
+              const allItems = (course?.tabs || []).flatMap((t) => t.items || []);
+              const matchingLectures = allItems
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) =>
+                  `${item.label || ''} ${item.subject || ''} ${item.topic || ''}`.toLowerCase().includes(q)
+                );
+              const matchesBranch = 'ece electronics communication signals systems made easy'.includes(q);
+              return (
+                <div style={{ marginBottom: '24px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                    <h2 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+                      Search Results ({matchingLectures.length > 0 ? `${matchingLectures.length} Lectures` : matchesBranch ? '1 Branch' : '0 Results'})
+                    </h2>
+                    <button
+                      onClick={() => setGateSearch('')}
+                      style={{ background: 'none', border: 'none', color: 'var(--accent)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+                    >
+                      Clear Search
+                    </button>
+                  </div>
+                  {matchingLectures.length > 0 ? (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '14px' }}>
+                      {matchingLectures.map(({ item, idx }) => (
+                        <div
+                          key={item.id || idx}
+                          onClick={() => {
+                            setSelectedBranch('ECE');
+                            setSelectedInstitute('Made Easy');
+                            setSelectedSubject('Signal and System');
+                            setActiveLectureIndex(idx);
+                            setGateStep('lectures');
+                            onStepChange?.('lectures', 'ECE', 'Made Easy', 'Signal and System', '/ece/made-easy/signal-and-system');
+                          }}
+                          style={{
+                            background: 'var(--bg-card)',
+                            border: '1px solid var(--border)',
+                            borderRadius: 'var(--r-lg)',
+                            padding: '14px 16px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '12px',
+                            boxShadow: 'var(--sh-card)',
+                          }}
+                        >
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              {item.label}
+                            </div>
+                            <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                              Made Easy • Signals & Systems
+                            </div>
+                          </div>
+                          <Play width={16} height={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : matchesBranch ? (
+                    <div
+                      onClick={handleOpenEce}
+                      style={{
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 'var(--r-xl)',
+                        padding: '20px',
+                        cursor: 'pointer',
+                        maxWidth: '400px',
+                      }}
+                    >
+                      <div style={{ fontWeight: 700, fontSize: '16px', color: 'var(--text)' }}>ECE (Electronics & Communication)</div>
+                      <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '4px' }}>Made Easy • 36 Lectures</div>
+                    </div>
+                  ) : (
+                    <div style={{ padding: '28px', textAlign: 'center', color: 'var(--text-muted)', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)' }}>
+                      No matching GATE courses or lectures found for &ldquo;{gateSearch}&rdquo;.
+                    </div>
+                  )}
+                </div>
+              );
+            })() : (
 
             <div
               style={{
@@ -529,18 +696,6 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                   transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                {/* Accent Line */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                  }}
-                />
-
                 <div>
                   <div
                     style={{
@@ -555,8 +710,8 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                         width: '48px',
                         height: '48px',
                         borderRadius: 'var(--r-lg)',
-                        background: 'rgba(245, 158, 11, 0.12)',
-                        color: '#f59e0b',
+                        background: 'rgba(204, 120, 92, 0.14)',
+                        color: 'var(--accent)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -572,8 +727,8 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                         fontWeight: 700,
                         padding: '4px 10px',
                         borderRadius: 'var(--r-pill)',
-                        background: 'rgba(245, 158, 11, 0.12)',
-                        color: '#f59e0b',
+                        background: 'rgba(204, 120, 92, 0.14)',
+                        color: 'var(--accent)',
                       }}
                     >
                       Active Track
@@ -644,7 +799,7 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--text-muted)' }}>
-                    <Video width={12} height={12} style={{ color: '#f59e0b' }} />
+                    <Video width={12} height={12} style={{ color: 'var(--accent)' }} />
                     <span>36 Video Lectures</span>
                   </span>
 
@@ -653,7 +808,7 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '4px',
-                      color: '#f59e0b',
+                      color: 'var(--accent)',
                       fontWeight: 700,
                     }}
                   >
@@ -663,6 +818,7 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                 </div>
               </div>
             </div>
+            )}
           </div>
         )}
 
@@ -714,17 +870,6 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                   transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-                  }}
-                />
-
                 <div>
                   <div
                     style={{
@@ -885,17 +1030,6 @@ export const GateEngineeringView: React.FC<GateEngineeringViewProps> = ({
                   transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '4px',
-                    background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-hover, #ff5722) 100%)',
-                  }}
-                />
-
                 <div>
                   <div
                     style={{

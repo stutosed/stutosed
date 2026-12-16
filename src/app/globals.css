@@ -1,3 +1,6 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ================================================================
    STUTOSED — DESIGN SYSTEM (Claude Editorial Style + Atyp Typography)
    ================================================================ */
@@ -175,23 +178,89 @@
 }
 
 /* 2. RESET + BASE */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1.55;
-  overflow-x: hidden;
-  min-height: 100vh;
-  transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; border: none; background: none; font-family: var(--font-sans); color: inherit; }
+  img { display: block; max-width: 100%; }
+  input { font-family: var(--font-sans); }
+  svg { flex-shrink: 0; }
 }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; border: none; background: none; font-family: var(--font-sans); color: inherit; }
-img { display: block; max-width: 100%; }
-input { font-family: var(--font-sans); }
-svg { flex-shrink: 0; }
+
+/* Circular Halo Theme Sweep (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Morphing Organic Aura Shapes on Home */
+@keyframes homeHaloFloat {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    border-radius: 62% 38% 72% 28% / 44% 66% 34% 56%;
+  }
+  25% {
+    transform: translate(-45%, -54%) rotate(45deg) scale(1.08, 0.94);
+    border-radius: 42% 58% 36% 64% / 62% 34% 66% 38%;
+  }
+  50% {
+    transform: translate(-53%, -46%) rotate(110deg) scale(0.95, 1.08);
+    border-radius: 70% 30% 52% 48% / 38% 72% 28% 62%;
+  }
+  75% {
+    transform: translate(-47%, -48%) rotate(165deg) scale(1.06, 0.96);
+    border-radius: 36% 64% 68% 32% / 56% 42% 58% 44%;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(220deg) scale(1);
+    border-radius: 62% 38% 72% 28% / 44% 66% 34% 56%;
+  }
+}
+
+@keyframes homeHaloDrift {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    border-radius: 38% 62% 46% 54% / 64% 36% 68% 32%;
+  }
+  33% {
+    transform: translate(-56%, -47%) rotate(-70deg) scale(1.1, 0.92);
+    border-radius: 66% 34% 32% 68% / 42% 68% 32% 58%;
+  }
+  66% {
+    transform: translate(-44%, -53%) rotate(-145deg) scale(0.92, 1.09);
+    border-radius: 48% 52% 66% 34% / 70% 30% 54% 46%;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-220deg) scale(1);
+    border-radius: 38% 62% 46% 54% / 64% 36% 68% 32%;
+  }
+}
+
+.home-halo-primary {
+  animation: homeHaloFloat 14s ease-in-out infinite alternate;
+}
+
+.home-halo-secondary {
+  animation: homeHaloDrift 17s ease-in-out infinite alternate;
+}
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
@@ -279,6 +348,8 @@ svg { flex-shrink: 0; }
 #main-content-layout {
   margin-left: var(--sidebar-w);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   transition: margin-left 0.3s cubic-bezier(0.16,1,0.3,1), background 0.25s ease;
 }
@@ -2453,9 +2524,10 @@ button[class*="nextjs"] {
 
 /* Responsive Profile Page Styles */
 .profile-page-container {
-  max-width: 900px;
+  max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
-  padding: 16px 24px 60px;
+  padding: 28px 24px 48px;
 }
 .profile-page-header {
   display: flex;
@@ -2641,9 +2713,10 @@ button[class*="nextjs"] {
 
 /* Responsive Help & Support View Styles */
 .help-page-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 16px 20px 50px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0;
+  padding: 24px 28px 48px;
 }
 .help-page-title {
   font-family: var(--font-display);
@@ -2657,8 +2730,7 @@ button[class*="nextjs"] {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  padding: 20px 22px;
   box-shadow: var(--sh-card);
 }
 .help-card-title {
@@ -3142,9 +3214,10 @@ button[class*="nextjs"] {
    MY LIBRARY & BOOKMARKS VIEW STYLES
    ========================================================================== */
 .library-view-container {
-  max-width: 1240px;
+  max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
-  padding: 16px 24px 60px;
+  padding: 28px 24px 48px;
 }
 .library-header-bar {
   display: flex;
@@ -3201,7 +3274,14 @@ button[class*="nextjs"] {
   padding: 5px;
   border-radius: var(--r-pill);
   width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   margin-bottom: 18px;
+}
+.library-tabs-dock::-webkit-scrollbar {
+  display: none;
 }
 .library-tab-pill {
   display: inline-flex;
@@ -3214,8 +3294,22 @@ button[class*="nextjs"] {
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+@media (max-width: 640px) {
+  .library-tabs-dock {
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+  }
+  .library-tab-pill {
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
 }
 .library-tab-pill.active {
   background: var(--accent);
@@ -3235,12 +3329,12 @@ button[class*="nextjs"] {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 50px 20px;
+  padding: 40px 24px;
   background: var(--bg-card);
   border: 1px dashed var(--border);
   border-radius: var(--r-xl);
-  max-width: 520px;
-  margin: 20px auto;
+  width: 100%;
+  margin: 12px 0;
 }
 .library-empty-state .empty-icon-wrap {
   width: 64px;

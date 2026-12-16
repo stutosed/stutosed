@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Home, BookOpen, Moon, Sun, User, HelpCircle, GraduationCap, Landmark, Sparkles, BookmarkCheck, Atom, Cpu } from 'lucide-react';
+import { Home, BookOpen, Moon, Sun, User, HelpCircle, GraduationCap, Landmark, LogIn, BookmarkCheck, Atom, Cpu } from 'lucide-react';
 import { UserProfile } from '@/types';
 import { getInitials, getAvatarGradient } from '@/components/ProfileMenu';
 import { COURSE_CATEGORIES } from '@/config/categories';
@@ -12,7 +12,7 @@ interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
   theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  onToggleTheme: (e?: React.MouseEvent<HTMLElement>) => void;
   user: UserProfile | null;
   userName: string;
   activeView: AppView;
@@ -228,7 +228,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </span>
             </div>
             {!user && (
-              <Sparkles width={14} height={14} style={{ color: 'var(--accent)' }} />
+              <LogIn width={14} height={14} style={{ color: 'var(--accent)' }} />
             )}
           </button>
         </div>

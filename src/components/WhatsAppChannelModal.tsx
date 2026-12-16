@@ -104,7 +104,7 @@ export const WhatsAppChannelModal: React.FC = () => {
             lineHeight: 1.3,
           }}
         >
-          Join Stutosed WhatsApp Channel
+          Join WhatsApp Channel
         </h3>
 
         <p
@@ -115,7 +115,7 @@ export const WhatsAppChannelModal: React.FC = () => {
             margin: '0 0 20px 0',
           }}
         >
-          Naye batches, daily lecture updates, PDFs aur app updates sabse pehle paane ke liye humara official WhatsApp Channel join karein.
+          Join our official WhatsApp Channel to get new batches, daily lecture updates, PDFs, and app updates first.
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

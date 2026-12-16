@@ -22,12 +22,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   isCompulsory = false,
 }) => {
   const [isSignUp, setIsSignUp] = useState(false);
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ text: string; type: 'error' | 'success' } | null>(null);
 
@@ -79,12 +78,35 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
 
     try {
-      if (isSignUp) {
-        if (password !== confirmPassword) {
-          setMessage({ text: 'Passwords do not match.', type: 'error' });
+      if (isForgotPassword) {
+        try {
+          if (typeof (authClient as any).requestPasswordReset === 'function') {
+            await (authClient as any).requestPasswordReset({
+              email: cleanEmail,
+              redirectTo: `${window.location.origin}/login`,
+            });
+          } else if (typeof (authClient as any).forgetPassword === 'function') {
+            await (authClient as any).forgetPassword({
+              email: cleanEmail,
+              redirectTo: `${window.location.origin}/login`,
+            });
+          }
+          setMessage({
+            text: 'If an account exists for this email, a password reset link has been sent.',
+            type: 'success',
+          });
+        } catch {
+          setMessage({
+            text: 'Please contact support (@chatstubot) if you need help resetting your password.',
+            type: 'error',
+          });
+        } finally {
           setLoading(false);
-          return;
         }
+        return;
+      }
+
+      if (isSignUp) {
         if (password.length < 8) {
           setMessage({ text: 'Password must be at least 8 characters long.', type: 'error' });
           setLoading(false);
@@ -181,17 +203,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           overflow: 'hidden',
         }}
       >
-        {/* Top Decorative Animated Glowing Brand Gradient Bar */}
+        {/* Subtle Warm Top Highlight */}
         <div
           style={{
-            height: '4px',
-            background: 'linear-gradient(90deg, var(--accent), #f09d7e, var(--beu-blue), var(--govt-indigo), var(--accent))',
-            backgroundSize: '200% 100%',
-            animation: 'authBarFlow 3.2s linear infinite',
-            boxShadow: '0 0 14px rgba(204, 120, 92, 0.65), 0 0 24px rgba(59, 130, 246, 0.42)',
+            height: '2px',
+            background: 'linear-gradient(90deg, transparent, rgba(204, 120, 92, 0.55), transparent)',
           }}
         />
-        <style>{`@keyframes authBarFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }`}</style>
 
         {/* Close Button */}
         <button
@@ -216,58 +234,52 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <X width={16} height={16} />
         </button>
 
-        <div style={{ padding: '32px 28px 24px' }}>
-          {/* Brand Header */}
-          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
+        <div style={{ padding: '24px 26px 20px' }}>
+          {/* Compact Brand Header */}
+          <div style={{ textAlign: 'center', marginBottom: '16px' }}>
             <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(204, 120, 92, 0.2) 0%, rgba(204, 120, 92, 0.05) 70%, transparent 100%)',
-                border: '1.5px solid rgba(204, 120, 92, 0.35)',
-                color: 'var(--accent)',
-                marginBottom: '12px',
-                position: 'relative',
-                boxShadow: '0 0 24px rgba(204, 120, 92, 0.25)',
+                width: '44px',
+                height: '44px',
+                marginBottom: '10px',
               }}
             >
-              <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
-                <g style={{ transformOrigin: '24px 24px', animation: 'spinRays 20s linear infinite' }}>
-                  <line x1="24" y1="3" x2="24" y2="8" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-                  <line x1="24" y1="40" x2="24" y2="45" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-                  <line x1="3" y1="24" x2="8" y2="24" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-                  <line x1="40" y1="24" x2="45" y2="24" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" />
-                  <line x1="9" y1="9" x2="13" y2="13" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-                  <line x1="35" y1="35" x2="39" y2="39" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-                  <line x1="9" y1="39" x2="13" y2="35" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-                  <line x1="35" y1="13" x2="39" y2="9" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
-                </g>
-                <circle cx="24" cy="24" r="14" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.6" />
-                <circle cx="24" cy="24" r="7" fill="var(--accent)" />
-                <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
-              </svg>
+              <img
+                src="/favicon.png"
+                alt="stutosed"
+                width={44}
+                height={44}
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
             </div>
 
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '23px',
+                fontSize: '21px',
                 fontWeight: 700,
                 color: 'var(--text)',
-                margin: '0 0 4px',
+                margin: '0 0 3px',
                 letterSpacing: '-0.3px',
               }}
             >
-              {user ? 'Your Student Account' : isSignUp ? 'Create Student Account' : 'Sign In to stutosed'}
+              {user
+                ? 'Your Student Account'
+                : isForgotPassword
+                ? 'Reset your password'
+                : isSignUp
+                ? 'Create your account'
+                : 'Welcome back'}
             </h2>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>
+            <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', margin: 0 }}>
               {user
                 ? 'Your learning progress is synced with your account.'
-                : 'Free & permanent access to all courses, lectures & PDF notes.'}
+                : isForgotPassword
+                ? 'Enter your email to receive a reset link.'
+                : 'Free access to all courses, lectures & PDF notes.'}
             </p>
           </div>
 
@@ -443,10 +455,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
 
                 {/* Password Field */}
+                {!isForgotPassword && (
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                    Password
-                  </label>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                    <label style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)' }}>
+                      Password
+                    </label>
+                    {!isSignUp && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsForgotPassword(true);
+                          setMessage(null);
+                        }}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--accent)',
+                          fontSize: '11.5px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          padding: 0,
+                        }}
+                      >
+                        Forgot password?
+                      </button>
+                    )}
+                  </div>
                   <div style={{ position: 'relative' }}>
                     <Lock width={15} height={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
                     <input
@@ -478,6 +513,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </button>
                   </div>
 
+                  {isSignUp && (
+                    <div style={{ fontSize: '11px', color: 'var(--text-dim)', marginTop: '4px' }}>
+                      Min. 8 characters
+                    </div>
+                  )}
+
                   {/* Password Strength Indicator (Sign Up Only) */}
                   {isSignUp && password && (
                     <div style={{ marginTop: '6px' }}>
@@ -500,44 +541,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     </div>
                   )}
                 </div>
-
-                {/* Confirm Password Field (Sign Up Only) */}
-                {isSignUp && (
-                  <div>
-                    <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                      Confirm Password
-                    </label>
-                    <div style={{ position: 'relative' }}>
-                      <Lock width={15} height={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
-                      <input
-                        type={showConfirmPassword ? 'text' : 'password'}
-                        required
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="Re-enter your password"
-                        className="auth-input-field"
-                        style={{ paddingRight: '36px' }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        style={{
-                          position: 'absolute',
-                          right: '10px',
-                          top: '50%',
-                          transform: 'translateY(-50%)',
-                          background: 'none',
-                          border: 'none',
-                          color: 'var(--text-dim)',
-                          cursor: 'pointer',
-                          padding: '4px',
-                        }}
-                        tabIndex={-1}
-                      >
-                        {showConfirmPassword ? <EyeOff width={15} height={15} /> : <Eye width={15} height={15} />}
-                      </button>
-                    </div>
-                  </div>
                 )}
 
                 {/* Submit Action Button */}
@@ -561,68 +564,90 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   }}
                   className="auth-submit-btn"
                 >
-                  {loading ? 'Processing…' : isSignUp ? 'Create Free Account' : 'Sign In'}
+                  {loading
+                    ? 'Processing…'
+                    : isForgotPassword
+                    ? 'Send Reset Link'
+                    : isSignUp
+                    ? 'Create Free Account'
+                    : 'Sign In'}
                 </button>
               </form>
 
-              {/* Bottom Toggle Between Sign In & Sign Up */}
+              {/* Bottom Toggle Between Sign In / Sign Up / Back */}
               <div
                 style={{
                   textAlign: 'center',
-                  paddingTop: '14px',
+                  paddingTop: '12px',
                   borderTop: '1px solid var(--border)',
                   fontSize: '13px',
                 }}
               >
-                <span style={{ color: 'var(--text-muted)' }}>
-                  {isSignUp ? 'Already have an account? ' : 'New to stutosed? '}
-                </span>
+                {isForgotPassword ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsForgotPassword(false);
+                      setMessage(null);
+                    }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--accent)',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      padding: 0,
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Back to Sign In
+                  </button>
+                ) : (
+                  <>
+                    <span style={{ color: 'var(--text-muted)' }}>
+                      {isSignUp ? 'Already have an account? ' : 'New to stutosed? '}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsSignUp(!isSignUp);
+                        setMessage(null);
+                      }}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--accent)',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        padding: 0,
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      {isSignUp ? 'Sign In' : 'Create an Account'}
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Subtle Continue as Guest Text Link */}
+              {!isCompulsory && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsSignUp(!isSignUp);
-                    setMessage(null);
-                  }}
+                  onClick={onClose}
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: 'var(--accent)',
-                    fontWeight: 700,
+                    color: 'var(--text-dim)',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
                     cursor: 'pointer',
-                    padding: 0,
-                    textDecoration: 'underline',
+                    alignSelf: 'center',
+                    padding: '2px 8px',
                   }}
                 >
-                  {isSignUp ? 'Sign In' : 'Create an Account'}
+                  Continue as Guest
                 </button>
-              </div>
-
-              {/* Continue as Guest Button */}
-              <button
-                type="button"
-                onClick={onClose}
-                style={{
-                  width: '100%',
-                  padding: '11px 16px',
-                  borderRadius: 'var(--r-md)',
-                  background: 'var(--bg-card-subtle)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text)',
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                  marginTop: '4px',
-                }}
-                className="guest-continue-btn"
-              >
-                <span>Continue as Guest</span>
-                <ArrowRight width={14} height={14} />
-              </button>
+              )}
 
               {/* Compliance & Legal Links for Google OAuth & Search Console */}
               <p
