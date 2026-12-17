@@ -6,7 +6,7 @@
 
 export const ABYSS_API_ENDPOINT = 'https://api.abyss.to';
 export const ABYSS_PLAYER_BASE = 'https://player.abyssplayer.com';
-export const ABYSS_API_KEY = process.env.ABYSS_API_KEY || '9eca85398fadd20ed00d21aec0740818';
+export const ABYSS_API_KEY = process.env.ABYSS_API_KEY || '';
 
 export interface AbyssResourceItem {
   id: string;
