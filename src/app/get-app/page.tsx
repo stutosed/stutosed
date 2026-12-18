@@ -178,7 +178,7 @@ export default function GetAppPage() {
               }}
             >
               <Download width={18} height={18} />
-              <span>Download stutosed.apk</span>
+              <span>Download stutosed.apk (v{version})</span>
             </a>
 
             <div
