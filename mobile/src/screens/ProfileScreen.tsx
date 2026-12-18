@@ -249,7 +249,7 @@ export const ProfileScreen: React.FC = () => {
                   Help &amp; Community Support
                 </Text>
                 <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
-                  FAQs, WhatsApp channel &amp; direct support
+                  FAQs, Telegram channel &amp; direct support
                 </Text>
               </View>
             </View>

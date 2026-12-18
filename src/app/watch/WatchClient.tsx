@@ -528,10 +528,14 @@ export default function WatchClient() {
     !isPendingLecture &&
     (activeUrl.includes('byse.sx') || activeUrl.includes('bysejikuar.com'));
 
-  // Embedded Lecture Mode (Abyss native player, Byse, YouTube & StreamP2P)
+  const isVidaraUrl =
+    !isPendingLecture &&
+    (activeUrl.includes('vidara.to') || activeUrl.includes('vidara.so') || activeUrl.includes('vjobaio.com'));
+
+  // Embedded Lecture Mode (Abyss native player, Byse, Vidara, YouTube & StreamP2P)
   const embedUrl = useMemo(() => {
     if (isPendingLecture) return null;
-    if (isByseUrl) {
+    if (isByseUrl || isVidaraUrl) {
       return activeUrl;
     }
     if (isAbyssUrl) {
@@ -555,46 +559,23 @@ export default function WatchClient() {
       return activeUrl;
     }
     return null;
-  }, [isPendingLecture, isByseUrl, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
+  }, [isPendingLecture, isByseUrl, isVidaraUrl, isAbyssUrl, isStreamP2PUrl, streamP2PId, isYouTubeUrl, ytId, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(embedUrl);
-  // Abyss, Byse, Banking Quant, and Parmar Toppers lectures use native/original player without
+  // Abyss, Byse, Vidara, Banking Quant, and Parmar Toppers lectures use native/original player without
   // Stutosed's extra player overlay or transparent seek controls.
   const isOriginalP2PMode =
     (courseInfo.id === 'banking-quant-hero' && isStreamP2PUrl) ||
     isAbyssUrl ||
     isByseUrl ||
+    isVidaraUrl ||
     isDirectHerokuVideo;
   const needsApiResolution = !isEmbedMode && !isPendingLecture && (isVidmolyUrl || isEarnvidsUrl);
 
-  // Trigger server loading notice whenever lecture or server changes (native video only)
+  // Server loading notice disabled across all players
   useEffect(() => {
-    if (isEmbedMode || isStreamP2PUrl || isPendingLecture) {
-      setLoadingNoticeVisible(false);
-      return;
-    }
-    setLoadingNoticeVisible(true);
-    setLoadingSeconds(0);
+    setLoadingNoticeVisible(false);
   }, [currentIndex, selectedServerIndex, isEmbedMode, isStreamP2PUrl, isPendingLecture]);
-
-  // Handle auto-dismissal when video begins playing, or advance elapsed loading seconds
-  useEffect(() => {
-    if (!loadingNoticeVisible) return;
-    if (isEmbedMode || isStreamP2PUrl || isPendingLecture) {
-      setLoadingNoticeVisible(false);
-      return;
-    }
-    if (isPlaying && !streamLoading && !isBuffering && !streamError) {
-      const timer = setTimeout(() => {
-        setLoadingNoticeVisible(false);
-      }, 700);
-      return () => clearTimeout(timer);
-    }
-    const interval = setInterval(() => {
-      setLoadingSeconds((prev) => prev + 1);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [loadingNoticeVisible, isPlaying, streamLoading, isBuffering, isEmbedMode, isStreamP2PUrl, isPendingLecture, streamError]);
 
   // Stream Resolution with fast in-memory cache
   useEffect(() => {
@@ -1515,78 +1496,6 @@ export default function WatchClient() {
                 });
               }}
             >
-              {/* Busy Server Loading Notice Overlay */}
-              {!isOriginalP2PMode && loadingNoticeVisible && (
-                <div
-                  className={`player-loading-notice-card ${loadingSeconds > 18 || Boolean(streamError) ? 'is-unavailable' : ''}`}
-                  role="status"
-                  aria-live="polite"
-                >
-                  <div className="loading-notice-spinner">
-                    {loadingSeconds > 18 || Boolean(streamError) ? (
-                      <AlertTriangle width={18} height={18} stroke="#ef4444" />
-                    ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="spin-icon">
-                        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                      </svg>
-                    )}
-                  </div>
-                  <div className="loading-notice-content">
-                    <div className="loading-notice-title">
-                      <span>{loadingSeconds > 18 || Boolean(streamError) ? 'Playback Unavailable' : 'Connecting to Video Server'}</span>
-                      <span className={`loading-notice-badge ${loadingSeconds > 18 || Boolean(streamError) ? 'is-unavailable' : loadingSeconds > 6 ? 'is-waiting' : ''}`}>
-                        {loadingSeconds > 18 || Boolean(streamError) ? 'UNAVAILABLE' : loadingSeconds > 6 ? 'PLEASE WAIT' : 'CONNECTING'}
-                      </span>
-                    </div>
-                    <p className="loading-notice-desc">
-                      {loadingSeconds > 18 || Boolean(streamError)
-                        ? "Abhi playback iski available nahi hai. Upstream server se video load nahi ho pa rahi hai."
-                        : loadingSeconds > 6
-                        ? "Upstream server is taking a little longer than usual. Please stay here, it will open soon."
-                        : "Please wait, video is fetching from server..."}
-                    </p>
-                    {(loadingSeconds > 18 || Boolean(streamError)) && (
-                      <div className="loading-notice-actions">
-                        <button
-                          type="button"
-                          className="loading-notice-action-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setShowComplaintModal(true);
-                          }}
-                        >
-                          <AlertTriangle width={13} height={13} />
-                          <span>Complain to Developer</span>
-                        </button>
-                        {servers.length > 1 && (
-                          <button
-                            type="button"
-                            className="loading-notice-action-btn secondary"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedServerIndex((prev) => (prev + 1) % servers.length);
-                              setStreamError(null);
-                              setLoadingSeconds(0);
-                            }}
-                          >
-                            Try Next Server
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                  <button
-                    className="loading-notice-close"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLoadingNoticeVisible(false);
-                    }}
-                    title="Dismiss notice"
-                  >
-                    ✕
-                  </button>
-                </div>
-              )}
               {/* TOP OVERLAY (Embed mode only — native video uses simple clean player) */}
               {isEmbedMode && (
               <div
@@ -1605,7 +1514,7 @@ export default function WatchClient() {
                 )}
 
                 <div className="player-top-actions">
-                  {isEmbedMode && (
+                  {isEmbedMode && !isOriginalP2PMode && (
                     <button
                       type="button"
                       className="embed-upper-toggle-pill"
@@ -1842,7 +1751,12 @@ export default function WatchClient() {
                     key={embedUrl}
                     src={embedUrl!}
                     title={currentItem.label}
+                    width="100%"
+                    height="100%"
+                    scrolling="no"
                     style={{
+                      position: 'absolute',
+                      inset: 0,
                       width: '100%',
                       height: '100%',
                       border: 'none',
@@ -2221,6 +2135,50 @@ export default function WatchClient() {
             {/* Lecture Title */}
             <h1 className="watch-lecture-title">{currentItem.label}</h1>
 
+            {/* Server Switcher (Visible on Watch Screen when backup servers exist) */}
+            {servers.length > 1 && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                  marginBottom: '12px',
+                }}
+              >
+                <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
+                  Server:
+                </span>
+                {servers.map((srv, idx) => {
+                  const active = idx === selectedServerIndex;
+                  return (
+                    <button
+                      key={`watch-srv-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        setSelectedServerIndex(idx);
+                        setStreamError(null);
+                        setLoadingSeconds(0);
+                      }}
+                      style={{
+                        padding: '5px 12px',
+                        borderRadius: 'var(--r-pill)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
+                        background: active ? 'rgba(204, 120, 92, 0.14)' : 'var(--bg-card)',
+                        color: active ? 'var(--accent)' : 'var(--text-muted)',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s ease',
+                      }}
+                    >
+                      {srv.name || `Server ${idx + 1}`}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {/* YouTube Action Buttons Dock */}
             <div className="watch-action-bar">
               {/* 1. Bookmark Batch */}
@@ -2352,16 +2310,6 @@ export default function WatchClient() {
 
                     <div className="watch-row-info">
                       <div className="watch-row-title">{lec.label}</div>
-                      <div className="watch-row-tags">
-                        {(() => {
-                          const uniqueCount = lec.servers
-                            ? new Set(lec.servers.map((s) => s.url?.trim().toLowerCase())).size
-                            : 0;
-                          return uniqueCount > 1 ? (
-                            <span className="watch-server-tag">{uniqueCount} Servers</span>
-                          ) : null;
-                        })()}
-                      </div>
                     </div>
 
                     <button className="watch-row-play-btn" title="Play Lecture">

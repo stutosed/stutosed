@@ -293,9 +293,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const isDirectHerokuVideo = activeUrl.includes('fs1radiant-hill-75433410-2d8c4561dcdb.herokuapp.com');
 
   const isByseUrl = activeUrl.includes('byse.sx') || activeUrl.includes('bysejikuar.com');
+  const isVidaraUrl = activeUrl.includes('vidara.to') || activeUrl.includes('vidara.so') || activeUrl.includes('vjobaio.com');
 
   const abyssEmbedUrl = useMemo(() => {
-    if (isByseUrl) {
+    if (isByseUrl || isVidaraUrl) {
       return activeUrl;
     }
     if (!isAbyssUrl) return null;
@@ -305,7 +306,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const match = activeUrl.match(/(?:abyss\.to\/|abyssplayer\.com\/|files\/)([a-zA-Z0-9_-]{8,15})/);
     const fileId = match ? match[1] : (currentItem?.id || '');
     return `https://player.abyssplayer.com/${fileId}`;
-  }, [isByseUrl, isAbyssUrl, activeUrl, currentItem]);
+  }, [isByseUrl, isVidaraUrl, isAbyssUrl, activeUrl, currentItem]);
 
   const isEmbedMode = Boolean(abyssEmbedUrl);
 
@@ -1070,78 +1071,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   });
                 }}
               >
-                {/* Show status banner only when stream actually errors or times out */}
-                {loadingNoticeVisible && (loadingSeconds > 18 || Boolean(streamError)) && (
-                  <div
-                    className={`player-loading-notice-card is-unavailable`}
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <div className="loading-notice-spinner">
-                      {loadingSeconds > 18 || Boolean(streamError) ? (
-                        <AlertTriangle width={18} height={18} stroke="#ef4444" />
-                      ) : (
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="spin-icon">
-                          <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                        </svg>
-                      )}
-                    </div>
-                    <div className="loading-notice-content">
-                      <div className="loading-notice-title">
-                        <span>{loadingSeconds > 18 || Boolean(streamError) ? 'Playback Unavailable' : 'Connecting to Video Server'}</span>
-                        <span className={`loading-notice-badge ${loadingSeconds > 18 || Boolean(streamError) ? 'is-unavailable' : loadingSeconds > 6 ? 'is-waiting' : ''}`}>
-                          {loadingSeconds > 18 || Boolean(streamError) ? 'UNAVAILABLE' : loadingSeconds > 6 ? 'PLEASE WAIT' : 'CONNECTING'}
-                        </span>
-                      </div>
-                      <p className="loading-notice-desc">
-                        {loadingSeconds > 18 || Boolean(streamError)
-                          ? "Abhi playback iski available nahi hai. Upstream server se video load nahi ho pa rahi hai."
-                          : loadingSeconds > 6
-                          ? "Upstream server is taking a little longer than usual. Please stay here, it will open soon."
-                          : "Please wait, video is fetching from server..."}
-                      </p>
-                      {(loadingSeconds > 18 || Boolean(streamError)) && (
-                        <div className="loading-notice-actions">
-                          <button
-                            type="button"
-                            className="loading-notice-action-btn"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setShowComplaintModal(true);
-                            }}
-                          >
-                            <AlertTriangle width={13} height={13} />
-                            <span>Complain to Developer</span>
-                          </button>
-                          {servers.length > 1 && (
-                            <button
-                              type="button"
-                              className="loading-notice-action-btn secondary"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedServerIndex((prev) => (prev + 1) % servers.length);
-                                setStreamError(null);
-                                setLoadingSeconds(0);
-                              }}
-                            >
-                              Try Next Server
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                    <button
-                      className="loading-notice-close"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setLoadingNoticeVisible(false);
-                      }}
-                      title="Dismiss notice"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                )}
                 {/* 1. TOP OVERLAY (Embed mode only — native video uses simple clean player) */}
                 {isEmbedMode && (
                 <div

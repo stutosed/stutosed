@@ -14,7 +14,6 @@ import { AuthModal } from '@/components/AuthModal';
 import { PdfViewerModal } from '@/components/PdfViewerModal';
 import { getAvatarGradient, getInitials } from '@/components/ProfileMenu';
 import { PrivacyTermsModal } from '@/components/PrivacyTermsModal';
-import { WhatsAppChannelModal } from '@/components/WhatsAppChannelModal';
 import { LibraryView } from '@/components/LibraryView';
 import { COURSE_CATEGORIES, getCategoryById } from '@/config/categories';
 import { INITIAL_COURSES, getTotalStats, getCourseById, getCoursesByCategory, loadCourseDetails } from '@/lib/coursesData';
@@ -832,28 +831,29 @@ export default function HomePage() {
       Math.max(y, window.innerHeight - y)
     );
 
-    const r80 = endRadius * 0.78;
-    const r84 = endRadius * 0.83;
-    const duration = 680;
+    const isMobile = window.innerWidth < 768;
+    const duration = isMobile ? 460 : 620;
+    const diameter = Math.ceil(endRadius * 2);
 
-    // Synchronized glowing terracotta halo ring riding on the clipPath boundary
+    // GPU-composited terracotta halo ring (no width/height layout thrashing or box-shadow lag)
     const halo = document.createElement('div');
     halo.setAttribute('aria-hidden', 'true');
     Object.assign(halo.style, {
       position: 'fixed',
       left: `${x}px`,
       top: `${y}px`,
-      width: '0px',
-      height: '0px',
+      width: `${diameter}px`,
+      height: `${diameter}px`,
       borderRadius: '9999px',
-      transform: 'translate(-50%, -50%)',
+      transform: 'translate(-50%, -50%) scale(0)',
+      willChange: 'transform, opacity',
       pointerEvents: 'none',
       zIndex: '2147483647',
-      border: '3px solid rgba(232, 98, 56, 0.9)',
-      boxShadow:
-        '0 0 24px 6px rgba(232, 98, 56, 0.5), inset 0 0 18px 4px rgba(204, 120, 92, 0.35)',
+      background:
+        'radial-gradient(circle, transparent 67.5%, rgba(204, 120, 92, 0.32) 69%, rgba(232, 98, 56, 0.85) 70%, rgba(232, 98, 56, 0.25) 71%, transparent 72.5%)',
     });
     document.body.appendChild(halo);
+    document.documentElement.classList.add('theme-transitioning');
 
     const transition = doc.startViewTransition(() => {
       flushSync(() => {
@@ -863,40 +863,52 @@ export default function HomePage() {
 
     transition.ready
       .then(() => {
-        const clipAnim = document.documentElement.animate(
-          [
-            { clipPath: `circle(0px at ${x}px ${y}px)`, offset: 0 },
-            { clipPath: `circle(${r80}px at ${x}px ${y}px)`, offset: 0.48 },
-            { clipPath: `circle(${r84}px at ${x}px ${y}px)`, offset: 0.68 },
-            { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, offset: 1 },
-          ],
-          {
-            duration,
-            easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
-            pseudoElement: '::view-transition-new(root)',
-          }
-        );
+        const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        const clipKeyframes = isMobile
+          ? [
+              { clipPath: `circle(0px at ${x}px ${y}px)` },
+              { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` },
+            ]
+          : [
+              { clipPath: `circle(0px at ${x}px ${y}px)`, offset: 0 },
+              { clipPath: `circle(${endRadius * 0.78}px at ${x}px ${y}px)`, offset: 0.48 },
+              { clipPath: `circle(${endRadius * 0.83}px at ${x}px ${y}px)`, offset: 0.68 },
+              { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, offset: 1 },
+            ];
 
-        halo.animate(
-          [
-            { width: '0px', height: '0px', opacity: 0.95, offset: 0 },
-            { width: `${r80 * 2}px`, height: `${r80 * 2}px`, opacity: 1, offset: 0.48 },
-            { width: `${r84 * 2}px`, height: `${r84 * 2}px`, opacity: 0.9, offset: 0.68 },
-            { width: `${endRadius * 2}px`, height: `${endRadius * 2}px`, opacity: 0, offset: 1 },
-          ],
-          {
-            duration,
-            easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
-            fill: 'forwards',
-          }
-        );
+        // Circle diameter covers edge at scale ~1.414 of inner 70% gradient ring -> scale(1.43)
+        const haloKeyframes = isMobile
+          ? [
+              { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.95 },
+              { transform: 'translate(-50%, -50%) scale(1.43)', opacity: 0 },
+            ]
+          : [
+              { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.95, offset: 0 },
+              { transform: 'translate(-50%, -50%) scale(1.11)', opacity: 1, offset: 0.48 },
+              { transform: 'translate(-50%, -50%) scale(1.19)', opacity: 0.9, offset: 0.68 },
+              { transform: 'translate(-50%, -50%) scale(1.43)', opacity: 0, offset: 1 },
+            ];
+
+        const clipAnim = document.documentElement.animate(clipKeyframes, {
+          duration,
+          easing,
+          pseudoElement: '::view-transition-new(root)',
+        });
+
+        halo.animate(haloKeyframes, {
+          duration,
+          easing,
+          fill: 'forwards',
+        });
 
         clipAnim.finished.finally(() => {
           halo.remove();
+          document.documentElement.classList.remove('theme-transitioning');
         });
       })
       .catch(() => {
         halo.remove();
+        document.documentElement.classList.remove('theme-transitioning');
       });
   };
 
@@ -2134,7 +2146,7 @@ export default function HomePage() {
                       },
                       {
                         q: '3. How do I report a broken video link or missing notes?',
-                        a: 'You can directly report any broken link to the developer via Telegram @chatstubot or check updates in our official WhatsApp channel for quick resolution.',
+                        a: 'You can directly report any broken link to the developer via Telegram @chatstubot or check updates in our official Telegram channel for quick resolution.',
                       },
                       {
                         q: '4. Can I watch lectures offline or on mobile?',
@@ -2185,29 +2197,27 @@ export default function HomePage() {
                   </h2>
 
                   <div className="flex flex-col gap-2.5">
-                    {/* Official WhatsApp Channel */}
+                    {/* Official Telegram Channel */}
                     <a
-                      href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
+                      href="https://t.me/stutosed"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-black/[0.025] dark:bg-white/[0.04] px-3.5 py-3 no-underline transition-all duration-150 hover:border-[#25D366]/45 hover:bg-[#25D366]/[0.06]"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-black/[0.025] dark:bg-white/[0.04] px-3.5 py-3 no-underline transition-all duration-150 hover:border-[#229ED9]/45 hover:bg-[#229ED9]/[0.06]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-lg bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
-                          </svg>
+                        <div className="w-9 h-9 rounded-lg bg-[#229ED9]/15 text-[#229ED9] flex items-center justify-center shrink-0">
+                          <Send width={17} height={17} />
                         </div>
                         <div className="min-w-0">
                           <div className="text-[13.5px] font-semibold text-[var(--text)] leading-tight">
-                            Official WhatsApp Channel
+                            Official Telegram Channel
                           </div>
                           <div className="text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
                             New batch alerts, lecture drops & PDF updates
                           </div>
                         </div>
                       </div>
-                      <ArrowRight width={15} height={15} className="shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#25D366]" />
+                      <ArrowRight width={15} height={15} className="shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#229ED9]" />
                     </a>
 
                     {/* Contact Developer DM */}
@@ -2384,7 +2394,7 @@ export default function HomePage() {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <a
-                    href="https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l"
+                    href="https://t.me/stutosed"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -2404,7 +2414,7 @@ export default function HomePage() {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Send width={14} height={14} style={{ color: '#229ED9', flexShrink: 0 }} />
-                      <span>WhatsApp Channel</span>
+                      <span>Telegram Channel</span>
                     </div>
                     <ExternalLink width={13} height={13} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
                   </a>
@@ -2544,9 +2554,6 @@ export default function HomePage() {
         initialTab={privacyModalState.tab}
         onClose={() => setPrivacyModalState((prev) => ({ ...prev, isOpen: false }))}
       />
-
-      {/* WhatsApp Channel Join Popup */}
-      <WhatsAppChannelModal />
 
     </div>
   );

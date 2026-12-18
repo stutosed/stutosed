@@ -1425,11 +1425,184 @@ export const CourseModal: React.FC<CourseModalProps> = ({
               };
 
               if (viewMode === 'list') {
+                // Group each Video Lecture with its following PDFs into a clean Bento Lecture Card
+                type BentoGroup =
+                  | { kind: 'lecture'; video: { item: LectureItem; idx: number }; pdfs: Array<{ item: LectureItem; idx: number }> }
+                  | { kind: 'pdf-batch'; pdfs: Array<{ item: LectureItem; idx: number }> };
+
+                const bentoGroups: BentoGroup[] = [];
+                let currentLectureGroup: Extract<BentoGroup, { kind: 'lecture' }> | null = null;
+                let standalonePdfBatch: Extract<BentoGroup, { kind: 'pdf-batch' }> | null = null;
+
+                renderedItems.forEach((item, idx) => {
+                  if (!isPdfItem(item)) {
+                    standalonePdfBatch = null;
+                    currentLectureGroup = { kind: 'lecture', video: { item, idx }, pdfs: [] };
+                    bentoGroups.push(currentLectureGroup);
+                  } else if (currentLectureGroup) {
+                    currentLectureGroup.pdfs.push({ item, idx });
+                  } else {
+                    if (!standalonePdfBatch) {
+                      standalonePdfBatch = { kind: 'pdf-batch', pdfs: [] };
+                      bentoGroups.push(standalonePdfBatch);
+                    }
+                    standalonePdfBatch.pdfs.push({ item, idx });
+                  }
+                });
+
+                const renderBentoPdfChip = (pdfItem: LectureItem, pdfIdx: number) => {
+                  const pdfWatched = isLectureWatched(pdfItem, watchedUrls);
+                  const directUrl = pdfItem.downloadUrl || pdfItem.url;
+                  return (
+                    <div
+                      key={pdfItem.id || pdfIdx}
+                      data-lecture-url={pdfItem.url}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleItemClick(pdfItem, pdfIdx);
+                      }}
+                      className={`group flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 cursor-pointer transition-all duration-150 ${
+                        pdfWatched
+                          ? 'border-emerald-500/35 bg-emerald-500/[0.04]'
+                          : 'border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--accent)]/40'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                          <FileText width={15} height={15} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[12.5px] font-semibold text-[var(--text)] truncate" title={pdfItem.label}>
+                            {pdfItem.label}
+                          </div>
+                          <div className="text-[10.5px] text-[var(--text-muted)]">PDF Notes</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.open(directUrl, '_blank', 'noopener,noreferrer');
+                          }}
+                          title="Open PDF"
+                          className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--accent)] hover:border-[var(--accent)]/50 cursor-pointer"
+                        >
+                          <ExternalLink width={12} height={12} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => handleDownloadPdf(e, pdfItem)}
+                          title="Download PDF"
+                          className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+                        >
+                          <Download width={12} height={12} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                };
+
+                let lectureSeq = 0;
+
                 return (
-                  <div className="video-list">
-                    {renderedItems.map((item, idx) =>
-                      isPdfItem(item) ? renderPdfRow(item, idx) : renderVideoRow(item, idx)
-                    )}
+                  <div className="flex flex-col gap-3.5">
+                    {bentoGroups.map((group, gIdx) => {
+                      if (group.kind === 'pdf-batch') {
+                        return (
+                          <div key={`pdf-batch-${gIdx}`} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            {group.pdfs.map(({ item, idx }) => renderBentoPdfChip(item, idx))}
+                          </div>
+                        );
+                      }
+
+                      lectureSeq += 1;
+                      const { item, idx } = group.video;
+                      const isWatched = isLectureWatched(item, watchedUrls);
+                      const isYt = isYouTubeItem(item);
+
+                      return (
+                        <div
+                          key={item.id || idx}
+                          data-lecture-url={item.url}
+                          className={`rounded-2xl border overflow-hidden transition-all duration-150 ${
+                            isWatched
+                              ? 'border-emerald-500/35 bg-[var(--bg-card)]'
+                              : 'border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--border-hover)]'
+                          }`}
+                          style={{ boxShadow: 'var(--sh-card)' }}
+                        >
+                          {/* Main Video Lecture Row */}
+                          <div
+                            onClick={() => handleItemClick(item, idx)}
+                            className="p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                          >
+                            <WebLectureThumb
+                              item={item}
+                              index={idx}
+                              isWatched={isWatched}
+                              variant="list"
+                            />
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 flex-wrap mb-1">
+                                <span className="text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+                                  Lecture {String(lectureSeq).padStart(2, '0')}
+                                </span>
+                                {item.duration && (
+                                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                                    {formatItemDuration(item.duration)}
+                                  </span>
+                                )}
+                                {group.pdfs.length > 0 && (
+                                  <span className="text-[10.5px] font-semibold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                                    {group.pdfs.length} {group.pdfs.length === 1 ? 'PDF' : 'PDFs'}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="text-[14px] sm:text-[15px] font-semibold text-[var(--text)] leading-snug line-clamp-2">
+                                {item.label}
+                              </div>
+                              <div className="text-[12px] text-[var(--text-muted)] mt-0.5 truncate">
+                                {item.subject || course.name} {isYt && '• YouTube Direct'}
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const watchKey = getCanonicalLectureKey(item);
+                                if (watchKey) {
+                                  syncLectureWatched(course.id, watchKey, item.label, !isWatched);
+                                }
+                              }}
+                              title={isWatched ? 'Mark as unwatched' : 'Mark as watched'}
+                              className={`shrink-0 inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${
+                                isWatched
+                                  ? 'text-[var(--green)] bg-emerald-500/12 border-emerald-500/35'
+                                  : 'text-[var(--text-dim)] bg-transparent border-[var(--border)] hover:border-[var(--accent)]/40'
+                              }`}
+                            >
+                              <CheckCircle2 width={13} height={13} />
+                              <span className="hidden sm:inline">{isWatched ? 'Watched' : 'Mark'}</span>
+                            </button>
+                          </div>
+
+                          {/* Attached PDFs Bento Strip */}
+                          {group.pdfs.length > 0 && (
+                            <div className="px-3.5 sm:px-4 py-3 border-t border-[var(--border)] bg-black/[0.018] dark:bg-white/[0.02]">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                {group.pdfs.map(({ item: pdfItem, idx: pdfIdx }) =>
+                                  renderBentoPdfChip(pdfItem, pdfIdx)
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 );
               }

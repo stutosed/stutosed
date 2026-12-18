@@ -983,6 +983,43 @@ export const WatchScreen: React.FC = () => {
                 </View>
               )}
 
+            {/* Server Switcher (Backup Server 1 / Server 2 only on Watch Screen) */}
+            {servers.length > 1 && (
+              <View style={[styles.serverRow, { marginBottom: 12, alignItems: 'center' }]}>
+                <Text style={[styles.serverPillText, { color: colors.textDim }]}>Server:</Text>
+                {servers.map((srv, idx) => {
+                  const active = idx === selectedServerIdx;
+                  return (
+                    <TouchableOpacity
+                      key={`vid-srv-${idx}`}
+                      style={[
+                        styles.serverPill,
+                        {
+                          backgroundColor: active ? 'rgba(204,120,92,0.18)' : colors.bgCardSubtle,
+                          borderColor: active ? colors.accent : colors.border,
+                        },
+                      ]}
+                      onPress={() => {
+                        setSelectedServerIdx(idx);
+                        setLoading(true);
+                        setWebViewKey((k) => k + 1);
+                      }}
+                      activeOpacity={0.8}
+                    >
+                      <Text
+                        style={[
+                          styles.serverPillText,
+                          { color: active ? colors.accent : colors.textMuted },
+                        ]}
+                      >
+                        {srv.name || `Server ${idx + 1}`}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            )}
+
             {/* Web-Matching Action Buttons Dock */}
             <View style={styles.actionDock}>
               {courseId ? (

@@ -96,7 +96,7 @@ export const HelpScreen: React.FC = () => {
               </Text>
               <Text style={[styles.faqAnswer, { color: colors.textMuted }]}>
                 You can directly report any broken link to the developer via Telegram @chatstubot
-                or post in our official WhatsApp channel for quick resolution.
+                or post in our official Telegram channel for quick resolution.
               </Text>
             </View>
           </View>
@@ -116,12 +116,12 @@ export const HelpScreen: React.FC = () => {
           <View style={styles.channelsList}>
             <TouchableOpacity
               style={[styles.channelBtn, { backgroundColor: '#229ED9' }]}
-              onPress={() => Linking.openURL('https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l')}
+              onPress={() => Linking.openURL('https://t.me/stutosed')}
               activeOpacity={0.85}
             >
               <View style={styles.channelLeft}>
                 <Send size={16} color="#ffffff" />
-                <Text style={styles.channelText}>Official WhatsApp Channel</Text>
+                <Text style={styles.channelText}>Official Telegram Channel</Text>
               </View>
               <ArrowRight size={15} color="#ffffff" />
             </TouchableOpacity>
@@ -143,7 +143,7 @@ export const HelpScreen: React.FC = () => {
               onPress={() =>
                 Alert.alert(
                   'Discord Community',
-                  'Discord server link will be updated shortly! Please connect via our WhatsApp channel.'
+                  'Discord server link will be updated shortly! Please connect via our Telegram channel.'
                 )
               }
               activeOpacity={0.85}

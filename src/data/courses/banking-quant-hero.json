@@ -6,7 +6,7 @@
   "subject": "Banking",
   "category": "gov-exams",
   "thumb": "https://files.catbox.moe/97ydfl.jpg",
-  "desc": "Complete Banking Quantitative Aptitude curriculum by Aashish Arora Sir. 348 sequenced lectures streamed via Abyss player plus 695 PDFs, Filetosed Telegram bot links, and File Stream links.",
+  "desc": "Complete Banking Quantitative Aptitude curriculum by Aashish Arora Sir. 348 sequenced lectures streamed via Byse player plus 695 PDFs, Filetosed Telegram bot links, and File Stream links.",
   "isFolderMode": true,
   "tabs": [
     {
@@ -26,8 +26,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c4cb5af838bfdde50602",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x4enwty1equm",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/G2Dwkyg3FqFah",
               "type": "external"
             }
           ],
@@ -103,8 +108,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c4f75af838bfdde5060a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9leii73ysjrp",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/hFASIvoyLpuUZ",
               "type": "external"
             }
           ],
@@ -161,8 +171,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c5165af838bfdde50616",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3fpcpgxi8u2e",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/uWuQeyWuJwIE4",
               "type": "external"
             }
           ],
@@ -199,8 +214,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c52b5af838bfdde5061a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tqdoiy1xr256",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/1GPAaqR71qNyc",
               "type": "external"
             }
           ],
@@ -283,8 +303,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c5545af838bfdde50622",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/uhy12rzsowf6",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/6HnsVvuLqc6Ak",
               "type": "external"
             }
           ],
@@ -360,8 +385,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06c9bfa11a32f66581692f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tmprfx6d5wog",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/8nG2Xu4Whvcjs",
               "type": "external"
             }
           ],
@@ -437,8 +467,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ca0aa11a32f665816937",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0woe35z26j4b",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/PxkfylXaCPG3o",
               "type": "external"
             }
           ],
@@ -512,8 +547,13 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADdAwAAv0YQES8mEk1jouSDRYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/iskwz0e6mur0",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Gmn35vtbjJ8DL",
               "type": "external"
             }
           ],
@@ -570,8 +610,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cc1ea11a32f665816971",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/eg25tei48bq3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/h6di2nG4u038z",
               "type": "external"
             }
           ],
@@ -628,8 +673,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cc63a11a32f665816977",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g16o7ndjvf52",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/y39OaTzE22b0L",
               "type": "external"
             }
           ],
@@ -686,8 +736,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cc9da11a32f66581697d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rihbn73u83x5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Kj9DR3gFftACE",
               "type": "external"
             }
           ],
@@ -744,8 +799,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cce0a11a32f665816983",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vwub82qln5w5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/vaB0zAMEsdQIb",
               "type": "external"
             }
           ],
@@ -821,7 +881,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081df6827516d3c32ffec2",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/j30fcoe0ftke",
               "type": "external"
             }
@@ -865,7 +925,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0820dd827516d3c32ffec7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/gmsvmdoedmu1",
               "type": "external"
             }
@@ -909,7 +969,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08215b827516d3c32ffecc",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/gvuc29cbddut",
               "type": "external"
             }
@@ -977,7 +1037,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0822b5827516d3c32ffed4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mmhm6k844u88",
               "type": "external"
             }
@@ -1069,7 +1129,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08238b827516d3c32ffedc",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lb8a2zq0wxyi",
               "type": "external"
             }
@@ -1144,8 +1204,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cd24a11a32f66581698b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/1farwwuo7cxx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/kpuFDjxycrmn4",
               "type": "external"
             }
           ],
@@ -1183,8 +1248,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cd5ca11a32f66581698f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/b1ay3oqg8h7m",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/UavyfHWWqRK4H",
               "type": "external"
             }
           ],
@@ -1222,8 +1292,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cd82a11a32f665816993",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/fnrjwkcf8pnr",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/HMmc77kC91L8q",
               "type": "external"
             }
           ],
@@ -1280,8 +1355,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cdc4a11a32f665816999",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g3jh803yfcrh",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/W3Vmr9oqMZJ44",
               "type": "external"
             }
           ],
@@ -1338,8 +1418,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ce05a11a32f66581699f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/6gonxtfqik0y",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/nltBo2xtLnnpu",
               "type": "external"
             }
           ],
@@ -1396,8 +1481,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ce45a11a32f6658169a5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zw7s6u7axran",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Q8TCFpVQ8DL7n",
               "type": "external"
             }
           ],
@@ -1435,8 +1525,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ce71a11a32f6658169a9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4cv885qz5eqb",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/iNuqMni8qNLB9",
               "type": "external"
             }
           ],
@@ -1588,7 +1683,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0824b8827516d3c32ffeed",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mn6o4rqjhzwz",
               "type": "external"
             }
@@ -1632,8 +1727,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082526827516d3c32ffef1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/b1ay3oqg8h7m",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/UavyfHWWqRK4H",
               "type": "external"
             }
           ],
@@ -1676,7 +1776,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0825a5827516d3c32ffef5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pikm3te2i2o0",
               "type": "external"
             }
@@ -1792,7 +1892,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0826b9827516d3c32fff1c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/d2b52zi09ajk",
               "type": "external"
             }
@@ -1884,7 +1984,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082768827516d3c32fff4d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/s841k4oh25pr",
               "type": "external"
             }
@@ -1952,7 +2052,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082806827516d3c32fff73",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/cegd0lc2588k",
               "type": "external"
             }
@@ -2099,8 +2199,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cef3a11a32f6658169b9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/agbdigw5mpwd",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/4XCIauLAWhnBt",
               "type": "external"
             }
           ],
@@ -2138,8 +2243,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cf23a11a32f6658169bd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/e6xiahcx9fl5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/A0GSD2sUhVT3q",
               "type": "external"
             }
           ],
@@ -2177,8 +2287,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cf5da11a32f6658169c1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/iskga54f5x8s",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/wJyjWfeAAKkmi",
               "type": "external"
             }
           ],
@@ -2216,8 +2331,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cf9aa11a32f6658169c5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ae6gdap7qr1w",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/OqmlNe8MOsQlF",
               "type": "external"
             }
           ],
@@ -2255,8 +2375,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06cfd6a11a32f6658169c9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/e1yy0y5qgbba",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/5gP40MccBrBad",
               "type": "external"
             }
           ],
@@ -2294,8 +2419,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d01ca11a32f6658169cd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/jly0zu39z2x1",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/s1v5V4D9i7JdG",
               "type": "external"
             }
           ],
@@ -2333,8 +2463,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d044a11a32f6658169d1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/eo3icr2ialul",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/yrRCTNR8Uonhm",
               "type": "external"
             }
           ],
@@ -2372,8 +2507,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d083a11a32f6658169d5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/q2otmjaz35im",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/zFyQRH1VvtxZo",
               "type": "external"
             }
           ],
@@ -2532,8 +2672,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d13ca11a32f6658169e5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/a7n72xc02458",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/b6MieVT4yDVgV",
               "type": "external"
             }
           ],
@@ -2571,8 +2716,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d180a11a32f6658169e9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vulzdu041s2b",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/T2nlmZA2GjoGL",
               "type": "external"
             }
           ],
@@ -2591,8 +2741,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d207a11a32f6658169eb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mtnrbi59f4po",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/J2WY2HChjOpHE",
               "type": "external"
             }
           ],
@@ -2649,8 +2804,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d255a11a32f6658169f1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x4yrto0rs5ri",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/YCfqyg3jwXJcw",
               "type": "external"
             }
           ],
@@ -2688,8 +2848,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d292a11a32f6658169f5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/itnqkimt6g16",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/hnJBY2YHoU37j",
               "type": "external"
             }
           ],
@@ -2727,8 +2892,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d2daa11a32f6658169f9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/bmzqntpe5j8g",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/JWPRWs4qKW4Cr",
               "type": "external"
             }
           ],
@@ -2747,8 +2917,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d313a11a32f6658169fb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mvp80ok7wcnc",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/EIqQ6Z8X91ygv",
               "type": "external"
             }
           ],
@@ -2786,7 +2961,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d357a11a32f6658169ff",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0jt7n3l0pgd9",
               "type": "external"
             }
@@ -2825,8 +3000,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d39ea11a32f665816a03",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/v977sq6couh9",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/jXSGDKnc4auDh",
               "type": "external"
             }
           ],
@@ -2864,8 +3044,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d3d7a11a32f665816a07",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mk3r6qlb564v",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7OdDq61znhVI6",
               "type": "external"
             }
           ],
@@ -2979,8 +3164,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d445a11a32f665816a13",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/bvszyzn1zwdx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ebkKrm3YIKdDj",
               "type": "external"
             }
           ],
@@ -3018,8 +3208,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d480a11a32f665816a17",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/7rezi7kbynyk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/GKvqTpzGJ5jh3",
               "type": "external"
             }
           ],
@@ -3057,8 +3252,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d4bfa11a32f665816a1b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/cghw5au532hu",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/QWz9Xp8Lf76vP",
               "type": "external"
             }
           ],
@@ -3095,8 +3295,13 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADFw0AAv0YQESluFMMNYTQbhYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/dgunwvt4ygfn",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/JRDV9BQR7q0za",
               "type": "external"
             }
           ],
@@ -3134,8 +3339,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d5b6a11a32f665816a4e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/neldfjylabwv",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Bb0kxGLNeTrk7",
               "type": "external"
             }
           ],
@@ -3173,8 +3383,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d601a11a32f665816a52",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nz9ux4q85y9p",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/8oTZ0L0YAQAUH",
               "type": "external"
             }
           ],
@@ -3231,8 +3446,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d666a11a32f665816a58",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nl7u0ljgkaim",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/x5r8mS8xVyE7E",
               "type": "external"
             }
           ],
@@ -3270,8 +3490,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d6bca11a32f665816a5c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wyxqi4972vp1",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/FKWneGj9ANU9G",
               "type": "external"
             }
           ],
@@ -3309,8 +3534,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d70fa11a32f665816a60",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/gnjsd6s00k1m",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/kXbCd58SuoOxh",
               "type": "external"
             }
           ],
@@ -3367,8 +3597,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d759a11a32f665816a66",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/oda33qsgln57",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/WnSDGxPfruNVd",
               "type": "external"
             }
           ],
@@ -3425,8 +3660,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d7a6a11a32f665816a6c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/1c8k3bxakgr8",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/CNIjkqzNNPbDA",
               "type": "external"
             }
           ],
@@ -3566,8 +3806,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d81aa11a32f665816a7a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/beyyew8lo4ws",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ZhOkTTJMU2TyD",
               "type": "external"
             }
           ],
@@ -3681,8 +3926,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d882a11a32f665816a86",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/f6qmhw2hgqoy",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/KRdBe91ZmhmAA",
               "type": "external"
             }
           ],
@@ -3739,8 +3989,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d8cda11a32f665816a8c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zvp8h09nd47i",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/5szq7dxS1lMhq",
               "type": "external"
             }
           ],
@@ -3797,8 +4052,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d92da11a32f665816a92",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pjx6rxihy15r",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/j0JSmNwF5H727",
               "type": "external"
             }
           ],
@@ -3855,8 +4115,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d97ea11a32f665816a98",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/raeyp485ayt5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/bEAfVdBqmcwfU",
               "type": "external"
             }
           ],
@@ -3913,8 +4178,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06d9eca11a32f665816a9e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/64bnjszpaazf",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/22FqIvckcQc4Q",
               "type": "external"
             }
           ],
@@ -3971,7 +4241,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0838c5827516d3c330000e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/59t26pue56b9",
               "type": "external"
             }
@@ -4039,7 +4309,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083a1a827516d3c3300017",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/avmos0sk2g9a",
               "type": "external"
             }
@@ -4131,7 +4401,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083b0a827516d3c3300020",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vbxwpa27213x",
               "type": "external"
             }
@@ -4223,7 +4493,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083c47827516d3c330002a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lo5czhomntgp",
               "type": "external"
             }
@@ -4291,7 +4561,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083cb9827516d3c3300030",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/i0elektr9jl3",
               "type": "external"
             }
@@ -4359,7 +4629,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083d30827516d3c3300036",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/jwx9fd3830sg",
               "type": "external"
             }
@@ -4534,8 +4804,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06da80a11a32f665816aac",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/r356qei7kljb",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/FL9t0kjN0yATw",
               "type": "external"
             }
           ],
@@ -4592,8 +4867,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dafba11a32f665816ab2",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zr9imdfkrzij",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/gC8QC4Fo9zrM8",
               "type": "external"
             }
           ],
@@ -4650,8 +4930,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06db55a11a32f665816ab8",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wffr84o542rc",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/BGV8eRenFHAnZ",
               "type": "external"
             }
           ],
@@ -4708,8 +4993,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06db9da11a32f665816abe",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4yquvj8uoa8u",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ZpnNbidGz1sPp",
               "type": "external"
             }
           ],
@@ -4766,8 +5056,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dbf7a11a32f665816ac4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/i28y87ipgink",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/sYN3p2osBmuc9",
               "type": "external"
             }
           ],
@@ -4824,8 +5119,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dc47a11a32f665816aca",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rlkhyybsi5d7",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/uNHxReEycdXrX",
               "type": "external"
             }
           ],
@@ -4882,8 +5182,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dc96a11a32f665816ad0",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/awc7judj37en",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/1rpDjgKo8Utun",
               "type": "external"
             }
           ],
@@ -4966,8 +5271,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dcfca11a32f665816ad8",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/6qkdudtvot89",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/EH8BxReQy7H4U",
               "type": "external"
             }
           ],
@@ -5024,8 +5334,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dd45a11a32f665816ade",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/75nvj0zyv8zk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/bQ2neFIL6Q2ee",
               "type": "external"
             }
           ],
@@ -5089,8 +5404,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dd97a11a32f665816ae4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/z7komy6hd869",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ibyk543DrjSGQ",
               "type": "external"
             }
           ],
@@ -5147,8 +5467,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ddeea11a32f665816aea",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/xn4bzflug9sg",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/FkKvVCp7ocUHD",
               "type": "external"
             }
           ],
@@ -5205,8 +5530,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06de3ea11a32f665816af0",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/dwccr9biroze",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/mM2hvxPYnqTFK",
               "type": "external"
             }
           ],
@@ -5263,8 +5593,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06de8ea11a32f665816af6",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pbkjjmzbrj9j",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ppeBK2sjFRh9w",
               "type": "external"
             }
           ],
@@ -5321,8 +5656,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dee6a11a32f665816afc",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h8zpco2875ta",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/M0GSP48yzqsrB",
               "type": "external"
             }
           ],
@@ -5379,7 +5719,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08406d827516d3c330006a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/75l2plogevg3",
               "type": "external"
             }
@@ -5447,8 +5787,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0840cb827516d3c3300070",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h8zpco2875ta",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/M0GSP48yzqsrB",
               "type": "external"
             }
           ],
@@ -5467,7 +5812,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0840ee827516d3c3300072",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vfl587t5ne3u",
               "type": "external"
             }
@@ -5535,7 +5880,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08416b827516d3c3300078",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4pxl2ph6esrl",
               "type": "external"
             }
@@ -5603,7 +5948,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0841de827516d3c330007e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hqeme12ksvvz",
               "type": "external"
             }
@@ -5762,8 +6107,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06df88a11a32f665816b2f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/6btebxw240nz",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/LHvXVUinw7Aw1",
               "type": "external"
             }
           ],
@@ -5801,8 +6151,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06dfc3a11a32f665816b35",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8szftzo6b3lk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/M7MoQAkyc2lFw",
               "type": "external"
             }
           ],
@@ -5859,8 +6214,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e00ca11a32f665816b3b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/b18pd0uaf815",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/9mgPLb6TdRs8j",
               "type": "external"
             }
           ],
@@ -5898,8 +6258,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e044a11a32f665816b3f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/xkdwxvllctnb",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/o6upDZR3u03E3",
               "type": "external"
             }
           ],
@@ -5956,8 +6321,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e09aa11a32f665816b45",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/u6xmdxrf4dot",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/wnTP6NhXqjG46",
               "type": "external"
             }
           ],
@@ -6014,8 +6384,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0928767168aebcb55329ff",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/6btebxw240nz",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/LHvXVUinw7Aw1",
               "type": "external"
             }
           ],
@@ -6082,8 +6457,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0928e57168aebcb5532a05",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8szftzo6b3lk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/M7MoQAkyc2lFw",
               "type": "external"
             }
           ],
@@ -6150,7 +6530,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09296b7168aebcb5532a0b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/7wbmvimgb9g0",
               "type": "external"
             }
@@ -6273,8 +6653,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e0eda11a32f665816b4b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/n9g1ljcsux3z",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/shSSPXbFWk0nb",
               "type": "external"
             }
           ],
@@ -6331,8 +6716,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e13aa11a32f665816b51",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nxer0p0np19s",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/lkXNrrttaPsco",
               "type": "external"
             }
           ],
@@ -6408,7 +6798,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084287827516d3c3300088",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/num0gswafrg1",
               "type": "external"
             }
@@ -6452,7 +6842,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0842b4827516d3c330008c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rtagll5xcw7n",
               "type": "external"
             }
@@ -6520,7 +6910,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084316827516d3c3300092",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8k2d90efze99",
               "type": "external"
             }
@@ -6564,7 +6954,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084341827516d3c3300096",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4mtofywd69to",
               "type": "external"
             }
@@ -6687,8 +7077,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e195a11a32f665816b59",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/z3w7c3yumzu5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/pFxQf9xW9JQEC",
               "type": "external"
             }
           ],
@@ -6726,8 +7121,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e1d6a11a32f665816b5d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/28902nqw8fxc",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/kYwlUw4OCpFcm",
               "type": "external"
             }
           ],
@@ -6784,8 +7184,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e223a11a32f665816b63",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/oje8c0obrw6v",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/hAnbkANnlJERc",
               "type": "external"
             }
           ],
@@ -6842,8 +7247,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e26da11a32f665816b69",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8bpyqudjuji9",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/QUOH2TOhGrTEC",
               "type": "external"
             }
           ],
@@ -6900,8 +7310,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e2c8a11a32f665816b6f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/08zcj1f7yxa2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/fRI9Mm5ob8hgj",
               "type": "external"
             }
           ],
@@ -6956,8 +7371,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e38aa11a32f665816baf",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/2twpuoe09dx4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/6ZyZux6wlaSRh",
               "type": "external"
             }
           ],
@@ -7014,8 +7434,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e3f4a11a32f665816bb7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/5kmtf6ug89o5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/GxrRmBz3TeIoG",
               "type": "external"
             }
           ],
@@ -7072,8 +7497,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e453a11a32f665816bbd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x2mj2b3wdhug",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/P4erXG8BQQFvV",
               "type": "external"
             }
           ],
@@ -7168,8 +7598,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e4bba11a32f665816bc7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mzpbnttojt8i",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/CtSi0ti5LJncZ",
               "type": "external"
             }
           ],
@@ -7271,8 +7706,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e53ba11a32f665816bd1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ljmq476l6uqn",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/68F3X5mtjc3QM",
               "type": "external"
             }
           ],
@@ -7310,8 +7750,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e57ba11a32f665816bd5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/361qr3mmtoj3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/cq4plvvG3oh3J",
               "type": "external"
             }
           ],
@@ -7368,8 +7813,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e5cca11a32f665816bdb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/92945u9fcm1n",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/UQPzJTOtBlLek",
               "type": "external"
             }
           ],
@@ -7426,8 +7876,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e61fa11a32f665816be1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/xhkyjxybpmpx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/E6wo5UHbkcnEL",
               "type": "external"
             }
           ],
@@ -7484,8 +7939,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e699a11a32f665816be7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/kp34x8v4sqlw",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/dnNvqbAUMDzlH",
               "type": "external"
             }
           ],
@@ -7542,8 +8002,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e6f7a11a32f665816bed",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wp922w5l5osx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Pe4V3qnnxj2RA",
               "type": "external"
             }
           ],
@@ -7676,8 +8141,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e789a11a32f665816bfb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ibdrdb38il19",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/YUlIiuYLswIVb",
               "type": "external"
             }
           ],
@@ -7734,8 +8204,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e7f0a11a32f665816c01",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h0zxw8fuy49f",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/kftgfl3uBPQpV",
               "type": "external"
             }
           ],
@@ -7792,8 +8267,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e882a11a32f665816c07",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/7lak8ck5u41f",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7U06MEVrEXJsc",
               "type": "external"
             }
           ],
@@ -7850,8 +8330,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e8cca11a32f665816c0d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mhmy9xnxjajb",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/f28qJzbQsIN5S",
               "type": "external"
             }
           ],
@@ -7915,8 +8400,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e92fa11a32f665816c13",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/cgdahwdqde5o",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7aEoQLKHritNf",
               "type": "external"
             }
           ],
@@ -7954,8 +8444,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e966a11a32f665816c17",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/p177osuir857",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/laOe1p2jXBLyr",
               "type": "external"
             }
           ],
@@ -8012,7 +8507,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06e9b3a11a32f665816c1d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/l66yb215lvav",
               "type": "external"
             }
@@ -8070,7 +8565,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ea05a11a32f665816c23",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ymiuqo7b08a5",
               "type": "external"
             }
@@ -8128,7 +8623,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ea4fa11a32f665816c29",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h1cpyzodi7ta",
               "type": "external"
             }
@@ -8186,7 +8681,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ea96a11a32f665816c2f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wzcz9zt0g1w3",
               "type": "external"
             }
@@ -8244,7 +8739,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06eae5a11a32f665816c35",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tmtqn44s9tz1",
               "type": "external"
             }
@@ -8302,7 +8797,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06eb39a11a32f665816c3b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/bbsde7n4vxf3",
               "type": "external"
             }
@@ -8360,7 +8855,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06eb8aa11a32f665816c41",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hl9b4021hue6",
               "type": "external"
             }
@@ -8418,7 +8913,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ebdca11a32f665816c47",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4pknzne8yoy7",
               "type": "external"
             }
@@ -8476,7 +8971,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ec37a11a32f665816c4d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/yf0x6eo36h8h",
               "type": "external"
             }
@@ -8534,7 +9029,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ec88a11a32f665816c53",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/j85tw0svb3lm",
               "type": "external"
             }
@@ -8592,7 +9087,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ecf3a11a32f665816c59",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zohm2gfjf89s",
               "type": "external"
             }
@@ -8650,7 +9145,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ed4da11a32f665816c5f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/oloeo9sl2ovm",
               "type": "external"
             }
@@ -8855,7 +9350,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ee02a11a32f665816c73",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g6yytolon0n9",
               "type": "external"
             }
@@ -8894,7 +9389,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ee87a11a32f665816c77",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0rk2677cojtm",
               "type": "external"
             }
@@ -8952,7 +9447,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06eedea11a32f665816c7d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/2p2moxtuuox9",
               "type": "external"
             }
@@ -9010,7 +9505,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06ef39a11a32f665816c83",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4lr0l0qk80tp",
               "type": "external"
             }
@@ -9049,7 +9544,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06efa9a11a32f665816c87",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/62hcql5ig91s",
               "type": "external"
             }
@@ -9107,7 +9602,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06efffa11a32f665816c8d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wid6uyr2ho8a",
               "type": "external"
             }
@@ -9203,7 +9698,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f064a11a32f665816c97",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lyeqdez367yb",
               "type": "external"
             }
@@ -9261,7 +9756,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f0b5a11a32f665816c9d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3nzslgccg13c",
               "type": "external"
             }
@@ -9326,7 +9821,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f143a11a32f665816ca3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tsn45a9u313j",
               "type": "external"
             }
@@ -9384,7 +9879,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f1a8a11a32f665816ca9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mic60zyewhf6",
               "type": "external"
             }
@@ -9442,7 +9937,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f1f8a11a32f665816caf",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/cs0o9bibqlnu",
               "type": "external"
             }
@@ -9500,7 +9995,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f24ba11a32f665816cb5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/cai3hcq7lk4c",
               "type": "external"
             }
@@ -9565,7 +10060,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f2d2a11a32f665816cbb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4q9lo3fvgvbh",
               "type": "external"
             }
@@ -9604,7 +10099,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f335a11a32f665816cbf",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9vodajret64u",
               "type": "external"
             }
@@ -9662,7 +10157,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f380a11a32f665816cc5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/15py6r9vjosc",
               "type": "external"
             }
@@ -9701,7 +10196,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f3c7a11a32f665816ccd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3l11l6a9s95x",
               "type": "external"
             }
@@ -9759,7 +10254,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f40da11a32f665816cd3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/1xg7r40iwo91",
               "type": "external"
             }
@@ -9817,7 +10312,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f451a11a32f665816ce9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0r0ffg7j967v",
               "type": "external"
             }
@@ -9875,7 +10370,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f496a11a32f665816cf3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mzyqgp2xq861",
               "type": "external"
             }
@@ -9933,7 +10428,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f4dca11a32f665816cf9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/czdelwcxsevh",
               "type": "external"
             }
@@ -9972,7 +10467,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f514a11a32f665816cfd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hwqd29uf4d5h",
               "type": "external"
             }
@@ -10067,7 +10562,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADzRIAAv0YSESZw4qXWwhytBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ayn08fqbruv3",
               "type": "external"
             }
@@ -10109,7 +10604,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD2BIAAv0YSET93iyEhtk_dxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3umx28x1etxf",
               "type": "external"
             }
@@ -10174,7 +10669,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD4hIAAv0YSETlqzVaesxlxRYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/u7gzp6hjvj7e",
               "type": "external"
             }
@@ -10239,7 +10734,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD8xIAAv0YSETu4-K2ny_UexYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nmbuo7duzlth",
               "type": "external"
             }
@@ -10281,7 +10776,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD_xIAAv0YSETCGWS_BsfGdBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/sr70m6qm7t2v",
               "type": "external"
             }
@@ -10323,7 +10818,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADCBMAAv0YSER-rWR5VAEJJxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nut91o4znq98",
               "type": "external"
             }
@@ -10365,7 +10860,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADEBMAAv0YSETsq16SgCje2RYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ldewcvj9tl1d",
               "type": "external"
             }
@@ -10407,7 +10902,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADFxMAAv0YSEQgrbn97gJfBBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/p16ihe07ywty",
               "type": "external"
             }
@@ -10503,7 +10998,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b06f56ea11a32f665816d07",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0ly3mvcvnx8p",
               "type": "external"
             }
@@ -10542,7 +11037,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b080af40acc51c739a9e945",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3geuvint432x",
               "type": "external"
             }
@@ -10600,7 +11095,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b080d7b0acc51c739a9e94b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/fgfctm6lno3d",
               "type": "external"
             }
@@ -10677,7 +11172,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0926337168aebcb55329e3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0ly3mvcvnx8p",
               "type": "external"
             }
@@ -10721,7 +11216,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0926647168aebcb55329e7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/3geuvint432x",
               "type": "external"
             }
@@ -10765,7 +11260,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0926af7168aebcb55329eb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/fgfctm6lno3d",
               "type": "external"
             }
@@ -10833,7 +11328,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0927277168aebcb55329f1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ppnywmdspsib",
               "type": "external"
             }
@@ -10901,7 +11396,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0927ab7168aebcb55329f7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/q2qfuwku4ew7",
               "type": "external"
             }
@@ -10969,7 +11464,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0928207168aebcb55329fd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9lv0zmz4lfat",
               "type": "external"
             }
@@ -10996,7 +11491,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08103c0acc51c739a9e954",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tuwsjg7kpze4",
               "type": "external"
             }
@@ -11054,7 +11549,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0810f60acc51c739a9e95a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g439yctr2gap",
               "type": "external"
             }
@@ -11112,7 +11607,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0811a60acc51c739a9e960",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/bpqlvtdemrx9",
               "type": "external"
             }
@@ -11170,7 +11665,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0812590acc51c739a9e966",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/tqlxcfpri78j",
               "type": "external"
             }
@@ -11228,7 +11723,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08131d0acc51c739a9e96c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/l6panqw26i71",
               "type": "external"
             }
@@ -11286,7 +11781,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0813d70acc51c739a9e984",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/z7h9fngi2ydz",
               "type": "external"
             }
@@ -11344,7 +11839,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0814890acc51c739a9e990",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/82vazgiojnkl",
               "type": "external"
             }
@@ -11402,7 +11897,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08153a0acc51c739a9e9a0",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ijmmqzc25zep",
               "type": "external"
             }
@@ -11460,7 +11955,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0815e30acc51c739a9e9a6",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/1mcki0p8a9ea",
               "type": "external"
             }
@@ -11518,7 +12013,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0816870acc51c739a9e9ac",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vvi5dy3vkcl5",
               "type": "external"
             }
@@ -11576,7 +12071,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0817340acc51c739a9e9b2",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/xcqembzveu32",
               "type": "external"
             }
@@ -11644,7 +12139,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08181f827516d3c32ffe8c",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ywr34f49bkch",
               "type": "external"
             }
@@ -11712,7 +12207,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0818c8827516d3c32ffe92",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vc05iw49xdbr",
               "type": "external"
             }
@@ -11780,7 +12275,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081963827516d3c32ffe98",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/7wxf0zcwv6uv",
               "type": "external"
             }
@@ -11848,7 +12343,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0819f8827516d3c32ffe9e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g710die5r10h",
               "type": "external"
             }
@@ -11916,7 +12411,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081abd827516d3c32ffea4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/551xpwxo2xbz",
               "type": "external"
             }
@@ -11991,7 +12486,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081b56827516d3c32ffeaa",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h3szovrhrti7",
               "type": "external"
             }
@@ -12018,7 +12513,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081b91827516d3c32ffeac",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zbs7lt5vi0ys",
               "type": "external"
             }
@@ -12086,8 +12581,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081c24827516d3c32ffeb2",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x4enwty1equm",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/G2Dwkyg3FqFah",
               "type": "external"
             }
           ],
@@ -12130,8 +12630,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081cac827516d3c32ffeb6",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9leii73ysjrp",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/hFASIvoyLpuUZ",
               "type": "external"
             }
           ],
@@ -12174,7 +12679,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b081d35827516d3c32ffeba",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/zruazsnttq7d",
               "type": "external"
             }
@@ -12328,7 +12833,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082925827516d3c32fff7f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/gzgu7lnpry6z",
               "type": "external"
             }
@@ -12371,7 +12876,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADfBMAAv0YQESTRWVATAQ0LBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/xtkgthpgxa4v",
               "type": "external"
             }
@@ -12415,7 +12920,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082a2f827516d3c32fff87",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/q44smuvevn7x",
               "type": "external"
             }
@@ -12507,7 +13012,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082b07827516d3c32fff8f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ue2vr1if0mrh",
               "type": "external"
             }
@@ -12575,7 +13080,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082bc2827516d3c32fff95",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/knst7dlenpb0",
               "type": "external"
             }
@@ -12691,7 +13196,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082caf827516d3c32fff9f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/w6bge0p03pz1",
               "type": "external"
             }
@@ -12766,7 +13271,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082d5d827516d3c32fffa5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hecq4kiie19u",
               "type": "external"
             }
@@ -12810,7 +13315,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082dca827516d3c32fffa9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/skp49l6me9ok",
               "type": "external"
             }
@@ -12902,7 +13407,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082e94827516d3c32fffb1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ikoawrw9igkz",
               "type": "external"
             }
@@ -12969,7 +13474,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b082f56827516d3c32fffb7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/d5gqy7sk6zpb",
               "type": "external"
             }
@@ -13037,7 +13542,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083001827516d3c32fffbd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mnx8jng51phe",
               "type": "external"
             }
@@ -13129,7 +13634,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0830df827516d3c32fffc5",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ttymilpxr3ea",
               "type": "external"
             }
@@ -13197,8 +13702,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083179827516d3c32fffcb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/bmzqntpe5j8g",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/JWPRWs4qKW4Cr",
               "type": "external"
             }
           ],
@@ -13217,7 +13727,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0831dd827516d3c32fffcd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/o14sy5x5y8o9",
               "type": "external"
             }
@@ -13285,7 +13795,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083280827516d3c32fffd3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4bevfdwx9w1i",
               "type": "external"
             }
@@ -13353,7 +13863,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08332a827516d3c32fffd9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rumet0c9s6y8",
               "type": "external"
             }
@@ -13452,7 +13962,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0833e9827516d3c32fffe1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/joary6845lq9",
               "type": "external"
             }
@@ -13520,7 +14030,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083484827516d3c32fffe7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9mpwsmyw0ksf",
               "type": "external"
             }
@@ -13588,7 +14098,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083525827516d3c32fffed",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/kq6jag9ysobn",
               "type": "external"
             }
@@ -13680,7 +14190,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0835f7827516d3c32ffff7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/39av2ra4cgsd",
               "type": "external"
             }
@@ -13748,7 +14258,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0836ad827516d3c32ffffd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9nmptmmbqn0i",
               "type": "external"
             }
@@ -13816,7 +14326,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08377c827516d3c3300003",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/z6hoev37hfj9",
               "type": "external"
             }
@@ -13915,7 +14425,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083d9a827516d3c330003e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/e6ffraczr1ex",
               "type": "external"
             }
@@ -13959,7 +14469,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083dec827516d3c3300042",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x9lzjd7s4aa9",
               "type": "external"
             }
@@ -14027,7 +14537,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083e52827516d3c3300048",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lll0o5texo7s",
               "type": "external"
             }
@@ -14095,7 +14605,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083eb2827516d3c330004e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/npty1m2ze6mb",
               "type": "external"
             }
@@ -14163,7 +14673,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083f24827516d3c3300054",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mplwpe4o93fb",
               "type": "external"
             }
@@ -14231,7 +14741,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083fa1827516d3c330005a",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/v8gnh9c8q4l1",
               "type": "external"
             }
@@ -14275,7 +14785,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b083fe2827516d3c330005e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8sb2r1xx0dc6",
               "type": "external"
             }
@@ -14422,7 +14932,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0843c6827516d3c33000a0",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pg5vchtg8fhz",
               "type": "external"
             }
@@ -14466,7 +14976,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084405827516d3c33000a4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mk07lazw6ppc",
               "type": "external"
             }
@@ -14534,7 +15044,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084463827516d3c33000aa",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pidisb32me7m",
               "type": "external"
             }
@@ -14602,7 +15112,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0844e9827516d3c33000b0",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/nqph8pa7a0im",
               "type": "external"
             }
@@ -14670,7 +15180,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084547827516d3c33000b6",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/21s1a60dcsg7",
               "type": "external"
             }
@@ -14738,7 +15248,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0845c2827516d3c33000bc",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rkr0e60f2lmw",
               "type": "external"
             }
@@ -14806,7 +15316,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08461d827516d3c33000c2",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lk1q6e879qyv",
               "type": "external"
             }
@@ -14874,7 +15384,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084684827516d3c33000c8",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/7b8pdoy80f97",
               "type": "external"
             }
@@ -15021,7 +15531,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084715827516d3c33000d4",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pu17sl53ajag",
               "type": "external"
             }
@@ -15113,7 +15623,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b08478f827516d3c33000dc",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ll5rit0hh8j0",
               "type": "external"
             }
@@ -15181,7 +15691,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0849dd57d30cf9f5902f87",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/jq4mu28k152r",
               "type": "external"
             }
@@ -15249,7 +15759,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084a5557d30cf9f5902f8d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/h2b77u0f7cnz",
               "type": "external"
             }
@@ -15269,7 +15779,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084a6b57d30cf9f5902f8f",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/x7wfmu31ed2s",
               "type": "external"
             }
@@ -15337,7 +15847,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084ae057d30cf9f5902f95",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/dbzqwfkc6ipc",
               "type": "external"
             }
@@ -15484,7 +15994,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084ba557d30cf9f5902fa1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pb69otzlsi1d",
               "type": "external"
             }
@@ -15504,7 +16014,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084bb757d30cf9f5902fa3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/w0vn1zusj0rv",
               "type": "external"
             }
@@ -15572,7 +16082,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084c0e57d30cf9f5902fa9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/l7bpc1xwmz26",
               "type": "external"
             }
@@ -15640,7 +16150,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084c5e57d30cf9f5902faf",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/y5es4n3nc1lc",
               "type": "external"
             }
@@ -15763,7 +16273,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084cdc57d30cf9f5902fb9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8067u5fxouq5",
               "type": "external"
             }
@@ -15807,7 +16317,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084d1c57d30cf9f5902fbd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/pox7pv10xl97",
               "type": "external"
             }
@@ -15875,7 +16385,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084d7c57d30cf9f5902fc3",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/fz532unm35e9",
               "type": "external"
             }
@@ -15943,7 +16453,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b084ddc57d30cf9f5902fc9",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lj24jrlhj3rw",
               "type": "external"
             }
@@ -16010,7 +16520,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD1woAAv0YSESE7zLZ7mKzxxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/k6x2q2wi0qae",
               "type": "external"
             }
@@ -16076,7 +16586,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0922c988c60f80fa5d1f7e",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lg20dzk6z1tx",
               "type": "external"
             }
@@ -16144,7 +16654,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0922fa88c60f80fa5d1f84",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lxov5euxuzl4",
               "type": "external"
             }
@@ -16211,7 +16721,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0923af7168aebcb55329bb",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/txdggi067uln",
               "type": "external"
             }
@@ -16279,7 +16789,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09240d7168aebcb55329c1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/94dspgmwftoa",
               "type": "external"
             }
@@ -16426,7 +16936,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0924a37168aebcb55329cd",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ondwceyqauib",
               "type": "external"
             }
@@ -16470,7 +16980,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0925357168aebcb55329d1",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/dyfluh0yz20e",
               "type": "external"
             }
@@ -16538,7 +17048,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09259f7168aebcb55329d7",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9w9uiqwqk6be",
               "type": "external"
             }
@@ -16685,7 +17195,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b092a187168aebcb5532a15",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g6yytolon0n9",
               "type": "external"
             }
@@ -16729,7 +17239,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b092a187168aebcb5532a15",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g6yytolon0n9",
               "type": "external"
             }
@@ -16773,7 +17283,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b092b377168aebcb5532a1b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0rk2677cojtm",
               "type": "external"
             }
@@ -16841,7 +17351,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b092bb37168aebcb5532a36",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/2p2moxtuuox9",
               "type": "external"
             }
@@ -16906,7 +17416,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADbhIAAv0YSER6X5gm3X_O1RYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/4lr0l0qk80tp",
               "type": "external"
             }
@@ -16948,7 +17458,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADmxIAAv0YSETM_OQzn2o_1RYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/62hcql5ig91s",
               "type": "external"
             }
@@ -17013,7 +17523,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADsRIAAv0YSETUqP308cS8URYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wid6uyr2ho8a",
               "type": "external"
             }
@@ -17131,7 +17641,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADJRMAAv0YSESaKazB5Z7T5BYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/kpqaipz9e9fj",
               "type": "external"
             }
@@ -17150,7 +17660,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADLxMAAv0YSEQGE7ZVdxOYgBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/k4v1yif70mr1",
               "type": "external"
             }
@@ -17192,7 +17702,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADPRMAAv0YSESjcWKuTugQJxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hh4uwfjj73ud",
               "type": "external"
             }
@@ -17257,7 +17767,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADThMAAv0YSETHR6kNJ3II0xYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/rh18j5zwlllf",
               "type": "external"
             }
@@ -17322,7 +17832,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADVxMAAv0YSEQWFW3dBEaDqxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/o8gkwnfcr5hq",
               "type": "external"
             }
@@ -17387,7 +17897,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADaRMAAv0YSESQydARcd0Q_RYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/vtepnds1w7ev",
               "type": "external"
             }
@@ -17452,7 +17962,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADdxMAAv0YSEQdPt1j4jmfQhYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/hch1p5vz4y5w",
               "type": "external"
             }
@@ -17517,7 +18027,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADhRMAAv0YSERgqa3YkQxLCxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8w0mo0mdlemz",
               "type": "external"
             }
@@ -17582,7 +18092,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADsxMAAv0YSEREZu_eFQGMphYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/1pkbd9trpj3p",
               "type": "external"
             }
@@ -17647,7 +18157,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADwxMAAv0YSESu2zkkJrXiWRYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/9xc5rojouaj2",
               "type": "external"
             }
@@ -17712,7 +18222,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD0hMAAv0YSEQpa6IR9Cgm_xYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/e4kdk91ih2fx",
               "type": "external"
             }
@@ -17777,7 +18287,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD2hMAAv0YSES4rmmaH4mCdxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/wl3dsp0mywao",
               "type": "external"
             }
@@ -17819,7 +18329,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD5xMAAv0YSETy7Lrt4FGceRYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/ymjcrd7x7b2h",
               "type": "external"
             }
@@ -17861,7 +18371,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD9BMAAv0YSEQOQkiV0xHEaBYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/lhihmi8pkz1a",
               "type": "external"
             }
@@ -17926,7 +18436,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADDhQAAv0YSESzpAmbqCYIFxYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/g0t5cpnj9vuh",
               "type": "external"
             }
@@ -17991,7 +18501,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQAD7BUAAv0YSESyfW46nOaLLRYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/d97oy2jgu0w8",
               "type": "external"
             }
@@ -18056,7 +18566,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADBxYAAv0YSEQ5wKvsswis0xYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/0kbib7m5o15l",
               "type": "external"
             }
@@ -18075,7 +18585,7 @@
           "fileStoreUrl": "https://t.me/Filetosed_bot?start=BQADAQADExYAAv0YSESCIjmJuBP2khYE",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/s1qqpi9epkdj",
               "type": "external"
             }
@@ -18095,7 +18605,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095542ee6c2eee47c51039",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/mnzjh367ytxj",
               "type": "external"
             }
@@ -18115,7 +18625,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095614ee6c2eee47c5103b",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/21hsp5hffu3j",
               "type": "external"
             }
@@ -18135,7 +18645,7 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09577aee6c2eee47c5103d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/a51mdb7iy3dr",
               "type": "external"
             }
@@ -18194,8 +18704,8 @@
         {
           "id": "PLV2JGtRu",
           "label": "Moderate to High Level Prelims DI Set 49 - 52",
-          "url": "https://player.abyssplayer.com/PLV2JGtRu",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/js6lwfh4zw0l",
+          "type": "external",
           "category": "videos",
           "subject": "Udaan DI",
           "folderName": "Udaan DI",
@@ -18203,12 +18713,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0957f0ee6c2eee47c51043",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/PLV2JGtRu",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/js6lwfh4zw0l",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/RLwnfU8UuyGRa",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/js6lwfh4zw0l_t.jpg"
         },
         {
           "id": "pdf_2019",
@@ -18268,8 +18784,8 @@
         {
           "id": "7KD_uJEsR",
           "label": "Mains Practice Paper 02",
-          "url": "https://player.abyssplayer.com/7KD_uJEsR",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/8mss9vyix1n4",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18277,12 +18793,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095892ee6c2eee47c51049",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/7KD_uJEsR",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/8mss9vyix1n4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/y2eZR78NsfQtT",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/8mss9vyix1n4_t.jpg"
         },
         {
           "id": "pdf_2022",
@@ -18335,8 +18857,8 @@
         {
           "id": "3EOQO2YkB",
           "label": "Mains Practice Paper 03",
-          "url": "https://player.abyssplayer.com/3EOQO2YkB",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/6tbab138hzr3",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18344,12 +18866,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0958f6ee6c2eee47c5104f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/3EOQO2YkB",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6tbab138hzr3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/INWXv4HNYdrXf",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6tbab138hzr3_t.jpg"
         },
         {
           "id": "pdf_2025",
@@ -18402,8 +18930,8 @@
         {
           "id": "wGsaL-NB5r",
           "label": "Strategy Session for All Students New & Old Both",
-          "url": "https://player.abyssplayer.com/wGsaL-NB5r",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/9ow7s1xfuli2",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18411,18 +18939,24 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095993ee6c2eee47c51055",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/wGsaL-NB5r",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/9ow7s1xfuli2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/bPtJlowMCkKJr",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/9ow7s1xfuli2_t.jpg"
         },
         {
           "id": "XPofEVxCq",
           "label": "Mains Practice Paper 04",
-          "url": "https://player.abyssplayer.com/XPofEVxCq",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ty7d7qovdya1",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18430,12 +18964,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0959ccee6c2eee47c51057",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/XPofEVxCq",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ty7d7qovdya1",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/9MXUIZsXB9yrH",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ty7d7qovdya1_t.jpg"
         },
         {
           "id": "pdf_2029",
@@ -18488,8 +19028,8 @@
         {
           "id": "4rk-US0dz",
           "label": "Mains Practice Paper 05",
-          "url": "https://player.abyssplayer.com/4rk-US0dz",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/2l5d6r6gkjlp",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18497,12 +19037,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095a59ee6c2eee47c5105d",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/4rk-US0dz",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/2l5d6r6gkjlp",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/9esPCLNeerCOA",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/2l5d6r6gkjlp_t.jpg"
         },
         {
           "id": "pdf_2032",
@@ -18555,8 +19101,8 @@
         {
           "id": "uKKJ94ol4J",
           "label": "Mains Practice Paper 06",
-          "url": "https://player.abyssplayer.com/uKKJ94ol4J",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/d891efujaer0",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18564,12 +19110,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095ac0ee6c2eee47c51063",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/uKKJ94ol4J",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/d891efujaer0",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Zd0prkrqaKgez",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/d891efujaer0_t.jpg"
         },
         {
           "id": "pdf_2035",
@@ -18622,8 +19174,8 @@
         {
           "id": "XZmA7Ky9B",
           "label": "Mains Practice Paper 07",
-          "url": "https://player.abyssplayer.com/XZmA7Ky9B",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/h8tfvw0vtqoz",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18631,12 +19183,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095b45ee6c2eee47c51069",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/XZmA7Ky9B",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/h8tfvw0vtqoz",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/84Tjn1q2OMiBJ",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/h8tfvw0vtqoz_t.jpg"
         },
         {
           "id": "pdf_2038",
@@ -18689,8 +19247,8 @@
         {
           "id": "VmeXp9LJx",
           "label": "Mains Practice Paper 08",
-          "url": "https://player.abyssplayer.com/VmeXp9LJx",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/zcfcnhvqt1m3",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18698,12 +19256,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095bc4ee6c2eee47c5106f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/VmeXp9LJx",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/zcfcnhvqt1m3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/DDzRmiQ7kv6Fa",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/zcfcnhvqt1m3_t.jpg"
         },
         {
           "id": "pdf_2041",
@@ -18756,8 +19320,8 @@
         {
           "id": "G5mmwT4bW",
           "label": "Mains Practice Paper 09",
-          "url": "https://player.abyssplayer.com/G5mmwT4bW",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/mqsml9xqulz3",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18765,12 +19329,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095c54ee6c2eee47c51079",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/G5mmwT4bW",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/mqsml9xqulz3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ALSFLp4SdoJjq",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/mqsml9xqulz3_t.jpg"
         },
         {
           "id": "pdf_2044",
@@ -18823,8 +19393,8 @@
         {
           "id": "kz0SdL0IbD",
           "label": "Mains Practice Paper 10",
-          "url": "https://player.abyssplayer.com/kz0SdL0IbD",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/17p08lar6ze1",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18832,12 +19402,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095cb6ee6c2eee47c5107f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/kz0SdL0IbD",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/17p08lar6ze1",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/LVIIhet6TX3s7",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/17p08lar6ze1_t.jpg"
         },
         {
           "id": "pdf_2047",
@@ -18890,8 +19466,8 @@
         {
           "id": "Ap0-11jch",
           "label": "Mains Practice Paper 11",
-          "url": "https://player.abyssplayer.com/Ap0-11jch",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/a1sauhbaija0",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18899,12 +19475,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095d37ee6c2eee47c51085",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/Ap0-11jch",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/a1sauhbaija0",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/2b6FmhmqOhc6g",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/a1sauhbaija0_t.jpg"
         },
         {
           "id": "pdf_2050",
@@ -18957,8 +19539,8 @@
         {
           "id": "4_FTvvN6U",
           "label": "Mains Practice Paper 12",
-          "url": "https://player.abyssplayer.com/4_FTvvN6U",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/6lhr8p9492ex",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -18966,12 +19548,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095d89ee6c2eee47c5108b",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/4_FTvvN6U",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6lhr8p9492ex",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/t528tJxg0EF9B",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6lhr8p9492ex_t.jpg"
         },
         {
           "id": "pdf_2053",
@@ -19024,8 +19612,8 @@
         {
           "id": "a5miR86gG",
           "label": "Mains Practice Paper 13",
-          "url": "https://player.abyssplayer.com/a5miR86gG",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/fxkal22cl08f",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19033,12 +19621,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095e0aee6c2eee47c51091",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/a5miR86gG",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/fxkal22cl08f",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/rKTPoBsO9GeTn",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/fxkal22cl08f_t.jpg"
         },
         {
           "id": "pdf_2056",
@@ -19091,8 +19685,8 @@
         {
           "id": "kNyd28_Lm",
           "label": "Mains Practice Paper 14",
-          "url": "https://player.abyssplayer.com/kNyd28_Lm",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/uxkio8dys9n6",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19100,12 +19694,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095e78ee6c2eee47c51097",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/kNyd28_Lm",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/uxkio8dys9n6",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/gSQAxfGOFxEKp",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/uxkio8dys9n6_t.jpg"
         },
         {
           "id": "pdf_2059",
@@ -19158,8 +19758,8 @@
         {
           "id": "qPD8N1OI5",
           "label": "Mains Practice Paper 15",
-          "url": "https://player.abyssplayer.com/qPD8N1OI5",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/599lmguj0uh8",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19167,12 +19767,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095ef8ee6c2eee47c5109d",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/qPD8N1OI5",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/599lmguj0uh8",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/e6Z78xf4MhLVQ",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/599lmguj0uh8_t.jpg"
         },
         {
           "id": "pdf_2062",
@@ -19225,8 +19831,8 @@
         {
           "id": "dn0uMQHpz",
           "label": "Mains Practice Paper 16",
-          "url": "https://player.abyssplayer.com/dn0uMQHpz",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/apub3fqmmavz",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19234,12 +19840,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095f7fee6c2eee47c510a3",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/dn0uMQHpz",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/apub3fqmmavz",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/UsQRCmotdHU9o",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/apub3fqmmavz_t.jpg"
         },
         {
           "id": "pdf_2065",
@@ -19292,8 +19904,8 @@
         {
           "id": "7_NugouWF",
           "label": "Mains Practice Paper 17",
-          "url": "https://player.abyssplayer.com/7_NugouWF",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/bme14coy8htx",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19301,12 +19913,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b095fe6ee6c2eee47c510a9",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/7_NugouWF",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/bme14coy8htx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/zFhIIlwJLfZf8",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/bme14coy8htx_t.jpg"
         },
         {
           "id": "pdf_2068",
@@ -19359,8 +19977,8 @@
         {
           "id": "p1L5LO4kaJ",
           "label": "Mains Practice Paper 18",
-          "url": "https://player.abyssplayer.com/p1L5LO4kaJ",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/dgwutu4qkyu5",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19368,12 +19986,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096052ee6c2eee47c510af",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/p1L5LO4kaJ",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/dgwutu4qkyu5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/H6fq5n0xvVLI5",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/dgwutu4qkyu5_t.jpg"
         },
         {
           "id": "pdf_2071",
@@ -19426,8 +20050,8 @@
         {
           "id": "WZiGd-KVK",
           "label": "Mains Practice Paper 19",
-          "url": "https://player.abyssplayer.com/WZiGd-KVK",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/n4g3qxrg9twe",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19435,12 +20059,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0960d2ee6c2eee47c510b5",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/WZiGd-KVK",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/n4g3qxrg9twe",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Ev1rOl2F4ZGAJ",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/n4g3qxrg9twe_t.jpg"
         },
         {
           "id": "pdf_2074",
@@ -19493,8 +20123,8 @@
         {
           "id": "DNKpZAhUJ",
           "label": "Mains Practice Paper 20",
-          "url": "https://player.abyssplayer.com/DNKpZAhUJ",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/hr25yp48f22m",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19502,12 +20132,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096157374f3b77c3f5db0a",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/DNKpZAhUJ",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/hr25yp48f22m",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/CEvjT6zypMsQc",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/hr25yp48f22m_t.jpg"
         },
         {
           "id": "pdf_2077",
@@ -19560,8 +20196,8 @@
         {
           "id": "ULt6VfaRX",
           "label": "Mains Practice Paper 21",
-          "url": "https://player.abyssplayer.com/ULt6VfaRX",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/6kxn6i3ke4ia",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19569,12 +20205,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0961b6374f3b77c3f5db10",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/ULt6VfaRX",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6kxn6i3ke4ia",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/KWfuJDqK5llV1",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6kxn6i3ke4ia_t.jpg"
         },
         {
           "id": "pdf_2080",
@@ -19627,8 +20269,8 @@
         {
           "id": "hVTeKvxgj",
           "label": "Mains Practice Paper 22",
-          "url": "https://player.abyssplayer.com/hVTeKvxgj",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/juuhxznywr4q",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19636,12 +20278,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096247374f3b77c3f5db16",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/hVTeKvxgj",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/juuhxznywr4q",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/RHptw8K5TK5JM",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/juuhxznywr4q_t.jpg"
         },
         {
           "id": "pdf_2083",
@@ -19694,8 +20342,8 @@
         {
           "id": "MXl-v1xjw",
           "label": "Mains Practice Paper 23",
-          "url": "https://player.abyssplayer.com/MXl-v1xjw",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/iwictys3kyvt",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19703,12 +20351,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0962ae374f3b77c3f5db1c",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/MXl-v1xjw",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/iwictys3kyvt",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/p3wcIWN3bwR3s",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/iwictys3kyvt_t.jpg"
         },
         {
           "id": "pdf_2086",
@@ -19761,8 +20415,8 @@
         {
           "id": "NoxrYzxuA",
           "label": "RRB Clerk Pre Exam Analysis & Mains Exam Strategy",
-          "url": "https://player.abyssplayer.com/NoxrYzxuA",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/zfri7i6c0qlg",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19770,18 +20424,24 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09632a374f3b77c3f5db22",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/NoxrYzxuA",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/zfri7i6c0qlg",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/uRWFrNTrH7YVT",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/zfri7i6c0qlg_t.jpg"
         },
         {
           "id": "X3sYzSxCC",
           "label": "Mains Practice Paper 24",
-          "url": "https://player.abyssplayer.com/X3sYzSxCC",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/wk2ojl6o5wlk",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19789,12 +20449,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09634b374f3b77c3f5db24",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/X3sYzSxCC",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/wk2ojl6o5wlk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/8543x46ZgLc5u",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/wk2ojl6o5wlk_t.jpg"
         },
         {
           "id": "pdf_2090",
@@ -19847,8 +20513,8 @@
         {
           "id": "6CTNdF5S-",
           "label": "Mains Practice Paper 25",
-          "url": "https://player.abyssplayer.com/6CTNdF5S-",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/9odmywner683",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19856,12 +20522,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0963b3374f3b77c3f5db2a",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/6CTNdF5S-",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/9odmywner683",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Pg7iWx9oCiHcT",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/9odmywner683_t.jpg"
         },
         {
           "id": "pdf_2093",
@@ -19914,8 +20586,8 @@
         {
           "id": "l5KK5hsM9",
           "label": "Mains Practice Paper 26",
-          "url": "https://player.abyssplayer.com/l5KK5hsM9",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/jequjimiv2dz",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19923,12 +20595,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096414374f3b77c3f5db30",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/l5KK5hsM9",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/jequjimiv2dz",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/HNZRBERdLFGEf",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/jequjimiv2dz_t.jpg"
         },
         {
           "id": "pdf_2096",
@@ -19981,8 +20659,8 @@
         {
           "id": "NyaZIBDUD",
           "label": "Strategy and Discussion with Aashish Arora",
-          "url": "https://player.abyssplayer.com/NyaZIBDUD",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/bf003g994sr6",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -19990,18 +20668,24 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09646f374f3b77c3f5db36",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/NyaZIBDUD",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/bf003g994sr6",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/jqxopzIuUhuPa",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/bf003g994sr6_t.jpg"
         },
         {
           "id": "VY-DpA2Im",
           "label": "Mains Practice Paper 27",
-          "url": "https://player.abyssplayer.com/VY-DpA2Im",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ltmmlazrgx31",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20009,12 +20693,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0964a4374f3b77c3f5db38",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/VY-DpA2Im",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ltmmlazrgx31",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ot1i8sN7c7lj5",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ltmmlazrgx31_t.jpg"
         },
         {
           "id": "pdf_2100",
@@ -20067,8 +20757,8 @@
         {
           "id": "wQXQ6TWR_k",
           "label": "Mains Practice Paper 28",
-          "url": "https://player.abyssplayer.com/wQXQ6TWR_k",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/0cmql3yrk511",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20076,12 +20766,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096535374f3b77c3f5db3f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/wQXQ6TWR_k",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/0cmql3yrk511",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/MImvuTcrY8d8X",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/0cmql3yrk511_t.jpg"
         },
         {
           "id": "pdf_2103",
@@ -20134,8 +20830,8 @@
         {
           "id": "xr5f7a4XU",
           "label": "Mains Practice Paper 29",
-          "url": "https://player.abyssplayer.com/xr5f7a4XU",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/m4jma2qyoakw",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20143,12 +20839,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0965ad374f3b77c3f5db45",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/xr5f7a4XU",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/m4jma2qyoakw",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/AsOnoPxlIz3Sp",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/m4jma2qyoakw_t.jpg"
         },
         {
           "id": "pdf_2106",
@@ -20201,8 +20903,8 @@
         {
           "id": "3DcSHG8AN",
           "label": "Mains Practice Paper 30",
-          "url": "https://player.abyssplayer.com/3DcSHG8AN",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/3o81axp8gvax",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20210,12 +20912,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096620374f3b77c3f5db4b",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/3DcSHG8AN",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/3o81axp8gvax",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/qvz0SjnOQwbr5",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/3o81axp8gvax_t.jpg"
         },
         {
           "id": "pdf_2109",
@@ -20268,8 +20976,8 @@
         {
           "id": "UyeJKKCr2",
           "label": "Mains Practice Paper 31",
-          "url": "https://player.abyssplayer.com/UyeJKKCr2",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/425euyd05p71",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20277,12 +20985,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0966c4374f3b77c3f5db51",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/UyeJKKCr2",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/425euyd05p71",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/cNjD4tmtbUNg3",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/425euyd05p71_t.jpg"
         },
         {
           "id": "pdf_2112",
@@ -20335,8 +21049,8 @@
         {
           "id": "AOlOPL4j-",
           "label": "Mains Practice Paper 32",
-          "url": "https://player.abyssplayer.com/AOlOPL4j-",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/hy1bzn89jxgc",
+          "type": "external",
           "category": "videos",
           "subject": "Operations Mains Course",
           "folderName": "Operations Mains Course",
@@ -20344,12 +21058,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09671d374f3b77c3f5db57",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/AOlOPL4j-",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/hy1bzn89jxgc",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/etowwfC1waVN9",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/hy1bzn89jxgc_t.jpg"
         },
         {
           "id": "pdf_2115",
@@ -20411,8 +21131,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09679b374f3b77c3f5db5d",
           "servers": [
             {
-              "name": "Server 1 (Byse)",
+              "name": "Server 1",
               "url": "https://bysejikuar.com/e/8k2d90efze99",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/cZnJTQCDefAJ2",
               "type": "external"
             }
           ],
@@ -20429,8 +21154,8 @@
         {
           "id": "_snwI4C1U",
           "label": "Mains Maths Drill 02 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/_snwI4C1U",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/2f49p0i8w0em",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20438,12 +21163,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0967cf374f3b77c3f5db5f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/_snwI4C1U",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/2f49p0i8w0em",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/U0s7FoOBuUFli",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/2f49p0i8w0em_t.jpg"
         },
         {
           "id": "pdf_2119",
@@ -20496,8 +21227,8 @@
         {
           "id": "IfzPO4o5Q",
           "label": "Mains Maths Drill 03 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/IfzPO4o5Q",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/5b022ld26t2o",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20505,12 +21236,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096875374f3b77c3f5db65",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/IfzPO4o5Q",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/5b022ld26t2o",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/4Nv6FZ5Dgfkmt",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/5b022ld26t2o_t.jpg"
         },
         {
           "id": "pdf_2122",
@@ -20563,8 +21300,8 @@
         {
           "id": "KvBnppmbEA",
           "label": "Mains Maths Drill 04 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/KvBnppmbEA",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ka9j8smsoyg4",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20572,12 +21309,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0968fb374f3b77c3f5db6b",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/KvBnppmbEA",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ka9j8smsoyg4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/934udx8USZOBH",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ka9j8smsoyg4_t.jpg"
         },
         {
           "id": "pdf_2125",
@@ -20630,8 +21373,8 @@
         {
           "id": "wUwtBbZRN",
           "label": "Mains Maths Drill 05 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/wUwtBbZRN",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/lj5eebf7bsk8",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20639,12 +21382,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09696c374f3b77c3f5db7d",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/wUwtBbZRN",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/lj5eebf7bsk8",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/peHqWm8fEh9LO",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/lj5eebf7bsk8_t.jpg"
         },
         {
           "id": "pdf_2128",
@@ -20697,8 +21446,8 @@
         {
           "id": "U-vYndq4h",
           "label": "Mains Maths Drill 06 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/U-vYndq4h",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/9eueugef1cus",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20706,12 +21455,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0969d1374f3b77c3f5db83",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/U-vYndq4h",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/9eueugef1cus",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7KnLM3LeMMat8",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/9eueugef1cus_t.jpg"
         },
         {
           "id": "pdf_2131",
@@ -20764,8 +21519,8 @@
         {
           "id": "Kkk_b9eZK",
           "label": "Mains Maths Drill 07 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/Kkk_b9eZK",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/0h4e7cqwh96o",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20773,12 +21528,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096a43374f3b77c3f5db89",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/Kkk_b9eZK",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/0h4e7cqwh96o",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/r0g7rKsEP3CsN",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/0h4e7cqwh96o_t.jpg"
         },
         {
           "id": "pdf_2134",
@@ -20831,8 +21592,8 @@
         {
           "id": "VKTAGLQDi",
           "label": "Mains Maths Drill 08 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/VKTAGLQDi",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/bb9q0qcktbib",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20840,12 +21601,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096ab0374f3b77c3f5db8f",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/VKTAGLQDi",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/bb9q0qcktbib",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/j9ODsWvpbaRZL",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/bb9q0qcktbib_t.jpg"
         },
         {
           "id": "pdf_2137",
@@ -20898,8 +21665,8 @@
         {
           "id": "JuAutYyAN4",
           "label": "Detailed Strategy Session for All Yesofficer Students",
-          "url": "https://player.abyssplayer.com/JuAutYyAN4",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/rgm3bl8hsfju",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20907,18 +21674,24 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096b2e374f3b77c3f5db95",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/JuAutYyAN4",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/rgm3bl8hsfju",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/xSs4vLWH9PEpp",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/rgm3bl8hsfju_t.jpg"
         },
         {
           "id": "ovULtOxcc",
           "label": "Mains Maths Drill 09 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/ovULtOxcc",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/mifkj0b1thkg",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20926,12 +21699,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096b67374f3b77c3f5db97",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/ovULtOxcc",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/mifkj0b1thkg",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/dlhTaq0f1rsKo",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/mifkj0b1thkg_t.jpg"
         },
         {
           "id": "pdf_2141",
@@ -20984,8 +21763,8 @@
         {
           "id": "vkex1Z9cP",
           "label": "Mains Maths Drill 10 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/vkex1Z9cP",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/jhjzrielagak",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -20993,12 +21772,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096be4374f3b77c3f5db9d",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/vkex1Z9cP",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/jhjzrielagak",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/eSxXMwNPIw3RY",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/jhjzrielagak_t.jpg"
         },
         {
           "id": "pdf_2144",
@@ -21027,8 +21812,8 @@
         {
           "id": "heC7aNJeO",
           "label": "Mains Maths Drill 11 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/heC7aNJeO",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ytr2gdzx6i52",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21036,12 +21821,18 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096c5c374f3b77c3f5dba3",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/heC7aNJeO",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ytr2gdzx6i52",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/U9ro5hL9JAhur",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ytr2gdzx6i52_t.jpg"
         },
         {
           "id": "pdf_2146",
@@ -21094,8 +21885,8 @@
         {
           "id": "bOFNqnr0n",
           "label": "Mains Maths Drill 12 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/bOFNqnr0n",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/cvges69ooa6a",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21103,12 +21894,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096cd6374f3b77c3f5dba9",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/bOFNqnr0n",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/cvges69ooa6a",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/cvges69ooa6a_t.jpg"
         },
         {
           "id": "pdf_2149",
@@ -21161,8 +21953,8 @@
         {
           "id": "dwKOZCGdS",
           "label": "Mains Maths Drill 13 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/dwKOZCGdS",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ikcv2lpwx72c",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21170,12 +21962,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096d45374f3b77c3f5dbaf",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/dwKOZCGdS",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ikcv2lpwx72c",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ikcv2lpwx72c_t.jpg"
         },
         {
           "id": "pdf_2152",
@@ -21228,8 +22021,8 @@
         {
           "id": "FUO9v9WhA",
           "label": "Mains Maths Drill 14 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/FUO9v9WhA",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/ejn80tt7s5un",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21237,12 +22030,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096dc8374f3b77c3f5dbb5",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/FUO9v9WhA",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ejn80tt7s5un",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ejn80tt7s5un_t.jpg"
         },
         {
           "id": "pdf_2155",
@@ -21295,8 +22089,8 @@
         {
           "id": "-UP9_BXid",
           "label": "Mains Maths Drill 15 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/-UP9_BXid",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/bomz90oyozef",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21304,12 +22098,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096e42374f3b77c3f5dbbd",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/-UP9_BXid",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/bomz90oyozef",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/bomz90oyozef_t.jpg"
         },
         {
           "id": "pdf_2158",
@@ -21362,8 +22157,8 @@
         {
           "id": "Pv18tPLVu",
           "label": "Mains Maths Drill 16 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/Pv18tPLVu",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/oich5ikz53zh",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21371,12 +22166,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096eb6374f3b77c3f5dbc3",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/Pv18tPLVu",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/oich5ikz53zh",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/oich5ikz53zh_t.jpg"
         },
         {
           "id": "pdf_2161",
@@ -21429,8 +22225,8 @@
         {
           "id": "Ojr0plrAJ",
           "label": "Mains Maths Drill 17 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/Ojr0plrAJ",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/tpwpfdvxrhfu",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21438,12 +22234,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096f13374f3b77c3f5dbc9",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/Ojr0plrAJ",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/tpwpfdvxrhfu",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/tpwpfdvxrhfu_t.jpg"
         },
         {
           "id": "pdf_2164",
@@ -21496,8 +22293,8 @@
         {
           "id": "A3jk0pWld",
           "label": "Mains Maths Drill 18 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/A3jk0pWld",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/6k4aqf6yxeex",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21505,12 +22302,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096f7e374f3b77c3f5dbcf",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/A3jk0pWld",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6k4aqf6yxeex",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6k4aqf6yxeex_t.jpg"
         },
         {
           "id": "pdf_2167",
@@ -21563,8 +22361,8 @@
         {
           "id": "kjJ81If7o",
           "label": "Mains Maths Drill 19 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/kjJ81If7o",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/emp8qm1b3a4m",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21572,12 +22370,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b096ff3374f3b77c3f5dbd5",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/kjJ81If7o",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/emp8qm1b3a4m",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/emp8qm1b3a4m_t.jpg"
         },
         {
           "id": "pdf_2170",
@@ -21630,8 +22429,8 @@
         {
           "id": "M7BEQfdKJ",
           "label": "Mains Maths Drill 20 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/M7BEQfdKJ",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/lrt5r9qn2olu",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21639,12 +22438,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09706c374f3b77c3f5dbdb",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/M7BEQfdKJ",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/lrt5r9qn2olu",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/lrt5r9qn2olu_t.jpg"
         },
         {
           "id": "pdf_2173",
@@ -21697,8 +22497,8 @@
         {
           "id": "U-WNWxlpR",
           "label": "Mains Maths Drill 21 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/U-WNWxlpR",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/1myf07ozrhwq",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21706,12 +22506,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0970e3374f3b77c3f5dbe1",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/U-WNWxlpR",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/1myf07ozrhwq",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/1myf07ozrhwq_t.jpg"
         },
         {
           "id": "pdf_2176",
@@ -21763,8 +22564,8 @@
         {
           "id": "qbkT0KdTR",
           "label": "Mains Maths Drill 22 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/qbkT0KdTR",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/obpxk4sx2efo",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21772,12 +22573,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b097159374f3b77c3f5dbe5",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/qbkT0KdTR",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/obpxk4sx2efo",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/obpxk4sx2efo_t.jpg"
         },
         {
           "id": "pdf_2179",
@@ -21830,8 +22632,8 @@
         {
           "id": "yqT_jfW4M",
           "label": "Mains Maths Drill 23 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/yqT_jfW4M",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/0wngar5vglqq",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21839,12 +22641,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0971ca374f3b77c3f5dbeb",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/yqT_jfW4M",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/0wngar5vglqq",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/0wngar5vglqq_t.jpg"
         },
         {
           "id": "pdf_2182",
@@ -21897,8 +22700,8 @@
         {
           "id": "Oyv2c9wlE",
           "label": "Mains Maths Drill 24 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/Oyv2c9wlE",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/6ntdm3i6qp76",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21906,12 +22709,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09724a374f3b77c3f5dbf1",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/Oyv2c9wlE",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6ntdm3i6qp76",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6ntdm3i6qp76_t.jpg"
         },
         {
           "id": "pdf_2185",
@@ -21964,8 +22768,8 @@
         {
           "id": "UC0qkeMNx",
           "label": "Mains Maths Drill 25 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/UC0qkeMNx",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/xc4xhzbh1vn5",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -21973,12 +22777,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b0972b7374f3b77c3f5dbf7",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/UC0qkeMNx",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/xc4xhzbh1vn5",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/xc4xhzbh1vn5_t.jpg"
         },
         {
           "id": "pdf_2188",
@@ -22031,8 +22836,8 @@
         {
           "id": "z5v2Ts_ey",
           "label": "Mains Maths Drill 26 SBI _ IBPS PO Mains, Clerk Mains",
-          "url": "https://player.abyssplayer.com/z5v2Ts_ey",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/k7yya0en4dgc",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -22040,18 +22845,19 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b097304374f3b77c3f5dbfd",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/z5v2Ts_ey",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/k7yya0en4dgc",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/k7yya0en4dgc_t.jpg"
         },
         {
           "id": "QiY5Bhmdt",
           "label": "Mains Maths Drill 27 SBI _ IBPS Clerk Mains",
-          "url": "https://player.abyssplayer.com/QiY5Bhmdt",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/evzs6nvams6e",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -22059,12 +22865,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b09732c374f3b77c3f5dbff",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/QiY5Bhmdt",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/evzs6nvams6e",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/evzs6nvams6e_t.jpg"
         },
         {
           "id": "pdf_2192",
@@ -22117,8 +22924,8 @@
         {
           "id": "W21szPUIhK",
           "label": "Mains Maths Drill 28 SBI _ IBPS Clerk Mains",
-          "url": "https://player.abyssplayer.com/W21szPUIhK",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/xtwkg1xfl9w3",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -22126,12 +22933,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b097399374f3b77c3f5dc05",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/W21szPUIhK",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/xtwkg1xfl9w3",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/xtwkg1xfl9w3_t.jpg"
         },
         {
           "id": "pdf_2195",
@@ -22184,8 +22992,8 @@
         {
           "id": "iI0quEZAV",
           "label": "Mains Maths Drill 29 SBI _ IBPS Clerk Mains",
-          "url": "https://player.abyssplayer.com/iI0quEZAV",
-          "type": "abyss",
+          "url": "https://bysejikuar.com/e/xaam9xvjdyn4",
+          "type": "external",
           "category": "videos",
           "subject": "Level Up 2.0",
           "folderName": "Level Up 2.0",
@@ -22193,12 +23001,13 @@
           "streamBotUrl": "https://publicbotshub.blogspot.com/p/file-stream-bot.html?watch=6b097403374f3b77c3f5dc0b",
           "servers": [
             {
-              "name": "Abyss Server",
-              "url": "https://player.abyssplayer.com/iI0quEZAV",
-              "type": "abyss"
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/xaam9xvjdyn4",
+              "type": "external"
             }
           ],
-          "mediaType": "abyss"
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/xaam9xvjdyn4_t.jpg"
         },
         {
           "id": "pdf_2198",

@@ -97,29 +97,18 @@ export const LectureThumb: React.FC<{
         border: isGrid ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
       }}
     >
-      {/* Always render readable classroom slide underneath so failed/slow images never show black */}
+      {/* Clean icon-only fallback underneath so failed/slow images never show black */}
       <div
         style={{
           position: 'relative',
           width: '100%',
           height: '100%',
-          padding: isGrid ? '12px 14px' : isCompact ? '5px 7px' : '6px 8px',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
+          alignItems: 'center',
+          justifyContent: 'center',
           boxSizing: 'border-box',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: isCompact ? '2.5px' : '3px',
-            background: themePalette.accent,
-          }}
-        />
         <div
           style={{
             position: 'absolute',
@@ -132,62 +121,32 @@ export const LectureThumb: React.FC<{
             pointerEvents: 'none',
           }}
         />
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1 }}>
-          <span
-            style={{
-              padding: isGrid ? '2px 7px' : '1px 4px',
-              borderRadius: '4px',
-              background: themePalette.pillBg,
-              color: themePalette.accent,
-              fontSize: isGrid ? '10px' : isCompact ? '7.5px' : '8.5px',
-              fontWeight: 800,
-              letterSpacing: '0.4px',
-            }}
-          >
-            {isPdf ? `PDF ${indexLabel}` : `LEC ${indexLabel}`}
-          </span>
-          <span
-            style={{
-              width: isGrid ? '28px' : isCompact ? '16px' : '18px',
-              height: isGrid ? '28px' : isCompact ? '16px' : '18px',
-              borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.18)',
-              border: '1px solid rgba(255, 255, 255, 0.34)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-            }}
-          >
-            {isPdf ? (
-              <FileText width={isGrid ? 13 : 8} height={isGrid ? 13 : 8} />
-            ) : (
-              <Play
-                width={isGrid ? 12 : 8}
-                height={isGrid ? 12 : 8}
-                fill="currentColor"
-                style={{ transform: 'translateX(1px)' }}
-              />
-            )}
-          </span>
-        </div>
-
-        <div
+        <span
           style={{
-            color: '#ffffff',
-            fontSize: isGrid ? '13.5px' : isCompact ? '8.5px' : '9.5px',
-            fontWeight: 700,
-            lineHeight: isGrid ? 1.32 : 1.2,
-            paddingRight: isGrid ? '28px' : '18px',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
+            position: 'relative',
             zIndex: 1,
+            width: isGrid ? '38px' : isCompact ? '24px' : '28px',
+            height: isGrid ? '38px' : isCompact ? '24px' : '28px',
+            borderRadius: '50%',
+            background: 'rgba(255, 255, 255, 0.16)',
+            border: '1px solid rgba(255, 255, 255, 0.3)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#ffffff',
           }}
         >
-          {headline}
-        </div>
+          {isPdf ? (
+            <FileText width={isGrid ? 16 : 12} height={isGrid ? 16 : 12} />
+          ) : (
+            <Play
+              width={isGrid ? 15 : 11}
+              height={isGrid ? 15 : 11}
+              fill="currentColor"
+              style={{ transform: 'translateX(1px)' }}
+            />
+          )}
+        </span>
       </div>
 
       {remoteThumb && !imgFailed && (
@@ -208,28 +167,6 @@ export const LectureThumb: React.FC<{
           }}
         />
       )}
-
-      <span
-        style={{
-          position: 'absolute',
-          bottom: isGrid ? '7px' : '3px',
-          right: isGrid ? '8px' : '3px',
-          padding: isGrid ? '2px 6px' : '1px 4px',
-          borderRadius: '4px',
-          background: isPdf
-            ? 'rgba(217, 119, 6, 0.92)'
-            : isWatched
-            ? 'rgba(22, 163, 74, 0.92)'
-            : 'rgba(0, 0, 0, 0.64)',
-          color: '#ffffff',
-          fontSize: isGrid ? '9.5px' : '7.5px',
-          fontWeight: 800,
-          letterSpacing: '0.3px',
-          zIndex: 2,
-        }}
-      >
-        {isPdf ? 'PDF' : isWatched ? 'DONE' : 'HD'}
-      </span>
     </div>
   );
 };

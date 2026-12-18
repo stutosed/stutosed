@@ -467,11 +467,11 @@ export const HomeScreen: React.FC = () => {
             <View style={styles.helpBtnGroup}>
               <TouchableOpacity
                 style={[styles.helpPillBtn, { backgroundColor: '#229ED9' }]}
-                onPress={() => Linking.openURL('https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l')}
+                onPress={() => Linking.openURL('https://t.me/stutosed')}
                 activeOpacity={0.85}
               >
                 <Send size={14} color="#ffffff" />
-                <Text style={styles.helpPillText}>WhatsApp Channel</Text>
+                <Text style={styles.helpPillText}>Telegram Channel</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -488,7 +488,7 @@ export const HomeScreen: React.FC = () => {
                 onPress={() =>
                   Alert.alert(
                     'Discord Community',
-                    'Discord server invite will be added soon! Join our WhatsApp channel in the meantime.'
+                    'Discord server invite will be added soon! Join our Telegram channel in the meantime.'
                   )
                 }
                 activeOpacity={0.85}
@@ -569,13 +569,13 @@ export const HomeScreen: React.FC = () => {
                 styles.footerSocialCard,
                 { backgroundColor: colors.bg, borderColor: colors.border },
               ]}
-              onPress={() => Linking.openURL('https://whatsapp.com/channel/0029Vb9aKusFMqrY34ut7o1l')}
+              onPress={() => Linking.openURL('https://t.me/stutosed')}
               activeOpacity={0.8}
             >
               <View style={styles.footerSocialLeft}>
                 <Send size={14} color="#229ED9" />
                 <Text style={[styles.footerSocialText, { color: colors.text }]}>
-                  WhatsApp Channel
+                  Telegram Channel
                 </Text>
               </View>
               <ExternalLink size={13} color={colors.textDim} />
