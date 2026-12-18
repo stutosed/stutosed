@@ -6,9 +6,50 @@ import Constants from 'expo-constants';
 import { API_BASE_URL } from './config';
 
 export const NOTIFICATION_CHANNEL_ID = 'stutosed_updates';
-const STUDY_REMINDER_ID = 'stutosed-4hr-study-reminder';
-const REMINDER_PREF_KEY = 'stutosed-4hr-reminder-enabled';
-const FOUR_HOURS_SECONDS = 4 * 60 * 60;
+const LEGACY_4HR_ID = 'stutosed-4hr-study-reminder';
+const LEGACY_PREF_KEY = 'stutosed-4hr-reminder-enabled';
+const INACTIVITY_24H_ID = 'stutosed-inactivity-24h';
+const DAILY_SLOTS_VERSION_KEY = 'stutosed-timely-notifs-v1';
+const TWENTY_FOUR_HOURS_SECONDS = 24 * 60 * 60;
+
+interface DailyReminderSlot {
+  id: string;
+  hour: number;
+  minute: number;
+  title: string;
+  body: string;
+}
+
+const DAILY_REMINDER_SLOTS: DailyReminderSlot[] = [
+  {
+    id: 'stutosed-daily-8am',
+    hour: 8,
+    minute: 0,
+    title: "Never forget to start today's study!",
+    body: 'Kick off your morning strong — open your batch and complete a lecture.',
+  },
+  {
+    id: 'stutosed-daily-12pm',
+    hour: 12,
+    minute: 0,
+    title: 'Lunch time soon — take a meal & short rest',
+    body: 'Refuel and recharge for a bit, then get right back to your study desk.',
+  },
+  {
+    id: 'stutosed-daily-4pm',
+    hour: 16,
+    minute: 0,
+    title: 'Ready for an evening study lap?',
+    body: "Don't lose momentum — pick up a lecture or practice set this evening.",
+  },
+  {
+    id: 'stutosed-daily-8pm',
+    hour: 20,
+    minute: 0,
+    title: "Make sure to revise today's topics",
+    body: 'Review your notes and PDFs before wrapping up for the day.',
+  },
+];
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -42,71 +83,65 @@ export async function ensureNotificationChannelAndPermissions(): Promise<boolean
   return status === 'granted';
 }
 
-export async function isStudyReminderEnabled(): Promise<boolean> {
+async function syncTimelyStudyNotifications(): Promise<void> {
   try {
-    const raw = await AsyncStorage.getItem(REMINDER_PREF_KEY);
-    // Default ON unless explicitly disabled by user
-    return raw !== 'false';
-  } catch {
-    return true;
-  }
-}
-
-export async function setStudyReminderEnabled(enabled: boolean): Promise<boolean> {
-  try {
-    await Notifications.cancelScheduledNotificationAsync(STUDY_REMINDER_ID).catch(() => {});
-    // Also clean up any earlier daily reminder id if present
+    // Clean up legacy 4-hour interval reminder if present
+    await Notifications.cancelScheduledNotificationAsync(LEGACY_4HR_ID).catch(() => {});
     await Notifications.cancelScheduledNotificationAsync('stutosed-daily-study-reminder').catch(() => {});
+    await AsyncStorage.removeItem(LEGACY_PREF_KEY).catch(() => {});
 
-    if (!enabled) {
-      await AsyncStorage.setItem(REMINDER_PREF_KEY, 'false');
-      return false;
+    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+    const scheduledIds = new Set(scheduled.map((item) => item.identifier));
+    const versionSynced = (await AsyncStorage.getItem(DAILY_SLOTS_VERSION_KEY)) === '1';
+
+    // Schedule daily timely reminders (8 AM, 12 PM, 4 PM, 8 PM) if missing or version changed
+    for (const slot of DAILY_REMINDER_SLOTS) {
+      if (!versionSynced || !scheduledIds.has(slot.id)) {
+        await Notifications.cancelScheduledNotificationAsync(slot.id).catch(() => {});
+        await Notifications.scheduleNotificationAsync({
+          identifier: slot.id,
+          content: {
+            title: slot.title,
+            body: slot.body,
+            sound: 'default',
+            ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
+          },
+          trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.DAILY,
+            hour: slot.hour,
+            minute: slot.minute,
+            ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
+          },
+        });
+      }
     }
 
-    const granted = await ensureNotificationChannelAndPermissions();
-    if (!granted) {
-      await AsyncStorage.setItem(REMINDER_PREF_KEY, 'false');
-      return false;
+    if (!versionSynced) {
+      await AsyncStorage.setItem(DAILY_SLOTS_VERSION_KEY, '1').catch(() => {});
     }
 
+    // Reset 24-hour inactivity reminder whenever the app is opened/foregrounded
+    await Notifications.cancelScheduledNotificationAsync(INACTIVITY_24H_ID).catch(() => {});
     await Notifications.scheduleNotificationAsync({
-      identifier: STUDY_REMINDER_ID,
+      identifier: INACTIVITY_24H_ID,
       content: {
-        title: 'Time to Study on stutosed',
-        body: 'Quick check-in: watch a lecture or revise your PDF notes to keep your streak alive.',
+        title: 'Did you forget us?',
+        body: "It's been 24 hours since your last session on stutosed. Come back and keep your streak alive!",
         sound: 'default',
         ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-        seconds: FOUR_HOURS_SECONDS,
+        seconds: TWENTY_FOUR_HOURS_SECONDS,
         repeats: true,
         ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
       },
     });
-
-    await AsyncStorage.setItem(REMINDER_PREF_KEY, 'true');
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function ensureDefaultFourHourReminder(): Promise<void> {
-  try {
-    const enabled = await isStudyReminderEnabled();
-    if (!enabled) return;
-
-    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-    const alreadyScheduled = scheduled.some((item) => item.identifier === STUDY_REMINDER_ID);
-    if (!alreadyScheduled) {
-      await setStudyReminderEnabled(true);
-    }
   } catch {}
 }
 
 /**
- * Initializes basic local notifications + auto-schedules the 4-hour study reminder,
+ * Initializes timely local study reminders (8 AM, 12 PM, 4 PM, 8 PM + 24h inactivity),
  * and safely registers Expo Push Token when EAS/FCM config is present.
  */
 export async function registerForPushNotificationsAsync(
@@ -118,7 +153,7 @@ export async function registerForPushNotificationsAsync(
       return null;
     }
 
-    await ensureDefaultFourHourReminder();
+    await syncTimelyStudyNotifications();
 
     if (!Device.isDevice) {
       return null;
@@ -148,25 +183,5 @@ export async function registerForPushNotificationsAsync(
     return token;
   } catch {
     return null;
-  }
-}
-
-export async function sendTestLocalNotification(): Promise<boolean> {
-  try {
-    const granted = await ensureNotificationChannelAndPermissions();
-    if (!granted) return false;
-
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: 'stutosed Study Reminder Active',
-        body: 'Basic notifications are active. You will be reminded every 4 hours.',
-        sound: 'default',
-        ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
-      },
-      trigger: null,
-    });
-    return true;
-  } catch {
-    return false;
   }
 }

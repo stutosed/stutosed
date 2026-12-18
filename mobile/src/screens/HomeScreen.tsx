@@ -16,9 +16,11 @@ import { RootStackParamList } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useDrawer } from '../context/DrawerContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
+import { LiquidGlassView } from '../components/LiquidGlassView';
 import { BrandSpike } from '../components/BrandSpike';
+import { StutosedLogo } from '../components/StutosedLogo';
 import { getCourseById } from '../data/coursesData';
 import { spacing, radii } from '../theme/spacing';
 import {
@@ -79,13 +81,12 @@ function getInitials(name: string): string {
 
 export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { user, lastPlayed } = useAuth();
   const { openPrivacyModal } = useDrawer();
 
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const exploreYRef = useRef<number>(0);
-  const { refreshControl } = usePullToRefresh();
 
   const userName = user?.full_name || user?.email?.split('@')[0] || 'Student';
   const firstName = userName.split(' ')[0];
@@ -106,32 +107,29 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={refreshControl}
       >
         {/* 1. HERO SECTION (Exact Mobile Replica of #hero in src/app/page.tsx) */}
         <View style={styles.heroSection}>
           {/* Trust & Credibility Badge */}
-          <View
-            style={[
-              styles.trustBadge,
-              { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-            ]}
-          >
-            <ShieldCheck size={14} color={colors.green} />
-            <Text style={[styles.trustText, { color: colors.textMuted }]}>
-              Trusted by Students Across India
-            </Text>
-            <Text style={{ color: colors.border }}>•</Text>
-            <Text style={[styles.trustAccent, { color: colors.accent }]}>
-              100% Free &amp; Open
-            </Text>
-          </View>
+          <LiquidGlassView borderRadius={999} style={{ marginBottom: 16 }}>
+            <View style={[styles.trustBadge, { borderWidth: 0, marginBottom: 0 }]}>
+              <ShieldCheck size={14} color={colors.green} />
+              <Text style={[styles.trustText, { color: colors.textMuted }]}>
+                Trusted by Students Across India
+              </Text>
+              <Text style={{ color: colors.border }}>•</Text>
+              <Text style={[styles.trustAccent, { color: colors.accent }]}>
+                100% Free &amp; Open
+              </Text>
+            </View>
+          </LiquidGlassView>
 
           {/* Hero Eyebrow */}
           <View style={styles.eyebrowPill}>
@@ -181,10 +179,11 @@ export const HomeScreen: React.FC = () => {
 
         {/* 2. PERSONALIZED TIME-BASED GREETING BANNER (Shows Advik demo when guest, matching Web) */}
         <View style={styles.sectionPad}>
+          <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.34 : 0.60}>
           <View
             style={[
               styles.greetingCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              { borderWidth: 0 },
             ]}
           >
             <View style={styles.greetingTop}>
@@ -192,8 +191,9 @@ export const HomeScreen: React.FC = () => {
                 style={[
                   styles.greetingAvatar,
                   {
-                    backgroundColor: user?.avatar_url ? 'transparent' : colors.accent,
-                    borderColor: colors.border,
+                    backgroundColor: !user || user?.avatar_url ? 'transparent' : colors.accent,
+                    borderColor: !user ? 'transparent' : colors.border,
+                    borderWidth: !user ? 0 : 1,
                   },
                 ]}
               >
@@ -202,8 +202,10 @@ export const HomeScreen: React.FC = () => {
                     source={{ uri: user.avatar_url }}
                     style={styles.greetingAvatarImg}
                   />
-                ) : (
+                ) : user ? (
                   <Text style={styles.greetingAvatarInitials}>{initials}</Text>
+                ) : (
+                  <StutosedLogo size={34} color={colors.accent} />
                 )}
               </View>
 
@@ -253,6 +255,7 @@ export const HomeScreen: React.FC = () => {
               <ArrowRight size={14} color={colors.accent} />
             </TouchableOpacity>
           </View>
+          </LiquidGlassView>
         </View>
 
         {/* 3. CONTINUE LEARNING SECTION */}
@@ -265,10 +268,11 @@ export const HomeScreen: React.FC = () => {
           </View>
 
           {lastPlayed && lastPlayedCourse ? (
+            <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.34 : 0.60}>
             <TouchableOpacity
               style={[
                 styles.continueActiveCard,
-                { backgroundColor: colors.bgCard, borderColor: colors.border },
+                { borderWidth: 0 },
               ]}
               onPress={() =>
                 navigation.navigate('CourseDetail', {
@@ -294,31 +298,29 @@ export const HomeScreen: React.FC = () => {
               </View>
               <ArrowRight size={18} color={colors.accent} />
             </TouchableOpacity>
+            </LiquidGlassView>
           ) : (
-            <View
-              style={[
-                styles.continueEmptyCard,
-                { backgroundColor: colors.bgCard, borderColor: colors.border },
-              ]}
-            >
-              <View style={styles.emptyPlayCircle}>
-                <Play size={22} color={colors.accent} />
+            <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.38 : 0.62}>
+              <View style={[styles.continueEmptyCard, { borderWidth: 0 }]}>
+                <View style={styles.emptyPlayCircle}>
+                  <Play size={22} color={colors.accent} />
+                </View>
+                <Text style={[styles.emptyCardTitle, { color: colors.text }]}>
+                  Ready to Start Learning?
+                </Text>
+                <Text style={[styles.emptyCardBody, { color: colors.textMuted }]}>
+                  Select any Government Exam or GATE Engineering track below to track your lectures
+                  automatically.
+                </Text>
+                <TouchableOpacity
+                  style={[styles.emptyCtaBtn, { backgroundColor: colors.accent }]}
+                  onPress={scrollToExplore}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.emptyCtaText}>Explore Course Portals</Text>
+                </TouchableOpacity>
               </View>
-              <Text style={[styles.emptyCardTitle, { color: colors.text }]}>
-                Ready to Start Learning?
-              </Text>
-              <Text style={[styles.emptyCardBody, { color: colors.textMuted }]}>
-                Select any Government Exam or GATE Engineering track below to track your lectures
-                automatically.
-              </Text>
-              <TouchableOpacity
-                style={[styles.emptyCtaBtn, { backgroundColor: colors.accent }]}
-                onPress={scrollToExplore}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.emptyCtaText}>Explore Course Portals</Text>
-              </TouchableOpacity>
-            </View>
+            </LiquidGlassView>
           )}
         </View>
 
@@ -345,10 +347,11 @@ export const HomeScreen: React.FC = () => {
           </View>
 
           {/* Portal Card 1: Government Exam Section */}
+          <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.34 : 0.60} style={{ marginBottom: 14 }}>
           <TouchableOpacity
             style={[
               styles.portalCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              { borderWidth: 0, marginBottom: 0 },
             ]}
             onPress={() => navigation.navigate('GovtExams')}
             activeOpacity={0.85}
@@ -394,12 +397,14 @@ export const HomeScreen: React.FC = () => {
               </View>
             </View>
           </TouchableOpacity>
+          </LiquidGlassView>
 
           {/* Portal Card 2: GATE Engineering Section */}
+          <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.34 : 0.60}>
           <TouchableOpacity
             style={[
               styles.portalCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              { borderWidth: 0, marginBottom: 0 },
             ]}
             onPress={() => navigation.navigate('Gate')}
             activeOpacity={0.85}
@@ -443,14 +448,16 @@ export const HomeScreen: React.FC = () => {
               </View>
             </View>
           </TouchableOpacity>
+          </LiquidGlassView>
         </View>
 
         {/* 5. HELP & COMMUNITY BOX */}
         <View style={styles.sectionPad}>
+          <LiquidGlassView borderRadius={radii.xl} tintOpacity={isDark ? 0.34 : 0.60}>
           <View
             style={[
               styles.helpBoxCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              { borderWidth: 0 },
             ]}
           >
             <View style={styles.helpIconCircle}>
@@ -498,6 +505,7 @@ export const HomeScreen: React.FC = () => {
               </TouchableOpacity>
             </View>
           </View>
+          </LiquidGlassView>
         </View>
 
         {/* 6. UPGRADED MULTI-COLUMN FOOTER */}

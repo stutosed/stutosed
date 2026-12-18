@@ -15,7 +15,6 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, Course, LectureItem } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { spacing, radii } from '../theme/spacing';
 import { triggerSmoothLayout } from '../lib/layoutAnim';
 import { loadCourseDetails } from '../data/coursesData';
@@ -32,13 +31,10 @@ import {
   ChevronRight,
   Search,
   X,
-  LayoutList,
-  LayoutGrid,
 } from 'lucide-react-native';
 
 type CourseDetailRouteProp = RouteProp<RootStackParamList, 'CourseDetail'>;
 type MediaFilter = 'all' | 'videos' | 'pdfs';
-type ViewMode = 'list' | 'grid';
 
 interface CourseSection {
   id: string;
@@ -128,14 +124,6 @@ export const CourseDetailScreen: React.FC = () => {
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [mediaFilter, setMediaFilter] = useState<MediaFilter>('all');
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
-
-  const reloadCourseDetails = useCallback(async () => {
-    const data = await loadCourseDetails(courseId, true);
-    if (data) setCourse(data);
-  }, [courseId]);
-
-  const { refreshControl } = usePullToRefresh(reloadCourseDetails);
 
   useEffect(() => {
     let isMounted = true;
@@ -285,18 +273,63 @@ export const CourseDetailScreen: React.FC = () => {
     );
   }, [activeSection, mediaFilter, searchQuery]);
 
+  type BentoListItem =
+    | {
+        kind: 'lecture';
+        key: string;
+        lectureNum: number;
+        video: { item: LectureItem; idx: number };
+        pdfs: Array<{ item: LectureItem; idx: number }>;
+      }
+    | {
+        kind: 'pdf';
+        key: string;
+        pdf: { item: LectureItem; idx: number };
+      };
+
+  const bentoListItems = useMemo<BentoListItem[]>(() => {
+    const out: BentoListItem[] = [];
+    let currentLecture: Extract<BentoListItem, { kind: 'lecture' }> | null = null;
+    let lecNum = 0;
+
+    activeItems.forEach((item, idx) => {
+      if (!isPdfItem(item)) {
+        lecNum += 1;
+        currentLecture = {
+          kind: 'lecture',
+          key: item.id ? `${item.id}-${idx}` : `bento-lec-${idx}`,
+          lectureNum: lecNum,
+          video: { item, idx },
+          pdfs: [],
+        };
+        out.push(currentLecture);
+      } else if (currentLecture) {
+        currentLecture.pdfs.push({ item, idx });
+      } else {
+        out.push({
+          kind: 'pdf',
+          key: item.id ? `${item.id}-${idx}` : `bento-pdf-${idx}`,
+          pdf: { item, idx },
+        });
+      }
+    });
+    return out;
+  }, [activeItems]);
+
   const handleOpenLecture = (item: LectureItem, index: number) => {
     const secId = activeSection?.id || 'videos';
     const key = getLectureKey(item, index, secId);
     markLectureWatched(courseId, key);
-    recordCourseMemory({
-      courseId,
-      courseName: course?.name || title,
-      lectureTitle: item.label,
-      tabId: secId,
-      url: key,
-      timestamp: Date.now(),
-    });
+    if (!isPdfItem(item)) {
+      recordCourseMemory({
+        courseId,
+        courseName: course?.name || title,
+        lectureTitle: item.label,
+        tabId: secId,
+        url: key,
+        timestamp: Date.now(),
+      });
+    }
     const sectionVideos = (activeSection?.items || []).filter((i) => !isPdfItem(i));
     const vidIdx = !isPdfItem(item)
       ? Math.max(0, sectionVideos.findIndex((i) => i === item || (i.id && i.id === item.id)))
@@ -361,7 +394,6 @@ export const CourseDetailScreen: React.FC = () => {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.directoryList}
           showsVerticalScrollIndicator={false}
-          refreshControl={refreshControl}
           ListHeaderComponent={
             <View style={styles.directoryHeaderWrap}>
               <View
@@ -476,9 +508,9 @@ export const CourseDetailScreen: React.FC = () => {
           }}
         />
       ) : (
-        /* STEP 2: INSIDE SECTION (Lectures + Section PDFs + List/Grid Switcher) */
+        /* STEP 2: INSIDE SECTION (Bento Lectures + Section PDFs) */
         <View style={{ flex: 1 }}>
-          {/* Section Sub-Header + Filter & List/Grid Toolbar */}
+          {/* Section Sub-Header + Filter Toolbar */}
           <View
             style={[
               styles.sectionToolbar,
@@ -508,49 +540,6 @@ export const CourseDetailScreen: React.FC = () => {
                   </Text>
                 </View>
               )}
-
-              {/* List / Grid View Switcher */}
-              <View
-                style={[
-                  styles.viewSwitchGroup,
-                  { backgroundColor: colors.bg, borderColor: colors.border },
-                ]}
-              >
-                <TouchableOpacity
-                  style={[
-                    styles.viewSwitchBtn,
-                    viewMode === 'list' && { backgroundColor: colors.accent },
-                  ]}
-                  onPress={() => {
-                    if (viewMode !== 'list') {
-                      triggerSmoothLayout();
-                      setViewMode('list');
-                    }
-                  }}
-                >
-                  <LayoutList
-                    size={15}
-                    color={viewMode === 'list' ? '#ffffff' : colors.textMuted}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.viewSwitchBtn,
-                    viewMode === 'grid' && { backgroundColor: colors.accent },
-                  ]}
-                  onPress={() => {
-                    if (viewMode !== 'grid') {
-                      triggerSmoothLayout();
-                      setViewMode('grid');
-                    }
-                  }}
-                >
-                  <LayoutGrid
-                    size={15}
-                    color={viewMode === 'grid' ? '#ffffff' : colors.textMuted}
-                  />
-                </TouchableOpacity>
-              </View>
             </View>
 
             {/* Search inside Chapter */}
@@ -617,28 +606,103 @@ export const CourseDetailScreen: React.FC = () => {
             </View>
           </View>
 
-          {/* Lectures & PDFs in exact natural sequence (Videos in grid/list, PDFs in slim rectangle list) */}
+          {/* Lectures & PDFs: Bento Lecture Cards */}
           <FlatList
-            key={viewMode}
-            data={activeItems}
-            numColumns={1}
-            keyExtractor={(item, index) => (item.id ? `${item.id}-${index}` : `lec-${index}`)}
+            key="bento-list"
+            data={bentoListItems}
+            keyExtractor={(b) => b.key}
             contentContainerStyle={styles.lectureList}
-            refreshControl={refreshControl}
-            renderItem={({ item, index }) => {
+            renderItem={({ item: entry }) => {
               const secId = activeSection?.id || 'videos';
-              const lecKey = getLectureKey(item, index, secId);
-              const isWatched = isItemWatchedInMap(item, index, secId);
-              const itemIsPdf = isPdfItem(item);
+
+              if (entry.kind === 'pdf') {
+                const { item: pdfItem, idx: pdfIdx } = entry.pdf;
+                const pdfKey = getLectureKey(pdfItem, pdfIdx, secId);
+                const pdfWatched = isItemWatchedInMap(pdfItem, pdfIdx, secId);
+                return (
+                  <LectureRow
+                    item={pdfItem}
+                    index={pdfIdx}
+                    isWatched={pdfWatched}
+                    variant="list"
+                    onPress={() => handleOpenLecture(pdfItem, pdfIdx)}
+                    onToggleWatched={() => toggleLectureWatched(courseId, pdfKey)}
+                  />
+                );
+              }
+
+              const { item: vidItem, idx: vidIdx } = entry.video;
+              const vidKey = getLectureKey(vidItem, vidIdx, secId);
+              const vidWatched = isItemWatchedInMap(vidItem, vidIdx, secId);
+
               return (
-                <LectureRow
-                  item={item}
-                  index={index}
-                  isWatched={isWatched}
-                  variant={itemIsPdf ? 'list' : viewMode}
-                  onPress={() => handleOpenLecture(item, index)}
-                  onToggleWatched={() => toggleLectureWatched(courseId, lecKey)}
-                />
+                <View
+                  style={[
+                    styles.bentoCard,
+                    {
+                      backgroundColor: colors.bgCard,
+                      borderColor: vidWatched ? colors.greenDim : colors.border,
+                    },
+                  ]}
+                >
+                  <LectureRow
+                    item={vidItem}
+                    index={vidIdx}
+                    isWatched={vidWatched}
+                    variant="list"
+                    onPress={() => handleOpenLecture(vidItem, vidIdx)}
+                    onToggleWatched={() => toggleLectureWatched(courseId, vidKey)}
+                  />
+
+                  {entry.pdfs.length > 0 && (
+                    <View
+                      style={[
+                        styles.bentoPdfSection,
+                        {
+                          borderTopColor: colors.borderSubtle,
+                          backgroundColor: colors.bgCardSubtle,
+                        },
+                      ]}
+                    >
+                      <Text style={[styles.bentoPdfHeader, { color: colors.textDim }]}>
+                        ATTACHED NOTES ({entry.pdfs.length})
+                      </Text>
+                      <View style={styles.bentoPdfList}>
+                        {entry.pdfs.map(({ item: pdfItem, idx: pdfIdx }) => {
+                          const pdfWatched = isItemWatchedInMap(pdfItem, pdfIdx, secId);
+                          return (
+                            <TouchableOpacity
+                              key={pdfItem.id ? `${pdfItem.id}-${pdfIdx}` : `pdf-${pdfIdx}`}
+                              style={[
+                                styles.bentoPdfChip,
+                                {
+                                  backgroundColor: colors.bgCard,
+                                  borderColor: pdfWatched ? colors.greenDim : colors.border,
+                                },
+                              ]}
+                              onPress={() => handleOpenLecture(pdfItem, pdfIdx)}
+                              activeOpacity={0.78}
+                            >
+                              <View style={styles.bentoPdfIconWrap}>
+                                <FileText size={14} color="#d97706" />
+                              </View>
+                              <Text
+                                style={[
+                                  styles.bentoPdfTitle,
+                                  { color: pdfWatched ? colors.textMuted : colors.text },
+                                ]}
+                                numberOfLines={1}
+                              >
+                                {pdfItem.label}
+                              </Text>
+                              <ChevronRight size={14} color={colors.textDim} />
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </View>
+                    </View>
+                  )}
+                </View>
               );
             }}
             ListEmptyComponent={
@@ -689,7 +753,7 @@ const styles = StyleSheet.create({
   },
   directoryList: {
     padding: spacing.base,
-    paddingBottom: spacing.xxl,
+    paddingBottom: 120,
   },
   directoryHeaderWrap: {
     gap: 12,
@@ -868,7 +932,7 @@ const styles = StyleSheet.create({
   lectureList: {
     paddingHorizontal: 10,
     paddingTop: 10,
-    paddingBottom: spacing.xxl,
+    paddingBottom: 120,
   },
   sectionGroupHeader: {
     flexDirection: 'row',
@@ -914,5 +978,47 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
     paddingHorizontal: 24,
+  },
+  bentoCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    overflow: 'hidden',
+    marginBottom: 12,
+  },
+  bentoPdfSection: {
+    borderTopWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    gap: 8,
+  },
+  bentoPdfHeader: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  bentoPdfList: {
+    gap: 7,
+  },
+  bentoPdfChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+  },
+  bentoPdfIconWrap: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    backgroundColor: 'rgba(217, 119, 6, 0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bentoPdfTitle: {
+    flex: 1,
+    fontSize: 12.5,
+    fontWeight: '600',
   },
 });

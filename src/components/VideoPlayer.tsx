@@ -1252,6 +1252,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                         touchAction: 'auto',
                       }}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
                       allowFullScreen
                       onLoad={() => {
                         setStreamLoading(false);

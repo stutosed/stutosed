@@ -20,14 +20,12 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import * as SecureStore from 'expo-secure-store';
-import Svg, { Path, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { getSetCookie, storageAdapter } from '@better-auth/expo/client';
 import { RootStackParamList } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useDrawer } from '../context/DrawerContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
-import { BrandSpike } from '../components/BrandSpike';
 import { authClient } from '../lib/auth-client';
 import { API_BASE_URL } from '../lib/config';
 import { spacing, radii } from '../theme/spacing';
@@ -59,15 +57,13 @@ export const AuthScreen: React.FC = () => {
   const { colors } = useTheme();
   const { refreshSessionAndSync } = useAuth();
   const { openPrivacyModal } = useDrawer();
-  const { refreshControl } = usePullToRefresh();
 
   const [isSignUp, setIsSignUp] = useState(route.params?.mode === 'signup');
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ text: string; type: 'error' | 'success' } | null>(null);
 
@@ -285,6 +281,33 @@ export const AuthScreen: React.FC = () => {
     const cleanName = fullName.trim() || email.split('@')[0] || 'Student';
     const cleanEmail = email.trim();
 
+    if (isForgotPassword) {
+      if (!cleanEmail) {
+        setMessage({ text: 'Please enter your email address.', type: 'error' });
+        return;
+      }
+      setLoading(true);
+      setMessage(null);
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/request-password-reset`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: cleanEmail, redirectTo: `${API_BASE_URL}/login` }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          setMessage({ text: data?.message || 'Unable to send reset link.', type: 'error' });
+        } else {
+          setMessage({ text: 'Password reset link sent! Check your email inbox.', type: 'success' });
+        }
+      } catch (err: any) {
+        setMessage({ text: err?.message || 'Unable to send reset link.', type: 'error' });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     if (!cleanEmail || !password) {
       setMessage({ text: 'Please fill in all required fields.', type: 'error' });
       return;
@@ -295,11 +318,6 @@ export const AuthScreen: React.FC = () => {
 
     try {
       if (isSignUp) {
-        if (password !== confirmPassword) {
-          setMessage({ text: 'Passwords do not match.', type: 'error' });
-          setLoading(false);
-          return;
-        }
         if (password.length < 8) {
           setMessage({ text: 'Password must be at least 8 characters long.', type: 'error' });
           setLoading(false);
@@ -382,70 +400,14 @@ export const AuthScreen: React.FC = () => {
               if (w > 100 && Math.abs(w - cardWidth) > 4) setCardWidth(w);
             }}
           >
-          {/* Top Animated Flowing & Glowing Brand Gradient Bar */}
-          <View style={styles.topGradientWrap}>
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                styles.topGradientGlow,
-                {
-                  width: cardWidth * 2,
-                  opacity: barGlow,
-                  transform: [
-                    {
-                      translateX: barFlow.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, -cardWidth],
-                      }),
-                    },
-                  ],
-                },
-              ]}
-            >
-              <Svg width={cardWidth * 2} height={14}>
-                <Defs>
-                  <LinearGradient id="topBarGlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <Stop offset="0%" stopColor={colors.accent} stopOpacity="0.45" />
-                    <Stop offset="25%" stopColor="#f09d7e" stopOpacity="0.4" />
-                    <Stop offset="50%" stopColor={colors.beuBlue} stopOpacity="0.45" />
-                    <Stop offset="75%" stopColor={colors.govtIndigo} stopOpacity="0.4" />
-                    <Stop offset="100%" stopColor={colors.accent} stopOpacity="0.45" />
-                  </LinearGradient>
-                </Defs>
-                <Rect x="0" y="0" width={cardWidth * 2} height="14" fill="url(#topBarGlowGrad)" />
-              </Svg>
-            </Animated.View>
-
-            <View style={styles.topGradientBar}>
-              <Animated.View
-                style={{
-                  width: cardWidth * 2,
-                  height: 4,
-                  transform: [
-                    {
-                      translateX: barFlow.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, -cardWidth],
-                      }),
-                    },
-                  ],
-                }}
-              >
-                <Svg width={cardWidth * 2} height={4}>
-                  <Defs>
-                    <LinearGradient id="topBarFlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <Stop offset="0%" stopColor={colors.accent} />
-                      <Stop offset="20%" stopColor="#f09d7e" />
-                      <Stop offset="45%" stopColor={colors.beuBlue} />
-                      <Stop offset="70%" stopColor={colors.govtIndigo} />
-                      <Stop offset="100%" stopColor={colors.accent} />
-                    </LinearGradient>
-                  </Defs>
-                  <Rect x="0" y="0" width={cardWidth * 2} height="4" fill="url(#topBarFlowGrad)" />
-                </Svg>
-              </Animated.View>
-            </View>
-          </View>
+          {/* Subtle Warm Terracotta Top Highlight */}
+          <View
+            style={{
+              height: 2,
+              width: '100%',
+              backgroundColor: 'rgba(204, 120, 92, 0.45)',
+            }}
+          />
 
           {/* Top-Right Close Button */}
           <TouchableOpacity
@@ -463,18 +425,26 @@ export const AuthScreen: React.FC = () => {
             contentContainerStyle={styles.cardBody}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
-            refreshControl={refreshControl}
           >
-            {/* Glowing Rotating Brand Emblem */}
+            {/* Clean Brand S Logo Header matching Web AuthModal */}
             <View style={styles.brandHeader}>
-              <View style={styles.brandOrb}>
-                <BrandSpike size={32} color={colors.accent} />
-              </View>
+              <Svg width={44} height={44} viewBox="0 0 512 512" style={{ marginBottom: 10 }}>
+                <Path
+                  d="M71.77 100.00 L439.86 99.63 L445.80 102.60 L449.14 106.69 L449.89 108.91 L449.89 180.97 L450.63 181.71 L450.63 185.43 L447.66 192.11 L443.57 196.20 L440.60 197.69 L403.46 197.69 L399.00 195.46 L392.69 188.40 L392.69 186.91 L391.20 184.69 L391.94 183.94 L391.20 183.20 L390.83 152.37 L125.63 152.37 L121.91 153.86 L118.57 158.69 L118.57 205.49 L117.83 206.23 L118.57 206.97 L119.31 215.89 L122.29 221.09 L127.11 225.91 L133.06 228.89 L134.54 228.89 L136.77 230.37 L141.97 230.37 L142.71 231.11 L276.43 231.11 L277.17 230.37 L282.37 230.37 L283.11 231.11 L289.80 231.11 L290.54 230.37 L307.63 230.37 L308.37 231.11 L312.09 231.11 L312.83 230.37 L441.34 230.37 L443.57 231.11 L448.40 235.20 L449.89 238.91 L449.89 255.26 L450.63 256.00 L450.63 258.23 L449.89 258.97 L449.89 304.29 L450.63 305.03 L449.89 306.51 L449.89 345.89 L450.63 346.63 L450.63 352.57 L449.89 353.31 L449.89 371.89 L450.63 372.63 L449.89 388.23 L450.63 388.97 L450.63 400.11 L447.66 406.06 L445.06 408.66 L440.60 410.89 L70.66 410.89 L67.69 409.40 L62.86 404.57 L62.86 403.09 L61.37 400.86 L61.37 316.91 L62.86 314.69 L62.86 313.20 L69.17 307.63 L107.80 307.63 L112.26 309.86 L117.09 314.69 L119.31 321.37 L119.31 354.80 L120.80 358.51 L123.40 361.11 L127.11 362.60 L367.06 362.60 L367.80 361.86 L371.51 361.86 L376.71 360.37 L383.40 356.66 L390.46 348.86 L392.69 343.66 L392.69 339.94 L393.43 339.20 L393.43 305.03 L392.69 304.29 L392.69 302.06 L390.46 296.86 L387.11 292.77 L384.14 290.54 L376.71 287.57 L135.29 287.57 L131.94 284.23 L130.46 279.77 L126.74 274.57 L121.17 269.74 L116.71 267.51 L112.26 266.03 L107.06 266.03 L106.31 265.29 L74.37 265.29 L73.63 266.03 L71.40 266.03 L65.46 263.06 L63.60 261.20 L61.37 256.74 L61.37 110.40 L64.34 104.46 L68.43 101.11 L71.40 100.37 Z"
+                  fill={colors.accent}
+                />
+              </Svg>
               <Text style={[styles.modalTitle, { color: colors.text }]}>
-                {isSignUp ? 'Create Student Account' : 'Sign In to stutosed'}
+                {isForgotPassword
+                  ? 'Reset your password'
+                  : isSignUp
+                  ? 'Create your account'
+                  : 'Welcome back'}
               </Text>
               <Text style={[styles.modalSub, { color: colors.textMuted }]}>
-                Free &amp; permanent access to all courses, lectures &amp; PDF notes.
+                {isForgotPassword
+                  ? 'Enter your email and we will send you a password reset link.'
+                  : 'Free access to all courses, lectures & PDF notes.'}
               </Text>
             </View>
 
@@ -512,49 +482,53 @@ export const AuthScreen: React.FC = () => {
             )}
 
             {/* Google OAuth Button matching AuthModal.tsx */}
-            <TouchableOpacity
-              style={[
-                styles.googleBtn,
-                { backgroundColor: colors.bg, borderColor: colors.border },
-              ]}
-              onPress={handleGoogleLogin}
-              disabled={loading}
-              activeOpacity={0.8}
-            >
-              <Svg width={18} height={18} viewBox="0 0 24 24">
-                <Path
-                  fill="#4285F4"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <Path
-                  fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <Path
-                  fill="#FBBC05"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                />
-                <Path
-                  fill="#EA4335"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                />
-              </Svg>
-              <Text style={[styles.googleBtnText, { color: colors.text }]}>
-                Continue with Google
-              </Text>
-            </TouchableOpacity>
+            {!isForgotPassword && (
+              <>
+                <TouchableOpacity
+                  style={[
+                    styles.googleBtn,
+                    { backgroundColor: colors.bg, borderColor: colors.border },
+                  ]}
+                  onPress={handleGoogleLogin}
+                  disabled={loading}
+                  activeOpacity={0.8}
+                >
+                  <Svg width={18} height={18} viewBox="0 0 24 24">
+                    <Path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <Path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <Path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                    />
+                    <Path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                    />
+                  </Svg>
+                  <Text style={[styles.googleBtnText, { color: colors.text }]}>
+                    Continue with Google
+                  </Text>
+                </TouchableOpacity>
 
-            {/* Divider */}
-            <View style={styles.dividerRow}>
-              <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-              <Text style={[styles.dividerText, { color: colors.textDim }]}>
-                OR CONTINUE WITH EMAIL
-              </Text>
-              <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-            </View>
+                {/* Divider */}
+                <View style={styles.dividerRow}>
+                  <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
+                  <Text style={[styles.dividerText, { color: colors.textDim }]}>
+                    OR CONTINUE WITH EMAIL
+                  </Text>
+                  <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
+                </View>
+              </>
+            )}
 
             {/* Full Name (Sign Up Only) */}
-            {isSignUp && (
+            {isSignUp && !isForgotPassword && (
               <View style={styles.fieldGroup}>
                 <Text style={[styles.label, { color: colors.textMuted }]}>FULL NAME</Text>
                 <View
@@ -600,62 +574,24 @@ export const AuthScreen: React.FC = () => {
             </View>
 
             {/* Password */}
-            <View style={styles.fieldGroup}>
-              <Text style={[styles.label, { color: colors.textMuted }]}>PASSWORD</Text>
-              <View
-                style={[
-                  styles.inputWrap,
-                  { backgroundColor: colors.bg, borderColor: colors.border },
-                ]}
-              >
-                <Lock size={15} color={colors.textDim} />
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder={isSignUp ? 'Create a strong password' : 'Enter your password'}
-                  placeholderTextColor={colors.textDim}
-                  value={password}
-                  onChangeText={setPassword}
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                />
-                <TouchableOpacity onPress={() => setShowPassword((v) => !v)}>
-                  {showPassword ? (
-                    <EyeOff size={15} color={colors.textDim} />
-                  ) : (
-                    <Eye size={15} color={colors.textDim} />
-                  )}
-                </TouchableOpacity>
-              </View>
-
-              {isSignUp && password.length > 0 && (
-                <View style={styles.strengthRow}>
-                  <View style={styles.strengthBars}>
-                    {[1, 2, 3].map((idx) => (
-                      <View
-                        key={idx}
-                        style={[
-                          styles.strengthBar,
-                          {
-                            backgroundColor:
-                              passwordStrength.score >= idx
-                                ? passwordStrength.color
-                                : colors.border,
-                          },
-                        ]}
-                      />
-                    ))}
-                  </View>
-                  <Text style={[styles.strengthLabel, { color: passwordStrength.color }]}>
-                    {passwordStrength.label}
-                  </Text>
-                </View>
-              )}
-            </View>
-
-            {/* Confirm Password (Sign Up Only) */}
-            {isSignUp && (
+            {!isForgotPassword && (
               <View style={styles.fieldGroup}>
-                <Text style={[styles.label, { color: colors.textMuted }]}>CONFIRM PASSWORD</Text>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={[styles.label, { color: colors.textMuted }]}>PASSWORD</Text>
+                  {!isSignUp && (
+                    <TouchableOpacity
+                      onPress={() => {
+                        triggerSmoothLayout();
+                        setIsForgotPassword(true);
+                        setMessage(null);
+                      }}
+                    >
+                      <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.accent }}>
+                        Forgot password?
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
                 <View
                   style={[
                     styles.inputWrap,
@@ -665,21 +601,51 @@ export const AuthScreen: React.FC = () => {
                   <Lock size={15} color={colors.textDim} />
                   <TextInput
                     style={[styles.input, { color: colors.text }]}
-                    placeholder="Re-enter password"
+                    placeholder={isSignUp ? 'Create a password' : 'Enter your password'}
                     placeholderTextColor={colors.textDim}
-                    value={confirmPassword}
-                    onChangeText={setConfirmPassword}
-                    secureTextEntry={!showConfirmPassword}
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPassword}
                     autoCapitalize="none"
                   />
-                  <TouchableOpacity onPress={() => setShowConfirmPassword((v) => !v)}>
-                    {showConfirmPassword ? (
+                  <TouchableOpacity onPress={() => setShowPassword((v) => !v)}>
+                    {showPassword ? (
                       <EyeOff size={15} color={colors.textDim} />
                     ) : (
                       <Eye size={15} color={colors.textDim} />
                     )}
                   </TouchableOpacity>
                 </View>
+
+                {isSignUp && (
+                  <Text style={{ fontSize: 11, color: colors.textDim, marginTop: 2 }}>
+                    Min. 8 characters
+                  </Text>
+                )}
+
+                {isSignUp && password.length > 0 && (
+                  <View style={styles.strengthRow}>
+                    <View style={styles.strengthBars}>
+                      {[1, 2, 3].map((idx) => (
+                        <View
+                          key={idx}
+                          style={[
+                            styles.strengthBar,
+                            {
+                              backgroundColor:
+                                passwordStrength.score >= idx
+                                  ? passwordStrength.color
+                                  : colors.border,
+                            },
+                          ]}
+                        />
+                      ))}
+                    </View>
+                    <Text style={[styles.strengthLabel, { color: passwordStrength.color }]}>
+                      {passwordStrength.label}
+                    </Text>
+                  </View>
+                )}
               </View>
             )}
 
@@ -697,42 +663,58 @@ export const AuthScreen: React.FC = () => {
                 <ActivityIndicator color="#ffffff" size="small" />
               ) : (
                 <Text style={styles.submitBtnText}>
-                  {isSignUp ? 'Create Student Account' : 'Sign In'}
+                  {isForgotPassword
+                    ? 'Send Reset Link'
+                    : isSignUp
+                    ? 'Create Free Account'
+                    : 'Sign In'}
                 </Text>
               )}
             </TouchableOpacity>
 
             {/* Switch Auth Mode Link */}
             <View style={styles.switchRow}>
-              <Text style={[styles.switchLabel, { color: colors.textMuted }]}>
-                {isSignUp ? 'Already have an account? ' : 'New to stutosed? '}
-              </Text>
-              <TouchableOpacity
-                onPress={() => {
-                  triggerSmoothLayout();
-                  setIsSignUp((prev) => !prev);
-                  setMessage(null);
-                }}
-              >
-                <Text style={[styles.switchAction, { color: colors.accent }]}>
-                  {isSignUp ? 'Sign In' : 'Create an Account'}
-                </Text>
-              </TouchableOpacity>
+              {isForgotPassword ? (
+                <TouchableOpacity
+                  onPress={() => {
+                    triggerSmoothLayout();
+                    setIsForgotPassword(false);
+                    setMessage(null);
+                  }}
+                >
+                  <Text style={[styles.switchAction, { color: colors.accent }]}>
+                    Back to Sign In
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <>
+                  <Text style={[styles.switchLabel, { color: colors.textMuted }]}>
+                    {isSignUp ? 'Already have an account? ' : 'New to stutosed? '}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={() => {
+                      triggerSmoothLayout();
+                      setIsSignUp((prev) => !prev);
+                      setMessage(null);
+                    }}
+                  >
+                    <Text style={[styles.switchAction, { color: colors.accent }]}>
+                      {isSignUp ? 'Sign In' : 'Create an Account'}
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
             </View>
 
-            {/* Continue as Guest Button */}
+            {/* Subtle Continue as Guest Text Link */}
             <TouchableOpacity
-              style={[
-                styles.guestBtn,
-                { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-              ]}
+              style={{ alignItems: 'center', paddingVertical: 6 }}
               onPress={closePopup}
-              activeOpacity={0.8}
+              activeOpacity={0.75}
             >
-              <Text style={[styles.guestBtnText, { color: colors.text }]}>
+              <Text style={{ fontSize: 12.5, fontWeight: '600', color: colors.textDim }}>
                 Continue as Guest
               </Text>
-              <ArrowRight size={14} color={colors.text} />
             </TouchableOpacity>
 
             {/* Terms & Privacy Compliance Note */}
@@ -767,17 +749,19 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(18, 17, 16, 0.76)',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
   },
   keyboardWrap: {
     width: '100%',
     maxWidth: 420,
+    maxHeight: '96%',
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalCard: {
     width: '100%',
-    maxHeight: '92%',
+    maxHeight: '100%',
     borderRadius: 24,
     borderWidth: 1,
     overflow: 'hidden',
@@ -825,12 +809,12 @@ const styles = StyleSheet.create({
   },
   cardBody: {
     paddingHorizontal: 22,
-    paddingTop: 26,
-    paddingBottom: 22,
+    paddingTop: 20,
+    paddingBottom: 18,
   },
   brandHeader: {
     alignItems: 'center',
-    marginBottom: 18,
+    marginBottom: 14,
   },
   brandOrb: {
     width: 60,

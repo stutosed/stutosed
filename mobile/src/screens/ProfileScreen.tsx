@@ -6,9 +6,11 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
-  Switch,
+  TextInput,
   Alert,
+  Linking,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -16,29 +18,30 @@ import { RootStackParamList } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useDrawer } from '../context/DrawerContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { Header } from '../components/Header';
-import {
-  isStudyReminderEnabled,
-  setStudyReminderEnabled,
-  sendTestLocalNotification,
-} from '../lib/notifications';
+import { StutosedLogo } from '../components/StutosedLogo';
+import { API_BASE_URL } from '../lib/config';
 import { spacing, radii } from '../theme/spacing';
 import {
   LogOut,
   LogIn,
-  RefreshCw,
   ShieldCheck,
-  ChevronRight,
-  Sparkles,
-  HelpCircle,
+  CheckCircle2,
+  Play,
+  BookmarkCheck,
+  Calendar,
+  Edit3,
+  Lock,
   Scale,
-  Bell,
-  BellRing,
+  ChevronRight,
+  MessageSquare,
 } from 'lucide-react-native';
 
+const PRIMARY_TRACK_KEY = 'stutosed_primary_track_v1';
+type PrimaryTrack = 'ssc-banking' | 'gate-ece' | 'all';
+
 function getInitials(name: string): string {
-  if (!name) return 'S';
+  if (!name) return 'ST';
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -50,38 +53,57 @@ export const ProfileScreen: React.FC = () => {
   const { openPrivacyModal } = useDrawer();
   const {
     user,
-    studentId,
-    isSyncing,
-    refreshSessionAndSync,
+    watchedMap,
+    bookmarks,
+    savedVideos,
     signOutUser,
   } = useAuth();
 
-  const displayName = user?.full_name || 'Student';
-  const { refreshControl } = usePullToRefresh();
-  const [reminderEnabled, setReminderEnabled] = useState(false);
+  const [customName, setCustomName] = useState<string | null>(null);
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [nameInput, setNameInput] = useState('');
+  const [primaryTrack, setPrimaryTrack] = useState<PrimaryTrack>('ssc-banking');
+  const [sendingReset, setSendingReset] = useState(false);
+
+  const displayName = customName || user?.full_name || 'Student';
+  const watchedCount = Object.keys(watchedMap || {}).length;
+  const savedCount = user ? savedVideos.length : 0;
+  const bookmarkedCount = user ? bookmarks.length : 0;
+  const isGoogleUser = Boolean(user?.avatar_url);
 
   useEffect(() => {
-    isStudyReminderEnabled().then(setReminderEnabled).catch(() => {});
+    AsyncStorage.getItem(PRIMARY_TRACK_KEY)
+      .then((val) => {
+        if (val === 'ssc-banking' || val === 'gate-ece' || val === 'all') {
+          setPrimaryTrack(val);
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  const handleToggleReminder = async (next: boolean) => {
-    const applied = await setStudyReminderEnabled(next);
-    setReminderEnabled(applied);
-    if (next && !applied) {
-      Alert.alert(
-        'Permission Required',
-        'Please allow notifications for stutosed in your phone settings to enable 4-hour reminders.'
-      );
-    }
+  const handleSelectTrack = (track: PrimaryTrack) => {
+    setPrimaryTrack(track);
+    AsyncStorage.setItem(PRIMARY_TRACK_KEY, track).catch(() => {});
   };
 
-  const handleTestNotification = async () => {
-    const ok = await sendTestLocalNotification();
-    if (!ok) {
-      Alert.alert(
-        'Permission Required',
-        'Notification permission is required to preview alerts.'
-      );
+  const handleSendPasswordReset = async () => {
+    if (!user?.email) return;
+    setSendingReset(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/request-password-reset`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: user.email, redirectTo: `${API_BASE_URL}/login` }),
+      });
+      if (res.ok) {
+        Alert.alert('Reset Link Sent', `Check ${user.email} for your password reset link.`);
+      } else {
+        Alert.alert('Error', 'Unable to send password reset email right now.');
+      }
+    } catch {
+      Alert.alert('Error', 'Network error while sending reset link.');
+    } finally {
+      setSendingReset(false);
     }
   };
 
@@ -91,11 +113,10 @@ export const ProfileScreen: React.FC = () => {
       <ScrollView
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
-        refreshControl={refreshControl}
       >
-        <Text style={[styles.pageTitle, { color: colors.text }]}>Profile & Settings</Text>
+        <Text style={[styles.pageTitle, { color: colors.text }]}>Student Profile</Text>
 
-        {/* User Account Card */}
+        {/* 1. Main Profile Card (Guest vs Signed-In) */}
         <View
           style={[
             styles.profileCard,
@@ -106,34 +127,95 @@ export const ProfileScreen: React.FC = () => {
             {user?.avatar_url ? (
               <Image
                 source={{ uri: user.avatar_url }}
-                style={[styles.avatarImg, { borderColor: colors.accent }]}
+                style={[styles.avatarImg, { borderColor: colors.border }]}
               />
-            ) : (
-              <View style={[styles.avatarCircle, { backgroundColor: colors.accent }]}>
-                <Text style={styles.avatarText}>
+            ) : user ? (
+              <View style={styles.avatarCircle}>
+                <Text style={[styles.avatarText, { color: colors.accent }]}>
                   {getInitials(displayName)}
                 </Text>
+              </View>
+            ) : (
+              <View style={{ width: 52, height: 52, alignItems: 'center', justifyContent: 'center' }}>
+                <StutosedLogo size={42} color={colors.accent} />
               </View>
             )}
 
             <View style={{ flex: 1 }}>
-              <Text style={[styles.userName, { color: colors.text }]} numberOfLines={1}>
-                {displayName}
-              </Text>
-              <Text style={[styles.userEmail, { color: colors.textMuted }]} numberOfLines={1}>
-                {user ? user.email : 'Sign in to sync across devices'}
-              </Text>
-              <View style={styles.syncStatusRow}>
-                <ShieldCheck size={12} color={user ? colors.green : colors.orange} />
-                <Text
-                  style={[
-                    styles.syncStatusText,
-                    { color: user ? colors.green : colors.orange },
-                  ]}
-                >
-                  {user ? 'Turso Cloud Sync Active' : 'Not Signed In'}
+              {isEditingName && user ? (
+                <View style={styles.editNameRow}>
+                  <TextInput
+                    style={[
+                      styles.nameInput,
+                      {
+                        backgroundColor: colors.bg,
+                        borderColor: colors.border,
+                        color: colors.text,
+                      },
+                    ]}
+                    value={nameInput}
+                    onChangeText={setNameInput}
+                    placeholder="Enter full name"
+                    placeholderTextColor={colors.textDim}
+                  />
+                  <TouchableOpacity
+                    style={[styles.saveNameBtn, { backgroundColor: colors.accent }]}
+                    onPress={() => {
+                      setCustomName(nameInput.trim() || 'Student');
+                      setIsEditingName(false);
+                    }}
+                  >
+                    <Text style={styles.saveNameBtnText}>Save</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <View style={styles.nameHeaderRow}>
+                  <Text style={[styles.userName, { color: colors.text }]} numberOfLines={1}>
+                    {user ? displayName : 'Guest User'}
+                  </Text>
+                  {user && (
+                    <TouchableOpacity
+                      style={styles.editBadgeBtn}
+                      onPress={() => {
+                        setNameInput(displayName);
+                        setIsEditingName(true);
+                      }}
+                    >
+                      <Edit3 size={11} color={colors.accent} />
+                      <Text style={[styles.editBadgeText, { color: colors.accent }]}>Edit</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              )}
+
+              {user ? (
+                <>
+                  {user.email ? (
+                    <Text style={[styles.userEmail, { color: colors.textMuted }]} numberOfLines={1}>
+                      {user.email}
+                    </Text>
+                  ) : null}
+                  <View style={styles.verifiedRow}>
+                    <View style={styles.verifiedItem}>
+                      <ShieldCheck size={13} color={colors.green} />
+                      <Text style={[styles.verifiedText, { color: colors.green }]}>
+                        {isGoogleUser ? 'Google Account' : 'Email Verified'}
+                      </Text>
+                    </View>
+                    <Text style={{ color: colors.border }}>•</Text>
+                    <View style={styles.verifiedItem}>
+                      <Calendar size={12} color={colors.textDim} />
+                      <Text style={[styles.joinedText, { color: colors.textMuted }]}>
+                        Synced with Turso
+                      </Text>
+                    </View>
+                  </View>
+                </>
+              ) : (
+                <Text style={[styles.guestDesc, { color: colors.textMuted }]}>
+                  Sign in to save your watch history, bookmarks, and profile across devices.
                 </Text>
-              </View>
+              )}
             </View>
           </View>
 
@@ -141,149 +223,189 @@ export const ProfileScreen: React.FC = () => {
             <TouchableOpacity
               style={[styles.authBtn, { backgroundColor: colors.accent }]}
               onPress={() => navigation.navigate('Auth')}
-              activeOpacity={0.8}
+              activeOpacity={0.85}
             >
               <LogIn size={16} color="#ffffff" />
-              <Text style={styles.authBtnText}>Sign In or Create Free Account</Text>
+              <Text style={styles.authBtnText}>Sign In</Text>
             </TouchableOpacity>
           ) : (
-            <View style={styles.accountActionsRow}>
-              <TouchableOpacity
-                style={[
-                  styles.smallActionBtn,
-                  { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-                ]}
-                onPress={refreshSessionAndSync}
-                disabled={isSyncing}
-              >
-                <RefreshCw size={14} color={colors.accent} />
-                <Text style={[styles.smallActionText, { color: colors.text }]}>
-                  {isSyncing ? 'Syncing...' : 'Sync Now'}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.smallActionBtn,
-                  { backgroundColor: `${colors.red}15`, borderColor: `${colors.red}40` },
-                ]}
-                onPress={signOutUser}
-              >
-                <LogOut size={14} color={colors.red} />
-                <Text style={[styles.smallActionText, { color: colors.red }]}>Sign Out</Text>
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              style={[
+                styles.signOutBtn,
+                { backgroundColor: `${colors.red}12`, borderColor: `${colors.red}38` },
+              ]}
+              onPress={signOutUser}
+              activeOpacity={0.8}
+            >
+              <LogOut size={14} color={colors.red} />
+              <Text style={[styles.signOutText, { color: colors.red }]}>Sign Out</Text>
+            </TouchableOpacity>
           )}
         </View>
 
-        {/* Study Notifications */}
-        <Text style={[styles.sectionHeading, { color: colors.textMuted }]}>NOTIFICATIONS</Text>
+        {/* 2. Quick Study Stats (3 Stat Cards matching Web) */}
+        <View style={styles.statsRow}>
+          {[
+            { label: 'Lectures Watched', value: watchedCount, icon: CheckCircle2, color: colors.green },
+            { label: 'Saved Videos', value: savedCount, icon: Play, color: colors.accent },
+            { label: 'Bookmarked', value: bookmarkedCount, icon: BookmarkCheck, color: '#f59e0b' },
+          ].map((stat) => {
+            const StatIcon = stat.icon;
+            return (
+              <View
+                key={stat.label}
+                style={[
+                  styles.statCard,
+                  {
+                    backgroundColor: colors.bgCard,
+                    borderColor: colors.border,
+                    opacity: user ? 1 : 0.78,
+                  },
+                ]}
+              >
+                <View style={[styles.statIconBox, { backgroundColor: colors.bgCardSubtle }]}>
+                  <StatIcon size={17} color={stat.color} />
+                </View>
+                <Text style={[styles.statValue, { color: colors.text }]}>{stat.value}</Text>
+                <Text style={[styles.statLabel, { color: colors.textMuted }]} numberOfLines={2}>
+                  {stat.label}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+
+        {/* 3. Target Exam Preference */}
         <View
           style={[
-            styles.menuCard,
+            styles.prefCard,
             { backgroundColor: colors.bgCard, borderColor: colors.border },
           ]}
         >
-          <View style={styles.menuItem}>
-            <View style={styles.menuLeft}>
-              <View style={[styles.menuIconBox, { backgroundColor: 'rgba(204,120,92,0.14)' }]}>
-                <Bell size={18} color={colors.accent} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.menuTitle, { color: colors.text }]}>
-                  Study Reminder (Every 4 Hours)
-                </Text>
-                <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
-                  Reminds you every 4 hours to watch lectures &amp; revise notes
-                </Text>
-              </View>
-            </View>
-            <Switch
-              value={reminderEnabled}
-              onValueChange={handleToggleReminder}
-              trackColor={{ false: colors.border, true: colors.accent }}
-              thumbColor="#ffffff"
-            />
-          </View>
-
-          <TouchableOpacity
-            style={[styles.menuItem, { borderTopWidth: 1, borderTopColor: colors.borderSubtle }]}
-            onPress={handleTestNotification}
-            activeOpacity={0.7}
-          >
-            <View style={styles.menuLeft}>
-              <View style={[styles.menuIconBox, { backgroundColor: 'rgba(56,189,248,0.14)' }]}>
-                <BellRing size={18} color="#38bdf8" />
-              </View>
-              <View>
-                <Text style={[styles.menuTitle, { color: colors.text }]}>
-                  Send Test Notification
-                </Text>
-                <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
-                  Verify notification banner &amp; sound on this device
-                </Text>
-              </View>
-            </View>
-            <ChevronRight size={18} color={colors.textDim} />
-          </TouchableOpacity>
-        </View>
-
-        {/* Support & Legal */}
-        <Text style={[styles.sectionHeading, { color: colors.textMuted }]}>SUPPORT & LEGAL</Text>
-        <View
-          style={[
-            styles.menuCard,
-            { backgroundColor: colors.bgCard, borderColor: colors.border },
-          ]}
-        >
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => navigation.navigate('Help')}
-            activeOpacity={0.7}
-          >
-            <View style={styles.menuLeft}>
-              <View style={[styles.menuIconBox, { backgroundColor: 'rgba(204,120,92,0.14)' }]}>
-                <HelpCircle size={18} color={colors.accent} />
-              </View>
-              <View>
-                <Text style={[styles.menuTitle, { color: colors.text }]}>
-                  Help &amp; Community Support
-                </Text>
-                <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
-                  FAQs, Telegram channel &amp; direct support
-                </Text>
-              </View>
-            </View>
-            <ChevronRight size={18} color={colors.textDim} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.menuItem, { borderTopWidth: 1, borderTopColor: colors.borderSubtle }]}
-            onPress={() => openPrivacyModal('privacy')}
-            activeOpacity={0.7}
-          >
-            <View style={styles.menuLeft}>
-              <View style={[styles.menuIconBox, { backgroundColor: 'rgba(22,163,74,0.12)' }]}>
-                <Scale size={18} color={colors.green} />
-              </View>
-              <View>
-                <Text style={[styles.menuTitle, { color: colors.text }]}>
-                  Privacy Policy &amp; Terms
-                </Text>
-                <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
-                  Student-first fair use &amp; transparency
-                </Text>
-              </View>
-            </View>
-            <ChevronRight size={18} color={colors.textDim} />
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.versionFooter}>
-          <Sparkles size={13} color={colors.accent} />
-          <Text style={[styles.versionText, { color: colors.textDim }]}>
-            stutosed Mobile v1.0.0 • Expo Preview Build
+          <Text style={[styles.prefTitle, { color: colors.text }]}>Target Exam Preference</Text>
+          <Text style={[styles.prefSub, { color: colors.textMuted }]}>
+            Choose your primary study track for quick focus across the app.
           </Text>
+          <View style={styles.trackChipsRow}>
+            {(
+              [
+                { id: 'ssc-banking' as const, label: 'SSC / Banking' },
+                { id: 'gate-ece' as const, label: 'GATE ECE' },
+                { id: 'all' as const, label: 'Both (All Tracks)' },
+              ] as const
+            ).map((opt) => {
+              const active = primaryTrack === opt.id;
+              return (
+                <TouchableOpacity
+                  key={opt.id}
+                  style={[
+                    styles.trackChip,
+                    {
+                      backgroundColor: active ? 'rgba(204,120,92,0.14)' : colors.bgCardSubtle,
+                      borderColor: active ? colors.accent : colors.border,
+                    },
+                  ]}
+                  onPress={() => handleSelectTrack(opt.id)}
+                  activeOpacity={0.8}
+                >
+                  <Text
+                    style={[
+                      styles.trackChipText,
+                      { color: active ? colors.accent : colors.textMuted },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
+
+        {/* 4. Account & Security (Signed-in only) */}
+        {user && (
+          <View
+            style={[
+              styles.prefCard,
+              { backgroundColor: colors.bgCard, borderColor: colors.border },
+            ]}
+          >
+            <Text style={[styles.prefTitle, { color: colors.text }]}>Account &amp; Security</Text>
+            {isGoogleUser ? (
+              <View style={styles.googleSecurityRow}>
+                <ShieldCheck size={16} color={colors.green} />
+                <Text style={[styles.prefSub, { color: colors.textMuted, marginBottom: 0, flex: 1 }]}>
+                  Signed in with Google — your account security is managed by Google.
+                </Text>
+              </View>
+            ) : (
+              <TouchableOpacity
+                style={[
+                  styles.changePwBtn,
+                  { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
+                ]}
+                onPress={handleSendPasswordReset}
+                disabled={sendingReset}
+                activeOpacity={0.8}
+              >
+                <Lock size={14} color={colors.accent} />
+                <Text style={[styles.changePwText, { color: colors.text }]}>
+                  {sendingReset ? 'Sending Reset Link...' : 'Change Password'}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+
+        {/* Suggestion & Report (Contact Developer on Telegram) */}
+        <TouchableOpacity
+          style={[
+            styles.legalCard,
+            { backgroundColor: colors.bgCard, borderColor: colors.border, marginBottom: 12 },
+          ]}
+          onPress={() => Linking.openURL('https://t.me/chatstubot').catch(() => {})}
+          activeOpacity={0.75}
+        >
+          <View style={styles.legalLeft}>
+            <View style={[styles.menuIconBox, { backgroundColor: 'rgba(204,120,92,0.14)' }]}>
+              <MessageSquare size={17} color={colors.accent} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.menuTitle, { color: colors.text }]}>
+                Suggestion &amp; Report
+              </Text>
+              <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
+                Message developer directly on Telegram (@chatstubot)
+              </Text>
+            </View>
+          </View>
+          <ChevronRight size={17} color={colors.textDim} />
+        </TouchableOpacity>
+
+        {/* Legal Row */}
+        <TouchableOpacity
+          style={[
+            styles.legalCard,
+            { backgroundColor: colors.bgCard, borderColor: colors.border },
+          ]}
+          onPress={() => openPrivacyModal('privacy')}
+          activeOpacity={0.75}
+        >
+          <View style={styles.legalLeft}>
+            <View style={[styles.menuIconBox, { backgroundColor: 'rgba(22,163,74,0.12)' }]}>
+              <Scale size={17} color={colors.green} />
+            </View>
+            <View>
+              <Text style={[styles.menuTitle, { color: colors.text }]}>
+                Privacy Policy &amp; Terms
+              </Text>
+              <Text style={[styles.menuSubtitle, { color: colors.textDim }]}>
+                Student-first fair use &amp; transparency
+              </Text>
+            </View>
+          </View>
+          <ChevronRight size={17} color={colors.textDim} />
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
@@ -295,81 +417,137 @@ const styles = StyleSheet.create({
   },
   container: {
     padding: spacing.base,
-    paddingBottom: spacing.huge,
+    paddingBottom: 120,
   },
   pageTitle: {
     fontSize: 22,
     fontWeight: '800',
-    letterSpacing: -0.5,
-    marginBottom: spacing.lg,
+    letterSpacing: -0.4,
+    marginBottom: spacing.base,
   },
   profileCard: {
     borderRadius: radii.xl,
     borderWidth: 1,
     padding: spacing.lg,
-    marginBottom: spacing.lg,
+    marginBottom: 14,
   },
   profileTop: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    marginBottom: spacing.lg,
+    gap: 14,
+    marginBottom: 14,
   },
   avatarImg: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    borderWidth: 2,
+    borderWidth: 1.5,
   },
   avatarCircle: {
     width: 56,
     height: 56,
     borderRadius: 28,
+    backgroundColor: 'rgba(204, 120, 92, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(204, 120, 92, 0.35)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: {
-    color: '#ffffff',
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: '800',
   },
+  nameHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 2,
+  },
   userName: {
-    fontSize: 17,
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  editBadgeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: radii.pill,
+    backgroundColor: 'rgba(204,120,92,0.12)',
+  },
+  editBadgeText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  editNameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 6,
+  },
+  nameInput: {
+    flex: 1,
+    height: 36,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    fontSize: 13.5,
+    fontWeight: '600',
+  },
+  saveNameBtn: {
+    paddingHorizontal: 12,
+    height: 36,
+    borderRadius: radii.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveNameBtnText: {
+    color: '#ffffff',
+    fontSize: 12,
     fontWeight: '700',
   },
   userEmail: {
-    fontSize: 12,
-    marginTop: 2,
+    fontSize: 12.5,
+    marginBottom: 4,
   },
-  syncStatusRow: {
+  verifiedRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    marginTop: 6,
+    gap: 6,
+    flexWrap: 'wrap',
   },
-  syncStatusText: {
-    fontSize: 11,
+  verifiedItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  verifiedText: {
+    fontSize: 11.5,
     fontWeight: '600',
+  },
+  joinedText: {
+    fontSize: 11.5,
+  },
+  guestDesc: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginTop: 2,
   },
   authBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingVertical: 12,
+    paddingVertical: 11,
     borderRadius: radii.md,
   },
   authBtnText: {
     color: '#ffffff',
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '700',
   },
-  accountActionsRow: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  smallActionBtn: {
-    flex: 1,
+  signOutBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -378,59 +556,116 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     borderWidth: 1,
   },
-  smallActionText: {
-    fontSize: 12,
+  signOutText: {
+    fontSize: 13,
     fontWeight: '600',
   },
-  sectionHeading: {
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-    marginBottom: spacing.sm,
-    paddingHorizontal: 4,
+  statsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 14,
   },
-  menuCard: {
-    borderRadius: radii.lg,
+  statCard: {
+    flex: 1,
+    borderRadius: radii.xl,
     borderWidth: 1,
-    marginBottom: spacing.xl,
-    overflow: 'hidden',
+    padding: 12,
+    alignItems: 'flex-start',
+    gap: 6,
   },
-  menuItem: {
+  statIconBox: {
+    width: 34,
+    height: 34,
+    borderRadius: radii.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  statValue: {
+    fontSize: 19,
+    fontWeight: '800',
+  },
+  statLabel: {
+    fontSize: 11,
+    lineHeight: 14,
+  },
+  prefCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 14,
+  },
+  prefTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  prefSub: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginBottom: 12,
+  },
+  trackChipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  trackChip: {
+    paddingHorizontal: 13,
+    paddingVertical: 8,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+  },
+  trackChipText: {
+    fontSize: 12.5,
+    fontWeight: '600',
+  },
+  googleSecurityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 4,
+  },
+  changePwBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    marginTop: 4,
+  },
+  changePwText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  legalCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: spacing.base,
   },
-  menuLeft: {
+  legalLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: 12,
     flex: 1,
-    paddingRight: spacing.sm,
   },
   menuIconBox: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
     borderRadius: radii.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   menuTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   menuSubtitle: {
-    fontSize: 11,
-    marginTop: 2,
-  },
-  versionFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    marginTop: spacing.md,
-  },
-  versionText: {
-    fontSize: 11,
+    fontSize: 11.5,
+    marginTop: 1,
   },
 });

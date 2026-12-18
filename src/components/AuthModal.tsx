@@ -248,7 +248,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               }}
             >
               <img
-                src="/favicon.png"
+                src="/favicon.svg"
                 alt="stutosed"
                 width={44}
                 height={44}

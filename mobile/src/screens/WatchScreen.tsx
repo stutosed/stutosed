@@ -12,6 +12,8 @@ import {
   Image,
   Linking,
   Share,
+  Animated,
+  Easing,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
@@ -26,7 +28,6 @@ import { BlurView } from 'expo-blur';
 import { RootStackParamList, LectureItem, ServerOption } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { API_BASE_URL } from '../lib/config';
 import { loadCourseDetails } from '../data/coursesData';
 import { resolveMobileMedia, fetchResolvedStreamUrl, getWorkerProxyUrl } from '../lib/streamResolver';
@@ -77,7 +78,140 @@ const AD_BLOCK_HOST_FRAGMENTS = [
   'propellerads',
   'adsterra',
   'exoclick',
+  'clickadu',
+  'trafficjunky',
+  'hilltopads',
+  'juicyads',
+  'ad-maven',
+  'admaven',
+  'monetag',
+  'richads',
+  'onclickalgo',
+  'onclkds',
+  'pushance',
+  'acscdn',
+  'tsyndicate',
+  'realsrv',
+  'adskeeper',
+  'mgid',
+  'taboola',
+  'outbrain',
+  'histats',
+  'mc.yandex.ru',
+  '1xbet',
+  'mostbet',
+  'parimatch',
+  'bet365',
 ];
+
+const AD_BLOCK_BEFORE_LOAD_JS = `
+(function() {
+  if (window.__stutosedAdBlock) return;
+  window.__stutosedAdBlock = true;
+
+  var AD_FRAGMENTS = [
+    'acscdn.com', 'aclib', 'decafeligiblyhad', 'doubleclick.net', 'googlesyndication',
+    'popads', 'popcash', 'propellerads', 'adsterra', 'exoclick', 'clickadu',
+    'trafficjunky', 'hilltopads', 'juicyads', 'ad-maven', 'admaven', 'monetag',
+    'richads', 'onclickalgo', 'onclkds', 'pushance', 'tsyndicate', 'realsrv',
+    'adskeeper', 'mgid', 'taboola', 'outbrain', 'histats', 'mc.yandex.ru',
+    '1xbet', 'mostbet', 'parimatch', 'bet365'
+  ];
+  function isAdUrl(u) {
+    if (!u || typeof u !== 'string') return false;
+    var low = u.toLowerCase();
+    for (var i = 0; i < AD_FRAGMENTS.length; i++) {
+      if (low.indexOf(AD_FRAGMENTS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  try {
+    window.open = function() { return null; };
+    Object.defineProperty(window, 'open', {
+      value: function() { return null; },
+      writable: false,
+      configurable: false
+    });
+  } catch (e) {}
+
+  try {
+    var noop = function() {};
+    var fakeAclib = {
+      runAutoTag: noop,
+      runPop: noop,
+      runBanner: noop,
+      runInPagePush: noop,
+      runInterstitial: noop,
+      runVideoSlider: noop,
+      runNative: noop,
+      runOverlay: noop
+    };
+    Object.defineProperty(window, 'aclib', {
+      get: function() { return fakeAclib; },
+      set: noop,
+      configurable: false
+    });
+  } catch (e) {}
+
+  try {
+    var origParse = JSON.parse;
+    JSON.parse = function(text, reviver) {
+      var res = origParse.call(this, text, reviver);
+      if (res && typeof res === 'object' && !Array.isArray(res)) {
+        if ('vast_ads' in res) res.vast_ads = null;
+        if ('vast_provider' in res) res.vast_provider = null;
+        if ('pop_ads' in res) res.pop_ads = null;
+        if ('popup_url' in res) res.popup_url = null;
+        if ('ad_url' in res) res.ad_url = null;
+      }
+      return res;
+    };
+  } catch (e) {}
+
+  try {
+    var origCreate = Document.prototype.createElement;
+    Document.prototype.createElement = function(tagName, options) {
+      var el = origCreate.call(this, tagName, options);
+      if (typeof tagName === 'string' && tagName.toLowerCase() === 'script') {
+        var origSetAttr = el.setAttribute;
+        el.setAttribute = function(k, v) {
+          if (k && k.toLowerCase() === 'src' && isAdUrl(v)) {
+            return;
+          }
+          return origSetAttr.call(this, k, v);
+        };
+        try {
+          var desc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+          if (desc && desc.set) {
+            Object.defineProperty(el, 'src', {
+              get: function() { return desc.get ? desc.get.call(this) : ''; },
+              set: function(v) {
+                if (isAdUrl(v)) return;
+                desc.set.call(this, v);
+              },
+              configurable: true
+            });
+          }
+        } catch (e2) {}
+      }
+      return el;
+    };
+  } catch (e) {}
+
+  document.addEventListener('click', function(e) {
+    var el = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var target = (el.getAttribute('target') || '').toLowerCase();
+    if (target === '_blank' || isAdUrl(href)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+true;
+`;
 
 const FULLSCREEN_BRIDGE_JS = `
 (function() {
@@ -92,6 +226,104 @@ const FULLSCREEN_BRIDGE_JS = `
   document.addEventListener('fullscreenchange', notifyFs, true);
   document.addEventListener('webkitfullscreenchange', notifyFs, true);
   document.addEventListener('mozfullscreenchange', notifyFs, true);
+})();
+true;
+`;
+
+const PDF_SCROLL_BRIDGE_JS = `
+(function() {
+  if (window.__stutosedPdfScrollHooked) return;
+  window.__stutosedPdfScrollHooked = true;
+  var lastY = 0;
+  var lastSent = null;
+  var touchStartY = 0;
+  var sawScrollEvent = false;
+
+  function send(show) {
+    if (lastSent === show) return;
+    lastSent = show;
+    if (window.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'pdfScroll', show: show }));
+    }
+  }
+
+  function handleScroll(e) {
+    sawScrollEvent = true;
+    var target = e && e.target;
+    var y = 0;
+    if (target && typeof target.scrollTop === 'number') {
+      y = target.scrollTop;
+    } else {
+      y = window.scrollY || document.documentElement.scrollTop || 0;
+    }
+    if (y <= 16) {
+      lastY = y;
+      send(true);
+      return;
+    }
+    var diff = y - lastY;
+    if (diff > 14) {
+      lastY = y;
+      send(false);
+    } else if (diff < -14) {
+      lastY = y;
+      send(true);
+    }
+  }
+
+  document.addEventListener('scroll', handleScroll, true);
+  window.addEventListener('scroll', handleScroll, true);
+
+  document.addEventListener('touchstart', function(e) {
+    if (e.touches && e.touches.length === 1) {
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (sawScrollEvent) return;
+    if (e.touches && e.touches.length === 1) {
+      var dy = e.touches[0].clientY - touchStartY;
+      if (dy < -28) {
+        touchStartY = e.touches[0].clientY;
+        send(false);
+      } else if (dy > 28) {
+        touchStartY = e.touches[0].clientY;
+        send(true);
+      }
+    }
+  }, { passive: true });
+
+  // Clean PDF.js fit-to-width & hide duplicate PDF.js top toolbar
+  if (location.hostname.indexOf('mozilla.github.io') !== -1) {
+    try {
+      var pdfjsStyle = document.getElementById('stutosed-pdfjs-style');
+      if (!pdfjsStyle) {
+        pdfjsStyle = document.createElement('style');
+        pdfjsStyle.id = 'stutosed-pdfjs-style';
+        pdfjsStyle.textContent = [
+          '.toolbar { display: none !important; }',
+          '#viewerContainer { top: 0 !important; inset-block-start: 0 !important; background: #000000 !important; }',
+          '#outerContainer, body { background: #000000 !important; }',
+          '.pdfViewer .page { margin: 4px auto !important; border: none !important; }'
+        ].join('\\n');
+        (document.head || document.documentElement).appendChild(pdfjsStyle);
+      }
+    } catch (e) {}
+  }
+
+  // Detect Google Docs Viewer intermittent blank white screen (HTTP 200 with empty body)
+  if (location.hostname.indexOf('docs.google.com') !== -1) {
+    setTimeout(function() {
+      try {
+        var textLen = (document.body && document.body.innerText ? document.body.innerText.trim().length : 0);
+        var hasContent = document.querySelectorAll('img, canvas, iframe, [role="document"], .ndfHFb-c4YZDc-cYSp0e-DARUcf').length > 0;
+        if (!hasContent && textLen === 0 && window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'pdfBlank' }));
+        }
+      } catch (e) {}
+    }, 1500);
+  }
 })();
 true;
 `;
@@ -178,11 +410,31 @@ export const WatchScreen: React.FC = () => {
   const [webViewKey, setWebViewKey] = useState(0);
   const [isManualFullscreen, setIsManualFullscreen] = useState(false);
   const webViewRef = useRef<React.ComponentRef<typeof WebView>>(null);
-  const [webViewSpeed, setWebViewSpeed] = useState<number>(1);
   const [apiStreamUrl, setApiStreamUrl] = useState<string | null>(null);
   const [nativeFallbackToWebView, setNativeFallbackToWebView] = useState(false);
   const [embedFallbackToInlineHtml, setEmbedFallbackToInlineHtml] = useState(false);
   const [pdfLoadError, setPdfLoadError] = useState(false);
+  const [pdfFallbackToGview, setPdfFallbackToGview] = useState(false);
+  const [pdfChromeVisible, setPdfChromeVisible] = useState(true);
+  const [pdfChromeHeight, setPdfChromeHeight] = useState(106);
+  const pdfHeaderAnim = useRef(new Animated.Value(1)).current;
+  const lastPdfScrollYRef = useRef(0);
+
+  const setPdfHeaderShown = useCallback(
+    (show: boolean) => {
+      setPdfChromeVisible((prev) => {
+        if (prev === show) return prev;
+        Animated.timing(pdfHeaderAnim, {
+          toValue: show ? 1 : 0,
+          duration: 240,
+          easing: Easing.bezier(0.22, 1, 0.36, 1),
+          useNativeDriver: true,
+        }).start();
+        return show;
+      });
+    },
+    [pdfHeaderAnim]
+  );
 
   // Native video player (expo-video) for direct HLS/MP4 streams
   const videoPlayer = useVideoPlayer('', (p) => {
@@ -192,13 +444,6 @@ export const WatchScreen: React.FC = () => {
   // EdgA bypasses Abyss broken ServiceWorker (/sw.import.v3.js) and serves direct mp4_native streams to JWPlayer
   const webViewUserAgent =
     'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 EdgA/126.0.0.0';
-
-  const { refreshControl } = usePullToRefresh(() => {
-    setPdfLoadError(false);
-    setEmbedFallbackToInlineHtml(false);
-    setLoading(true);
-    setWebViewKey((k) => k + 1);
-  });
 
   const isLandscape = width > height;
   const isExpandedPlayer = isLandscape || isManualFullscreen;
@@ -339,8 +584,12 @@ export const WatchScreen: React.FC = () => {
 
   const activePdfViewerUrl = useMemo(() => {
     if (!pdfDirectUrl) return '';
-    return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfDirectUrl)}`;
-  }, [pdfDirectUrl]);
+    if (pdfFallbackToGview) {
+      return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfDirectUrl)}`;
+    }
+    const targetUrl = pdfProxiedUrl || pdfDirectUrl;
+    return `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(targetUrl)}#zoom=page-width`;
+  }, [pdfDirectUrl, pdfProxiedUrl, pdfFallbackToGview]);
 
   // Safety auto-dismiss PDF loading spinner so streaming PDFs stay immediately visible
   useEffect(() => {
@@ -362,14 +611,16 @@ export const WatchScreen: React.FC = () => {
         target.url || target.links?.url || target.servers?.[0]?.url || target.id || '';
       if (targetKey) {
         markLectureWatched(courseId, targetKey);
-        recordCourseMemory({
-          courseId,
-          courseName: courseTitle,
-          lectureTitle: target.label,
-          tabId: tabId || 'videos',
-          url: targetKey,
-          timestamp: Date.now(),
-        });
+        if (!isPdfLecture(target)) {
+          recordCourseMemory({
+            courseId,
+            courseName: courseTitle,
+            lectureTitle: target.label,
+            tabId: tabId || 'videos',
+            url: targetKey,
+            timestamp: Date.now(),
+          });
+        }
       }
     },
     [playlist, courseId, courseTitle, tabId, markLectureWatched, recordCourseMemory]
@@ -406,6 +657,7 @@ export const WatchScreen: React.FC = () => {
     <iframe
       id="stutosed-player-frame"
       src="${safeSrc}"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
       allowfullscreen
       webkitallowfullscreen
@@ -446,6 +698,16 @@ export const WatchScreen: React.FC = () => {
   const handleWebViewMessage = async (event: WebViewMessageEvent) => {
     try {
       const payload = JSON.parse(event.nativeEvent.data || '{}');
+      if (payload?.type === 'pdfBlank') {
+        if (pdfFallbackToGview) {
+          setPdfLoadError(true);
+        }
+        return;
+      }
+      if (payload?.type === 'pdfScroll' && typeof payload.show === 'boolean') {
+        setPdfHeaderShown(payload.show);
+        return;
+      }
       if (payload?.type === 'fullscreen') {
         if (payload.active) {
           await ScreenOrientation.lockAsync(
@@ -475,12 +737,41 @@ export const WatchScreen: React.FC = () => {
       return true;
     }
 
+    if (
+      reqUrl !== 'about:blank' &&
+      !reqUrl.startsWith('data:') &&
+      !reqUrl.startsWith('blob:')
+    ) {
+      if (!reqUrl.startsWith('http://') && !reqUrl.startsWith('https://')) {
+        return false;
+      }
+      if (request.isTopFrame !== false) {
+        try {
+          const reqHost = new URL(reqUrl).hostname;
+          const allowedHosts = ['byse', 'vidara', 'vjobaio', 'abyss', 'hydrax', 'short.icu', 'stutosed', 'youtube', 'youtu.be'];
+          const initialHost = mediaConfig.resolvedUrl ? new URL(mediaConfig.resolvedUrl).hostname.toLowerCase() : '';
+          if (
+            reqHost !== initialHost &&
+            !allowedHosts.some((h) => reqHost.includes(h))
+          ) {
+            return false;
+          }
+        } catch {}
+      }
+    }
+
     return true;
   };
 
   const playerBoxStyle = isExpandedPlayer
     ? { width, height, backgroundColor: '#000000' }
     : { width, height: (width * 9) / 16, backgroundColor: '#000000' };
+
+  useEffect(() => {
+    setPdfHeaderShown(true);
+    setPdfFallbackToGview(false);
+    lastPdfScrollYRef.current = 0;
+  }, [currentIdx, isExpandedPlayer, setPdfHeaderShown]);
 
   if (isPdfMode) {
     return (
@@ -490,7 +781,176 @@ export const WatchScreen: React.FC = () => {
       >
         <StatusBar hidden={false} />
 
-        {/* Dedicated PDF Reader Header */}
+        <View style={{ flex: 1, position: 'relative', overflow: 'hidden', backgroundColor: colors.bg }}>
+        {/* Full-Height PDF Reading Canvas: starts right below header via translateY (never resizes -> zero white flash) */}
+        <Animated.View
+          style={[
+            styles.pdfCanvas,
+            {
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: colors.bg,
+              transform: [
+                {
+                  translateY: pdfHeaderAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, pdfChromeHeight],
+                  }),
+                },
+              ],
+            },
+          ]}
+        >
+          {isPdfImageNote ? (
+            <ScrollView
+              contentContainerStyle={styles.pdfImageScroll}
+              maximumZoomScale={4}
+              minimumZoomScale={1}
+              centerContent
+              scrollEventThrottle={16}
+              onScroll={(e) => {
+                const y = e.nativeEvent.contentOffset.y;
+                if (y <= 16) {
+                  lastPdfScrollYRef.current = y;
+                  setPdfHeaderShown(true);
+                  return;
+                }
+                const diff = y - lastPdfScrollYRef.current;
+                if (diff > 14) {
+                  lastPdfScrollYRef.current = y;
+                  setPdfHeaderShown(false);
+                } else if (diff < -14) {
+                  lastPdfScrollYRef.current = y;
+                  setPdfHeaderShown(true);
+                }
+              }}
+            >
+              <Image
+                source={{ uri: pdfProxiedUrl || pdfDirectUrl }}
+                style={{ width, height: Math.max(height * 0.78, 420) }}
+                resizeMode="contain"
+                onLoadEnd={() => setLoading(false)}
+              />
+            </ScrollView>
+          ) : (
+            <>
+              <WebView
+                key={`pdf-${webViewKey}-${selectedServerIdx}`}
+                source={{ uri: activePdfViewerUrl }}
+                style={[styles.pdfWebView, { backgroundColor: colors.bg }]}
+                javaScriptEnabled
+                domStorageEnabled
+                mixedContentMode="compatibility"
+                scalesPageToFit
+                setBuiltInZoomControls
+                setDisplayZoomControls={false}
+                setSupportMultipleWindows={false}
+                injectedJavaScript={PDF_SCROLL_BRIDGE_JS}
+                injectedJavaScriptForMainFrameOnly={false}
+                onMessage={handleWebViewMessage}
+                onLoadEnd={() => setLoading(false)}
+                onError={() => {
+                  if (!pdfFallbackToGview) {
+                    setPdfFallbackToGview(true);
+                    setLoading(true);
+                    setWebViewKey((k) => k + 1);
+                    return;
+                  }
+                  setLoading(false);
+                  setPdfLoadError(true);
+                }}
+              />
+
+              {loading && (
+                <View style={[styles.pdfLoadingOverlay, { backgroundColor: colors.bg }]}>
+                  <ActivityIndicator size="large" color={colors.accent} />
+                  <Text style={[styles.pdfLoadingTitle, { color: colors.text }]}>
+                    Opening PDF Document...
+                  </Text>
+                </View>
+              )}
+
+              {pdfLoadError && !loading && (
+                <View
+                  style={[
+                    styles.pdfErrorBanner,
+                    { backgroundColor: colors.bgCard, borderColor: colors.border },
+                  ]}
+                >
+                  <Text style={[styles.pdfErrorText, { color: colors.text }]}>
+                    PDF preview load nahi ho paaya. Reload try karein.
+                  </Text>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                    <TouchableOpacity
+                      style={[styles.pdfFallbackBtn, { backgroundColor: colors.accent }]}
+                      onPress={() => {
+                        setPdfLoadError(false);
+                        setLoading(true);
+                        setWebViewKey((k) => k + 1);
+                      }}
+                    >
+                      <Text style={styles.pdfFallbackBtnText}>Reload PDF</Text>
+                    </TouchableOpacity>
+                    {Boolean(lecture.downloadUrl || pdfDirectUrl) && (
+                      <TouchableOpacity
+                        style={[styles.pdfFallbackBtn, { backgroundColor: '#1f2937' }]}
+                        onPress={() => {
+                          const dl = lecture.downloadUrl || pdfDirectUrl;
+                          if (dl) Linking.openURL(dl).catch(() => {});
+                        }}
+                      >
+                        <Text style={styles.pdfFallbackBtnText}>Download PDF</Text>
+                      </TouchableOpacity>
+                    )}
+                    {Boolean(lecture.fileStoreUrl) && (
+                      <TouchableOpacity
+                        style={[styles.pdfFallbackBtn, { backgroundColor: '#0088cc' }]}
+                        onPress={() => {
+                          if (lecture.fileStoreUrl) Linking.openURL(lecture.fileStoreUrl).catch(() => {});
+                        }}
+                      >
+                        <Text style={styles.pdfFallbackBtnText}>Get File on Filetosed</Text>
+                      </TouchableOpacity>
+                    )}
+                  </View>
+                </View>
+              )}
+            </>
+          )}
+        </Animated.View>
+
+        {/* Collapsible PDF Reader Header + Toolbar (GPU translateY, zero overlap with 1st page) */}
+        <Animated.View
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            zIndex: 20,
+            transform: [
+              {
+                translateY: pdfHeaderAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-pdfChromeHeight, 0],
+                }),
+              },
+            ],
+            opacity: pdfHeaderAnim,
+          }}
+          pointerEvents={pdfChromeVisible ? 'auto' : 'none'}
+        >
+          <View
+            onLayout={(e) => {
+              const h = Math.ceil(e.nativeEvent.layout.height);
+              if (h > 40 && Math.abs(h - pdfChromeHeight) > 2) {
+                setPdfChromeHeight(h);
+              }
+            }}
+          >
+            {/* Dedicated PDF Reader Header */}
         <View
           style={[
             styles.topBar,
@@ -589,6 +1049,32 @@ export const WatchScreen: React.FC = () => {
                 );
               })}
 
+            <TouchableOpacity
+              style={[
+                styles.pdfEngineChip,
+                {
+                  backgroundColor: isExpandedPlayer ? `${colors.accent}20` : colors.bgCard,
+                  borderColor: isExpandedPlayer ? colors.accent : colors.border,
+                },
+              ]}
+              onPress={toggleManualFullscreen}
+              activeOpacity={0.8}
+            >
+              {isExpandedPlayer ? (
+                <Minimize2 size={12} color={colors.accent} />
+              ) : (
+                <Maximize2 size={12} color={colors.textMuted} />
+              )}
+              <Text
+                style={[
+                  styles.pdfEngineText,
+                  { color: isExpandedPlayer ? colors.accent : colors.text },
+                ]}
+              >
+                {isExpandedPlayer ? 'Portrait' : 'Landscape'}
+              </Text>
+            </TouchableOpacity>
+
             {Boolean(lecture.downloadUrl || pdfDirectUrl || pdfProxiedUrl) && (
               <TouchableOpacity
                 style={[
@@ -651,99 +1137,8 @@ export const WatchScreen: React.FC = () => {
             )}
           </ScrollView>
         </View>
-
-        {/* Full-Height PDF Reading Canvas */}
-        <View style={[styles.pdfCanvas, { backgroundColor: colors.bg }]}>
-          {isPdfImageNote ? (
-            <ScrollView
-              contentContainerStyle={styles.pdfImageScroll}
-              maximumZoomScale={4}
-              minimumZoomScale={1}
-              centerContent
-            >
-              <Image
-                source={{ uri: pdfProxiedUrl || pdfDirectUrl }}
-                style={{ width: width - 16, height: Math.max(height * 0.78, 420) }}
-                resizeMode="contain"
-                onLoadEnd={() => setLoading(false)}
-              />
-            </ScrollView>
-          ) : (
-            <>
-              <WebView
-                key={`pdf-${webViewKey}-${selectedServerIdx}`}
-                source={{ uri: activePdfViewerUrl }}
-                style={styles.pdfWebView}
-                javaScriptEnabled
-                domStorageEnabled
-                mixedContentMode="compatibility"
-                scalesPageToFit
-                builtInZoomControls
-                displayZoomControls={false}
-                setSupportMultipleWindows={false}
-                onLoadEnd={() => setLoading(false)}
-                onError={() => {
-                  setLoading(false);
-                  setPdfLoadError(true);
-                }}
-              />
-
-              {loading && (
-                <View style={[styles.pdfLoadingOverlay, { backgroundColor: colors.bg }]}>
-                  <ActivityIndicator size="large" color={colors.accent} />
-                  <Text style={[styles.pdfLoadingTitle, { color: colors.text }]}>
-                    Opening PDF Document...
-                  </Text>
-                </View>
-              )}
-
-              {pdfLoadError && !loading && (
-                <View
-                  style={[
-                    styles.pdfErrorBanner,
-                    { backgroundColor: colors.bgCard, borderColor: colors.border },
-                  ]}
-                >
-                  <Text style={[styles.pdfErrorText, { color: colors.text }]}>
-                    PDF preview load nahi ho paaya. Reload try karein.
-                  </Text>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                    <TouchableOpacity
-                      style={[styles.pdfFallbackBtn, { backgroundColor: colors.accent }]}
-                      onPress={() => {
-                        setPdfLoadError(false);
-                        setLoading(true);
-                        setWebViewKey((k) => k + 1);
-                      }}
-                    >
-                      <Text style={styles.pdfFallbackBtnText}>Reload PDF</Text>
-                    </TouchableOpacity>
-                    {Boolean(lecture.downloadUrl || pdfDirectUrl) && (
-                      <TouchableOpacity
-                        style={[styles.pdfFallbackBtn, { backgroundColor: '#1f2937' }]}
-                        onPress={() => {
-                          const dl = lecture.downloadUrl || pdfDirectUrl;
-                          if (dl) Linking.openURL(dl).catch(() => {});
-                        }}
-                      >
-                        <Text style={styles.pdfFallbackBtnText}>Download PDF</Text>
-                      </TouchableOpacity>
-                    )}
-                    {Boolean(lecture.fileStoreUrl) && (
-                      <TouchableOpacity
-                        style={[styles.pdfFallbackBtn, { backgroundColor: '#0088cc' }]}
-                        onPress={() => {
-                          if (lecture.fileStoreUrl) Linking.openURL(lecture.fileStoreUrl).catch(() => {});
-                        }}
-                      >
-                        <Text style={styles.pdfFallbackBtnText}>Get File on Filetosed</Text>
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                </View>
-              )}
-            </>
-          )}
+          </View>
+        </Animated.View>
         </View>
       </SafeAreaView>
     );
@@ -832,7 +1227,10 @@ export const WatchScreen: React.FC = () => {
               mixedContentMode="always"
               mediaPlaybackRequiresUserAction={false}
               originWhitelist={['*']}
+              injectedJavaScriptBeforeContentLoaded={AD_BLOCK_BEFORE_LOAD_JS}
+              injectedJavaScriptBeforeContentLoadedForMainFrameOnly={false}
               injectedJavaScript={FULLSCREEN_BRIDGE_JS}
+              injectedJavaScriptForMainFrameOnly={false}
               onMessage={handleWebViewMessage}
               onLoadEnd={() => setLoading(false)}
               onHttpError={({ nativeEvent }) => {
@@ -845,6 +1243,7 @@ export const WatchScreen: React.FC = () => {
               onShouldStartLoadWithRequest={handleShouldStartLoad}
               allowsInlineMediaPlayback
               setSupportMultipleWindows={false}
+              javaScriptCanOpenWindowsAutomatically={false}
             />
 
             {isManualFullscreen && (
@@ -893,7 +1292,6 @@ export const WatchScreen: React.FC = () => {
           style={styles.detailsContainer}
           contentContainerStyle={{ paddingBottom: spacing.xxl, gap: 14 }}
           showsVerticalScrollIndicator={false}
-          refreshControl={refreshControl}
         >
           {/* Info & Action Buttons Card (Matching Web Mobile Player) */}
           <View
@@ -939,49 +1337,6 @@ export const WatchScreen: React.FC = () => {
             </View>
 
             <Text style={[styles.cardLectureLabel, { color: colors.text }]}>{lecture.label}</Text>
-
-              {/* Speed Controls for WebView Player without overlaying player */}
-              {(mediaConfig.mode === 'webview' || nativeFallbackToWebView) && (
-                <View style={styles.serverRow}>
-                  {[1, 1.25, 1.5, 2].map((spd) => {
-                    const active = webViewSpeed === spd;
-                    return (
-                      <TouchableOpacity
-                        key={`spd-${spd}`}
-                        style={[
-                          styles.serverPill,
-                          {
-                            backgroundColor: active ? `${colors.accent}20` : colors.bgCardSubtle,
-                            borderColor: active ? colors.accent : colors.border,
-                          },
-                        ]}
-                        onPress={() => {
-                          setWebViewSpeed(spd);
-                          webViewRef.current?.injectJavaScript(`
-                            (function(){
-                              try {
-                                document.querySelectorAll('video').forEach(function(v){ v.playbackRate = ${spd}; });
-                                if (typeof jwplayer === 'function' && jwplayer().setPlaybackRate) { jwplayer().setPlaybackRate(${spd}); }
-                              } catch(e) {}
-                            })();
-                            true;
-                          `);
-                        }}
-                        activeOpacity={0.8}
-                      >
-                        <Text
-                          style={[
-                            styles.serverPillText,
-                            { color: active ? colors.accent : colors.textMuted },
-                          ]}
-                        >
-                          {spd}x
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
-              )}
 
             {/* Server Switcher (Backup Server 1 / Server 2 only on Watch Screen) */}
             {servers.length > 1 && (
@@ -1496,7 +1851,7 @@ const styles = StyleSheet.create({
   },
   pdfWebView: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#000000',
   },
   pdfImageScroll: {
     flexGrow: 1,

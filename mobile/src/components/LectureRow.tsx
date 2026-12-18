@@ -92,9 +92,8 @@ export const LectureRow: React.FC<LectureRowProps> = ({
         { backgroundColor: slideTheme.bg, borderColor: 'rgba(255,255,255,0.16)' },
       ]}
     >
-      {/* Always render crisp non-black lecture slide underneath so loading/error never shows black */}
-      <View style={[styles.slideCanvas, isGridMode && { padding: 13 }]}>
-        <View style={[styles.slideTopAccent, { backgroundColor: slideTheme.accent, height: isGridMode ? 3.5 : 3 }]} />
+      {/* Clean icon-only fallback underneath so loading/error never shows black */}
+      <View style={[styles.slideCanvas, { alignItems: 'center', justifyContent: 'center' }]}>
         <View
           style={[
             styles.slideGlowOrb,
@@ -103,43 +102,23 @@ export const LectureRow: React.FC<LectureRowProps> = ({
           ]}
         />
         <View
-          style={[
-            styles.slideGlowOrbSecondary,
-            isGridMode && { width: 64, height: 64, borderRadius: 32, left: -18, top: 18 },
-            { backgroundColor: slideTheme.glow },
-          ]}
-        />
-
-        <View style={styles.slideHeaderRow}>
-          <View
-            style={[
-              styles.slideIndexChip,
-              isGridMode && { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 5 },
-              { backgroundColor: slideTheme.pillBg },
-            ]}
-          >
-            <Text style={[styles.slideEyebrow, isGridMode && { fontSize: 10 }, { color: slideTheme.accent }]}>
-              {isPdf ? `PDF ${indexLabel}` : `LEC ${indexLabel}`}
-            </Text>
-          </View>
-          <View style={[styles.slidePlayMini, isGridMode && { width: 32, height: 32, borderRadius: 16 }]}>
-            {isPdf ? (
-              <FileText size={isGridMode ? 14 : 9} color="#ffffff" />
-            ) : (
-              <Play size={isGridMode ? 13 : 9} color="#ffffff" fill="#ffffff" style={{ marginLeft: 1 }} />
-            )}
-          </View>
-        </View>
-
-        <Text
-          style={[
-            styles.slideTitleText,
-            isGridMode && { fontSize: 14.5, lineHeight: 20, paddingRight: 38 },
-          ]}
-          numberOfLines={2}
+          style={{
+            width: isGridMode ? 40 : 28,
+            height: isGridMode ? 40 : 28,
+            borderRadius: isGridMode ? 20 : 14,
+            backgroundColor: 'rgba(255, 255, 255, 0.16)',
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.3)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          {slideHeadline}
-        </Text>
+          {isPdf ? (
+            <FileText size={isGridMode ? 17 : 12} color="#ffffff" />
+          ) : (
+            <Play size={isGridMode ? 16 : 11} color="#ffffff" fill="#ffffff" style={{ marginLeft: 1 }} />
+          )}
+        </View>
       </View>
 
       {/* Remote thumbnail overlays only once successfully decoded */}
@@ -155,28 +134,6 @@ export const LectureRow: React.FC<LectureRowProps> = ({
           onError={() => setImgFailed(true)}
         />
       )}
-
-      {shouldLoadImage && imgLoaded && (
-        <View style={styles.remotePlayOrb}>
-          <Play size={11} color="#ffffff" fill="#ffffff" style={{ marginLeft: 1 }} />
-        </View>
-      )}
-
-      {/* Bottom-right Format / Watched Micro Chip */}
-      <View
-        style={[
-          styles.thumbTagPill,
-          {
-            backgroundColor: isPdf
-              ? 'rgba(217, 119, 6, 0.92)'
-              : isWatched
-              ? 'rgba(22, 163, 74, 0.9)'
-              : 'rgba(0, 0, 0, 0.62)',
-          },
-        ]}
-      >
-        <Text style={styles.thumbTagText}>{isPdf ? 'PDF' : isWatched ? 'DONE' : 'HD'}</Text>
-      </View>
     </View>
   );
 

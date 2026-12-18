@@ -82,7 +82,9 @@ jobs:
         run: |
           mkdir -p build_output
           SRC_APK=""
-          if [ -f mobile/android/app/build/outputs/apk/release/app-release.apk ]; then
+          if [ -f mobile/android/app/build/outputs/apk/release/stutosed.apk ]; then
+            SRC_APK="mobile/android/app/build/outputs/apk/release/stutosed.apk"
+          elif [ -f mobile/android/app/build/outputs/apk/release/app-release.apk ]; then
             SRC_APK="mobile/android/app/build/outputs/apk/release/app-release.apk"
           elif [ -f mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk ]; then
             SRC_APK="mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk"
@@ -93,7 +95,7 @@ jobs:
             exit 1
           fi
 
-          OUT_APK="build_output/stutosed-release.apk"
+          OUT_APK="build_output/stutosed.apk"
           cp "$SRC_APK" "$OUT_APK"
 
           APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -n 1)"

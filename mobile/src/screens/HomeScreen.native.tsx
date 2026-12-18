@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
-  RefreshControl,
   AppState,
   Animated,
 } from 'react-native';
@@ -17,6 +16,8 @@ import { RootStackParamList, Course, LectureItem } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
+import { StutosedLogo } from '../components/StutosedLogo';
 import { FadeInView } from '../components/FadeInView';
 import {
   INITIAL_COURSES,
@@ -118,7 +119,6 @@ export const HomeScreen: React.FC = () => {
     refreshSessionAndSync,
   } = useAuth();
 
-  const [refreshing, setRefreshing] = useState(false);
   const [hydrating, setHydrating] = useState(true);
   const [studyMinutesToday, setStudyMinutesToday] = useState(0);
   const [dailyMinutesMap, setDailyMinutesMap] = useState<Record<string, number>>({});
@@ -187,19 +187,6 @@ export const HomeScreen: React.FC = () => {
   useEffect(() => {
     loadDashboardData();
   }, [loadDashboardData]);
-
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
-    try {
-      await Promise.all([
-        syncRemoteCoursesCatalog().catch(() => {}),
-        refreshSessionAndSync(),
-        loadDashboardData(),
-      ]);
-    } finally {
-      setRefreshing(false);
-    }
-  }, [refreshSessionAndSync, loadDashboardData]);
 
   const userName = user?.full_name || user?.email?.split('@')[0] || 'Student';
   const firstName = userName.split(' ')[0];
@@ -298,19 +285,12 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 100 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={colors.accent}
-            colors={[colors.accent]}
-          />
-        }
       >
         {/* 1. COMPACT GREETING ROW (Full width, clean one-line feel) */}
         <FadeInView delay={0}>
@@ -319,15 +299,18 @@ export const HomeScreen: React.FC = () => {
               style={[
                 styles.greetingAvatar,
                 {
-                  backgroundColor: user?.avatar_url ? 'transparent' : colors.accent,
-                  borderColor: colors.border,
+                  backgroundColor: !user || user?.avatar_url ? 'transparent' : colors.accent,
+                  borderColor: !user ? 'transparent' : colors.border,
+                  borderWidth: !user ? 0 : 1,
                 },
               ]}
             >
               {user?.avatar_url ? (
                 <Image source={{ uri: user.avatar_url }} style={styles.greetingAvatarImg} />
-              ) : (
+              ) : user ? (
                 <Text style={styles.greetingAvatarText}>{initials}</Text>
+              ) : (
+                <StutosedLogo size={32} color={colors.accent} />
               )}
             </View>
             <Text style={[styles.greetingText, { color: colors.text }]}>

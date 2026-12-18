@@ -17,7 +17,6 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, Course, LectureItem } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
-import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { Header } from '../components/Header';
 import { loadCourseDetails } from '../data/coursesData';
 import { LectureRow } from '../components/LectureRow';
@@ -130,13 +129,6 @@ export const GateScreen: React.FC = () => {
     return all.filter((item) => item.label.toLowerCase().includes(q));
   }, [course, searchQuery]);
 
-  const reloadGateCourse = useCallback(async () => {
-    const loaded = await loadCourseDetails('gate-ece-made-easy-signal-system');
-    if (loaded) setCourse(loaded);
-  }, []);
-
-  const { refreshControl } = usePullToRefresh(reloadGateCourse);
-
   const onHeaderBackPress = () => {
     const handled = handleBackStep();
     if (!handled) {
@@ -157,7 +149,6 @@ export const GateScreen: React.FC = () => {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        refreshControl={refreshControl}
       >
         <Animated.View
           style={{
@@ -359,14 +350,20 @@ export const GateScreen: React.FC = () => {
                         }
                         onPress={() => {
                           markLectureWatched('gate-ece-made-easy-signal-system', watchKey);
-                          recordCourseMemory({
-                            courseId: 'gate-ece-made-easy-signal-system',
-                            courseName: course?.name,
-                            lectureTitle: item.label,
-                            tabId: 'all',
-                            url: watchKey,
-                            timestamp: Date.now(),
-                          });
+                          if (
+                            item.type !== 'pdf' &&
+                            item.category !== 'pdfs' &&
+                            !(item.url || '').toLowerCase().endsWith('.pdf')
+                          ) {
+                            recordCourseMemory({
+                              courseId: 'gate-ece-made-easy-signal-system',
+                              courseName: course?.name,
+                              lectureTitle: item.label,
+                              tabId: 'all',
+                              url: watchKey,
+                              timestamp: Date.now(),
+                            });
+                          }
                           navigation.navigate('Watch', {
                             lecture: item,
                             courseId: 'gate-ece-made-easy-signal-system',
@@ -392,7 +389,7 @@ const styles = StyleSheet.create({
   },
   container: {
     padding: spacing.base,
-    paddingBottom: spacing.xxl,
+    paddingBottom: 120,
   },
   breadcrumbRow: {
     flexDirection: 'row',

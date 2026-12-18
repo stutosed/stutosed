@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Home, BookOpen, Moon, Sun, User, HelpCircle, GraduationCap, Landmark, LogIn, BookmarkCheck, Atom, Cpu } from 'lucide-react';
+import Link from 'next/link';
+import { Home, BookOpen, Moon, Sun, User, HelpCircle, GraduationCap, Landmark, LogIn, BookmarkCheck, Atom, Cpu, Smartphone } from 'lucide-react';
 import { UserProfile } from '@/types';
 import { getInitials, getAvatarGradient } from '@/components/ProfileMenu';
 import { COURSE_CATEGORIES } from '@/config/categories';
@@ -167,6 +168,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <HelpCircle width={18} height={18} strokeWidth={2} />
             <span>Help &amp; Community</span>
           </button>
+
+          <Link
+            href="/get-app"
+            onClick={() => {
+              if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+                onClose();
+              }
+            }}
+            className="nav-link"
+          >
+            <Smartphone width={18} height={18} strokeWidth={2} style={{ color: 'var(--accent)' }} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+              <span>Get App</span>
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  padding: '1px 6px',
+                  borderRadius: 'var(--r-pill)',
+                  background: 'rgba(204, 120, 92, 0.14)',
+                  color: 'var(--accent)',
+                }}
+              >
+                APK
+              </span>
+            </div>
+          </Link>
         </nav>
 
         {/* Bottom toolbar with light/dark theme switch & Account */}
