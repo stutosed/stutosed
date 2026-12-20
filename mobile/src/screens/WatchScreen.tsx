@@ -236,36 +236,53 @@ const PDF_SCROLL_BRIDGE_JS = `
   window.__stutosedPdfScrollHooked = true;
   var lastY = 0;
   var lastSent = null;
+  var lastToggleAt = 0;
   var touchStartY = 0;
   var sawScrollEvent = false;
+  var activeScroller = null;
 
   function send(show) {
     if (lastSent === show) return;
+    var now = Date.now();
+    if (lastSent !== null && now - lastToggleAt < 280) return;
     lastSent = show;
+    lastToggleAt = now;
     if (window.ReactNativeWebView) {
       window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'pdfScroll', show: show }));
     }
   }
 
   function handleScroll(e) {
-    sawScrollEvent = true;
     var target = e && e.target;
-    var y = 0;
-    if (target && typeof target.scrollTop === 'number') {
-      y = target.scrollTop;
-    } else {
-      y = window.scrollY || document.documentElement.scrollTop || 0;
+    var isDoc = !target || target === document || target === document.documentElement || target === document.body;
+    var el = isDoc ? (document.scrollingElement || document.documentElement) : target;
+    if (!el || typeof el.scrollTop !== 'number') return;
+
+    var maxScroll = (el.scrollHeight || 0) - (el.clientHeight || 0);
+    if (maxScroll < 40) return;
+
+    if (!activeScroller || activeScroller !== el) {
+      var prevMax = activeScroller ? ((activeScroller.scrollHeight || 0) - (activeScroller.clientHeight || 0)) : 0;
+      if (maxScroll >= prevMax) {
+        activeScroller = el;
+        lastY = el.scrollTop;
+      } else {
+        return;
+      }
     }
-    if (y <= 16) {
+
+    sawScrollEvent = true;
+    var y = el.scrollTop;
+    if (y <= 12) {
       lastY = y;
       send(true);
       return;
     }
     var diff = y - lastY;
-    if (diff > 14) {
+    if (diff > 36) {
       lastY = y;
       send(false);
-    } else if (diff < -14) {
+    } else if (diff < -36) {
       lastY = y;
       send(true);
     }
@@ -312,8 +329,30 @@ const PDF_SCROLL_BRIDGE_JS = `
     } catch (e) {}
   }
 
-  // Detect Google Docs Viewer intermittent blank white screen (HTTP 200 with empty body)
+  // Fit-to-width CSS + intermittent blank-screen detection for Google Docs Viewer
   if (location.hostname.indexOf('docs.google.com') !== -1) {
+    try {
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'viewport';
+        document.head && document.head.appendChild(meta);
+      }
+      meta.content = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes';
+
+      var fitStyle = document.getElementById('stutosed-pdf-fit-style');
+      if (!fitStyle) {
+        fitStyle = document.createElement('style');
+        fitStyle.id = 'stutosed-pdf-fit-style';
+        fitStyle.textContent = [
+          'html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; }',
+          '.ndfHFb-c4YZDc-cYSp0e-s2gQvd, .ndfHFb-c4YZDc-cYSp0e-DARUcf, .ndfHFb-c4YZDc-cYSp0e-DARUcf-RJLb9c { width: 100% !important; max-width: 100% !important; left: 0 !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }',
+          '.ndfHFb-c4YZDc-C7uZwb-LgbsSe, .ndfHFb-c4YZDc-C7uZwb-LgbsSe img, .ndfHFb-c4YZDc-cYSp0e-DARUcf-RJLb9c img { width: 100% !important; max-width: 100% !important; height: auto !important; }'
+        ].join('\\n');
+        (document.head || document.documentElement).appendChild(fitStyle);
+      }
+    } catch (e) {}
+
     setTimeout(function() {
       try {
         var textLen = (document.body && document.body.innerText ? document.body.innerText.trim().length : 0);
@@ -414,7 +453,7 @@ export const WatchScreen: React.FC = () => {
   const [nativeFallbackToWebView, setNativeFallbackToWebView] = useState(false);
   const [embedFallbackToInlineHtml, setEmbedFallbackToInlineHtml] = useState(false);
   const [pdfLoadError, setPdfLoadError] = useState(false);
-  const [pdfFallbackToGview, setPdfFallbackToGview] = useState(false);
+  const [pdfRetryCount, setPdfRetryCount] = useState(0);
   const [pdfChromeVisible, setPdfChromeVisible] = useState(true);
   const [pdfChromeHeight, setPdfChromeHeight] = useState(106);
   const pdfHeaderAnim = useRef(new Animated.Value(1)).current;
@@ -584,12 +623,8 @@ export const WatchScreen: React.FC = () => {
 
   const activePdfViewerUrl = useMemo(() => {
     if (!pdfDirectUrl) return '';
-    if (pdfFallbackToGview) {
-      return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfDirectUrl)}`;
-    }
-    const targetUrl = pdfProxiedUrl || pdfDirectUrl;
-    return `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(targetUrl)}#zoom=page-width`;
-  }, [pdfDirectUrl, pdfProxiedUrl, pdfFallbackToGview]);
+    return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfDirectUrl)}`;
+  }, [pdfDirectUrl]);
 
   // Safety auto-dismiss PDF loading spinner so streaming PDFs stay immediately visible
   useEffect(() => {
@@ -699,7 +734,12 @@ export const WatchScreen: React.FC = () => {
     try {
       const payload = JSON.parse(event.nativeEvent.data || '{}');
       if (payload?.type === 'pdfBlank') {
-        if (pdfFallbackToGview) {
+        if (pdfRetryCount < 2) {
+          setPdfRetryCount((c) => c + 1);
+          setLoading(true);
+          setWebViewKey((k) => k + 1);
+        } else {
+          setLoading(false);
           setPdfLoadError(true);
         }
         return;
@@ -769,7 +809,8 @@ export const WatchScreen: React.FC = () => {
 
   useEffect(() => {
     setPdfHeaderShown(true);
-    setPdfFallbackToGview(false);
+    setPdfRetryCount(0);
+    setPdfLoadError(false);
     lastPdfScrollYRef.current = 0;
   }, [currentIdx, isExpandedPlayer, setPdfHeaderShown]);
 
@@ -829,7 +870,7 @@ export const WatchScreen: React.FC = () => {
               }}
             >
               <Image
-                source={{ uri: pdfProxiedUrl || pdfDirectUrl }}
+                source={{ uri: pdfDirectUrl || pdfProxiedUrl }}
                 style={{ width, height: Math.max(height * 0.78, 420) }}
                 resizeMode="contain"
                 onLoadEnd={() => setLoading(false)}
@@ -853,12 +894,6 @@ export const WatchScreen: React.FC = () => {
                 onMessage={handleWebViewMessage}
                 onLoadEnd={() => setLoading(false)}
                 onError={() => {
-                  if (!pdfFallbackToGview) {
-                    setPdfFallbackToGview(true);
-                    setLoading(true);
-                    setWebViewKey((k) => k + 1);
-                    return;
-                  }
                   setLoading(false);
                   setPdfLoadError(true);
                 }}
