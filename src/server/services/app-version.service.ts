@@ -1,4 +1,22 @@
 import 'server-only';
+import popupConfigJson from '@/data/app-popup-config.json';
+
+export interface AppPopupConfig {
+  enabled: boolean;
+  title: string;
+  badge: string;
+  notesTitle: string;
+  notes: string[];
+  primaryButtonText: string;
+  secondaryButtonText: string;
+  showVersionLine: boolean;
+  showLogoWatermark: boolean;
+  showTopLogo: boolean;
+  showReleaseNotesLink: boolean;
+  accentColor: string;
+  forceUpdate: boolean;
+  downloadUrlOverride: string;
+}
 
 export interface AppVersionInfo {
   latestVersion: string;
@@ -7,6 +25,7 @@ export interface AppVersionInfo {
   releasePageUrl: string;
   releaseNotes: string;
   publishedAt: string | null;
+  popup: AppPopupConfig;
 }
 
 const GITHUB_LATEST_RELEASE_API =
@@ -18,6 +37,66 @@ const CACHE_TTL_MS = 3 * 60 * 1000;
 
 function normalizeVersion(raw: string): string {
   return (raw || '').trim().replace(/^v/i, '');
+}
+
+function cleanReleaseNotes(raw: string): string {
+  const cleaned = (raw || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line.length > 0 &&
+        !/^\*{0,2}Full Changelog\*{0,2}:/i.test(line) &&
+        !/^https?:\/\/github\.com\/.*\/compare\//i.test(line)
+    )
+    .join('\n')
+    .trim();
+  return cleaned;
+}
+
+function resolvePopupConfig(fallbackNotes: string): AppPopupConfig {
+  const raw = popupConfigJson as Partial<AppPopupConfig>;
+  const envTitle = (process.env.MOBILE_POPUP_TITLE || '').trim();
+  const envNotes = (process.env.MOBILE_RELEASE_NOTES || '').trim();
+  const envForce = (process.env.MOBILE_FORCE_UPDATE || '').trim().toLowerCase() === 'true';
+
+  const notesFromJson = Array.isArray(raw.notes)
+    ? raw.notes.map((s) => String(s || '').trim()).filter(Boolean)
+    : [];
+
+  const envNotesList = envNotes
+    ? envNotes
+        .split(/\r?\n|\\n|\|/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  const cleanedFallback = cleanReleaseNotes(fallbackNotes);
+  const resolvedNotes =
+    envNotesList.length > 0
+      ? envNotesList
+      : notesFromJson.length > 0
+      ? notesFromJson
+      : cleanedFallback
+      ? cleanedFallback.split(/\r?\n/).slice(0, 6)
+      : ['Performance improvements and bug fixes.'];
+
+  return {
+    enabled: raw.enabled !== false,
+    title: envTitle || raw.title || 'New stutosed is available',
+    badge: typeof raw.badge === 'string' ? raw.badge.trim() : '',
+    notesTitle: raw.notesTitle || "What's New:",
+    notes: resolvedNotes,
+    primaryButtonText: raw.primaryButtonText || 'Update Now',
+    secondaryButtonText: raw.secondaryButtonText || 'Remind me later',
+    showVersionLine: Boolean(raw.showVersionLine),
+    showLogoWatermark: raw.showLogoWatermark !== false,
+    showTopLogo: raw.showTopLogo !== false,
+    showReleaseNotesLink: raw.showReleaseNotesLink !== false,
+    accentColor: raw.accentColor || '#cc785c',
+    forceUpdate: envForce || Boolean(raw.forceUpdate),
+    downloadUrlOverride: (raw.downloadUrlOverride || '').trim(),
+  };
 }
 
 export async function getLatestMobileAppVersion(): Promise<AppVersionInfo> {
@@ -34,8 +113,7 @@ export async function getLatestMobileAppVersion(): Promise<AppVersionInfo> {
   let latestVersion = envLatest || '1.0.1';
   let downloadUrl = envApkUrl || DEFAULT_RELEASES_URL;
   let releasePageUrl = DEFAULT_RELEASES_URL;
-  let releaseNotes =
-    envNotes || 'New features, performance improvements, and bug fixes are ready to install.';
+  let releaseNotes = envNotes || '';
   let publishedAt: string | null = null;
 
   try {
@@ -70,7 +148,7 @@ export async function getLatestMobileAppVersion(): Promise<AppVersionInfo> {
         downloadUrl = gh.html_url;
       }
       if (gh.body && gh.body.trim() && !envNotes) {
-        releaseNotes = gh.body.trim().slice(0, 600);
+        releaseNotes = cleanReleaseNotes(gh.body.trim().slice(0, 600));
       }
       if (gh.published_at) {
         publishedAt = gh.published_at;
@@ -80,13 +158,22 @@ export async function getLatestMobileAppVersion(): Promise<AppVersionInfo> {
     // Keep safe defaults / env overrides if GitHub API is momentarily unreachable
   }
 
+  const popup = resolvePopupConfig(releaseNotes);
+  const finalDownloadUrl = envApkUrl || popup.downloadUrlOverride || downloadUrl;
+  const finalNotesText =
+    envNotes ||
+    (popup.notes.length > 0
+      ? popup.notes.map((line) => (line.startsWith('•') ? line : `• ${line}`)).join('\n')
+      : cleanReleaseNotes(releaseNotes) || 'Performance improvements and bug fixes.');
+
   const info: AppVersionInfo = {
     latestVersion,
     minVersion: envMin || '1.0.0',
-    downloadUrl,
+    downloadUrl: finalDownloadUrl,
     releasePageUrl,
-    releaseNotes,
+    releaseNotes: finalNotesText,
     publishedAt,
+    popup,
   };
 
   if (!envLatest) {

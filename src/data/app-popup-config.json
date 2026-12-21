@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "title": "New stutosed is available",
+  "badge": "",
+  "notesTitle": "What's New:",
+  "notes": [
+    "PDF view is fixed"
+  ],
+  "primaryButtonText": "Update Now",
+  "secondaryButtonText": "Remind me later",
+  "showVersionLine": false,
+  "showLogoWatermark": true,
+  "showTopLogo": true,
+  "showReleaseNotesLink": true,
+  "accentColor": "#cc785c",
+  "forceUpdate": false,
+  "downloadUrlOverride": ""
+}

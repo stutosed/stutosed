@@ -17,12 +17,30 @@ import { BrandSpike } from './BrandSpike';
 import { StutosedLogo } from './StutosedLogo';
 import { radii, spacing } from '../theme/spacing';
 
+interface AppPopupConfig {
+  enabled?: boolean;
+  title?: string;
+  badge?: string;
+  notesTitle?: string;
+  notes?: string[];
+  primaryButtonText?: string;
+  secondaryButtonText?: string;
+  showVersionLine?: boolean;
+  showLogoWatermark?: boolean;
+  showTopLogo?: boolean;
+  showReleaseNotesLink?: boolean;
+  accentColor?: string;
+  forceUpdate?: boolean;
+  downloadUrlOverride?: string;
+}
+
 interface AppVersionPayload {
   latestVersion: string;
   minVersion: string;
   downloadUrl: string;
   releasePageUrl?: string;
   releaseNotes?: string;
+  popup?: AppPopupConfig;
 }
 
 function compareSemver(a: string, b: string): number {
@@ -62,14 +80,17 @@ export const AppUpdateModal: React.FC = () => {
         const payload = (json?.data || json) as AppVersionPayload;
         if (!payload?.latestVersion) return;
 
+        const popup = payload.popup || {};
+        if (popup.enabled === false) return;
+
         const hasNewer = compareSemver(payload.latestVersion, installedVersion) > 0;
         const belowMin =
           Boolean(payload.minVersion) &&
           compareSemver(installedVersion, payload.minVersion) < 0;
 
-        if (hasNewer || belowMin) {
+        if (hasNewer || belowMin || popup.forceUpdate) {
           setUpdateInfo(payload);
-          setIsForced(belowMin);
+          setIsForced(belowMin || Boolean(popup.forceUpdate));
           setVisible(true);
         }
       })
@@ -107,6 +128,24 @@ export const AppUpdateModal: React.FC = () => {
   if (!visible || !updateInfo) return null;
 
   const installedVersion = Constants.expoConfig?.version || '1.0.1';
+  const popup = updateInfo.popup || {};
+  const accent = popup.accentColor || colors.accent;
+  const titleText = popup.title || 'New stutosed is available';
+  const badgeText = (popup.badge || '').trim();
+  const notesTitle = popup.notesTitle || "What's New:";
+  const notesLines =
+    Array.isArray(popup.notes) && popup.notes.length > 0
+      ? popup.notes.filter(Boolean)
+      : (updateInfo.releaseNotes || '')
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+  const primaryBtnText = popup.primaryButtonText || 'Update Now';
+  const secondaryBtnText = popup.secondaryButtonText || 'Remind me later';
+  const showVersionLine = Boolean(popup.showVersionLine);
+  const showLogoWatermark = popup.showLogoWatermark !== false;
+  const showTopLogo = popup.showTopLogo !== false;
+  const showReleaseNotesLink = popup.showReleaseNotesLink !== false;
 
   return (
     <Modal
@@ -128,38 +167,38 @@ export const AppUpdateModal: React.FC = () => {
             },
           ]}
         >
-          {/* Subtle Stutosed S logo watermark in background */}
-          <View
-            pointerEvents="none"
-            style={{
-              position: 'absolute',
-              right: -28,
-              bottom: -24,
-              opacity: 0.06,
-            }}
-          >
-            <StutosedLogo size={190} color={colors.accent} />
-          </View>
+          {/* Subtle Stutosed S logo watermark in background (server-controlled) */}
+          {showLogoWatermark && (
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                right: -28,
+                bottom: -24,
+                opacity: 0.06,
+              }}
+            >
+              <StutosedLogo size={190} color={accent} />
+            </View>
+          )}
 
           <View style={styles.body}>
             {!isForced && (
               <TouchableOpacity
-                style={[
-                  {
-                    position: 'absolute',
-                    top: 16,
-                    right: 16,
-                    width: 34,
-                    height: 34,
-                    borderRadius: 17,
-                    backgroundColor: colors.bgCardSubtle,
-                    borderWidth: 1,
-                    borderColor: colors.borderSubtle,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    zIndex: 4,
-                  },
-                ]}
+                style={{
+                  position: 'absolute',
+                  top: 16,
+                  right: 16,
+                  width: 34,
+                  height: 34,
+                  borderRadius: 17,
+                  backgroundColor: colors.bgCardSubtle,
+                  borderWidth: 1,
+                  borderColor: colors.borderSubtle,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  zIndex: 4,
+                }}
                 onPress={() => setVisible(false)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
@@ -167,10 +206,20 @@ export const AppUpdateModal: React.FC = () => {
               </TouchableOpacity>
             )}
 
-            {/* Centered transparent Stutosed S Logo */}
-            <View style={{ alignItems: 'center', marginTop: 10, marginBottom: 16 }}>
-              <StutosedLogo size={58} color={colors.accent} />
-            </View>
+            {/* Centered transparent Stutosed S Logo (server-controlled) */}
+            {showTopLogo && (
+              <View style={{ alignItems: 'center', marginTop: 10, marginBottom: 12 }}>
+                <StutosedLogo size={58} color={accent} />
+              </View>
+            )}
+
+            {Boolean(badgeText) && (
+              <View style={{ alignItems: 'center', marginBottom: 4 }}>
+                <View style={styles.badge}>
+                  <Text style={[styles.badgeText, { color: accent }]}>{badgeText}</Text>
+                </View>
+              </View>
+            )}
 
             <Text
               style={[
@@ -180,62 +229,84 @@ export const AppUpdateModal: React.FC = () => {
                   textAlign: 'center',
                   fontSize: 21,
                   fontWeight: '800',
-                  marginBottom: 18,
+                  marginBottom: showVersionLine ? 2 : 16,
                 },
               ]}
             >
-              New stutosed is available
+              {titleText}
             </Text>
 
-            <View
-              style={[
-                styles.notesBox,
-                {
-                  backgroundColor: 'rgba(204, 120, 92, 0.08)',
-                  borderColor: 'rgba(204, 120, 92, 0.22)',
-                  borderRadius: 16,
-                  padding: 16,
-                  marginBottom: 18,
-                },
-              ]}
-            >
+            {showVersionLine && (
               <Text
-                style={{
-                  fontSize: 13.5,
-                  fontWeight: '700',
-                  color: colors.text,
-                  marginBottom: 8,
-                }}
+                style={[
+                  styles.sub,
+                  { color: colors.textMuted, textAlign: 'center', marginBottom: 14 },
+                ]}
               >
-                What&apos;s New:
+                Installed: v{installedVersion} → Latest: v{updateInfo.latestVersion}
               </Text>
-              <Text style={[styles.notesText, { color: colors.textMuted, fontSize: 14, lineHeight: 21 }]}>
-                • PDF view is fixed
-              </Text>
-              {Boolean(updateInfo.releasePageUrl) && (
-                <TouchableOpacity
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 10 }}
-                  onPress={() => Linking.openURL(updateInfo.releasePageUrl!).catch(() => {})}
-                  activeOpacity={0.75}
+            )}
+
+            {notesLines.length > 0 && (
+              <View
+                style={[
+                  styles.notesBox,
+                  {
+                    backgroundColor: 'rgba(204, 120, 92, 0.08)',
+                    borderColor: 'rgba(204, 120, 92, 0.22)',
+                    borderRadius: 16,
+                    padding: 16,
+                    marginBottom: 18,
+                  },
+                ]}
+              >
+                <Text
+                  style={{
+                    fontSize: 13.5,
+                    fontWeight: '700',
+                    color: colors.text,
+                    marginBottom: 8,
+                  }}
                 >
-                  <Text style={{ fontSize: 12.5, fontWeight: '600', color: colors.accent }}>
-                    View full release notes
+                  {notesTitle}
+                </Text>
+                {notesLines.map((line, i) => (
+                  <Text
+                    key={`${i}-${line.slice(0, 16)}`}
+                    style={[
+                      styles.notesText,
+                      { color: colors.textMuted, fontSize: 14, lineHeight: 21 },
+                    ]}
+                  >
+                    {line.startsWith('•') || line.startsWith('-') ? line : `• ${line}`}
                   </Text>
-                  <ExternalLink size={12} color={colors.accent} />
-                </TouchableOpacity>
-              )}
-            </View>
+                ))}
+                {showReleaseNotesLink && Boolean(updateInfo.releasePageUrl) && (
+                  <TouchableOpacity
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 10 }}
+                    onPress={() => Linking.openURL(updateInfo.releasePageUrl!).catch(() => {})}
+                    activeOpacity={0.75}
+                  >
+                    <Text style={{ fontSize: 12.5, fontWeight: '600', color: accent }}>
+                      View full release notes
+                    </Text>
+                    <ExternalLink size={12} color={accent} />
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
 
             <TouchableOpacity
-              style={[styles.primaryBtn, { backgroundColor: colors.accent, borderRadius: 14, height: 48 }]}
+              style={[styles.primaryBtn, { backgroundColor: accent, borderRadius: 14, height: 48 }]}
               activeOpacity={0.85}
               onPress={() => {
-                const target = updateInfo.downloadUrl || updateInfo.releasePageUrl;
+                const target =
+                  popup.downloadUrlOverride || updateInfo.downloadUrl || updateInfo.releasePageUrl;
                 if (target) Linking.openURL(target).catch(() => {});
               }}
             >
               <Download size={17} color="#ffffff" />
-              <Text style={styles.primaryBtnText}>Update Now</Text>
+              <Text style={styles.primaryBtnText}>{primaryBtnText}</Text>
             </TouchableOpacity>
 
             {!isForced && (
@@ -244,7 +315,9 @@ export const AppUpdateModal: React.FC = () => {
                 onPress={() => setVisible(false)}
                 activeOpacity={0.75}
               >
-                <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>Remind me later</Text>
+                <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>
+                  {secondaryBtnText}
+                </Text>
               </TouchableOpacity>
             )}
           </View>
