@@ -1,0 +1,2330 @@
+{
+  "id": "perfection-12-0",
+  "name": "Perfection 12.0 (2026)",
+  "subname": "Complete English Grammar & Reading Comprehension for Bank Exams · Nimisha Bansal Ma'am",
+  "teacher": "Nimisha Bansal Ma'am",
+  "subject": "Banking",
+  "category": "gov-exams",
+  "thumb": "/thumbnails/perfection-12-0.jpg",
+  "desc": "Perfection 12.0 (2026) Complete English Batch by Nimisha Bansal Ma'am. 49 sequenced lectures covering Parts of Speech, Voice, Narration, Tenses, Prepositions, Articles & Reading.",
+  "isFolderMode": true,
+  "tabs": [
+    {
+      "id": "tab_01_orientation_reading",
+      "label": "01. Orientation & Core Reading",
+      "subname": "8 items (4 Videos & 4 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3913",
+          "label": "Introductory Session",
+          "url": "https://bysejikuar.com/e/kigbmezm8l1b",
+          "type": "external",
+          "category": "videos",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/kigbmezm8l1b",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/DAuuiyUD57vZi",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/kigbmezm8l1b_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3914",
+          "label": "Introductory Session PDF",
+          "url": "https://files.catbox.moe/tuqr7z.pdf",
+          "downloadUrl": "https://files.catbox.moe/tuqr7z.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/tuqr7z.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3914_-_Introductory_Session.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3916",
+          "label": "Basic Concepts of Sentence Rearrangement & Parajumbles",
+          "url": "https://bysejikuar.com/e/nqsc8z0sdk36",
+          "type": "external",
+          "category": "videos",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/nqsc8z0sdk36",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/aSUbpyzHAgyxF",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/nqsc8z0sdk36_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3917",
+          "label": "Basic Concepts of Sentence RearrangementParajumbles PDF",
+          "url": "https://files.catbox.moe/nz6ggv.pdf",
+          "downloadUrl": "https://files.catbox.moe/nz6ggv.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/nz6ggv.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3917_-_Basic_Concepts_of_Sentence_RearrangementParajumbles.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3919",
+          "label": "How to do skimming",
+          "url": "https://bysejikuar.com/e/rm08aco3sud4",
+          "type": "external",
+          "category": "videos",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/rm08aco3sud4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/CyHL8GIUfNZ6Z",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/rm08aco3sud4_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3920",
+          "label": "How to do skimming PDF",
+          "url": "https://files.catbox.moe/p2951t.pdf",
+          "downloadUrl": "https://files.catbox.moe/p2951t.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/p2951t.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3920_-_How_to_do_skimming.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3922",
+          "label": "Starters Connectors",
+          "url": "https://bysejikuar.com/e/a8vhs2x5f4jq",
+          "type": "external",
+          "category": "videos",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/a8vhs2x5f4jq",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/mYVqoPewraPkM",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/a8vhs2x5f4jq_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3923",
+          "label": "Starters Connectors PDF",
+          "url": "https://files.catbox.moe/pabn2y.pdf",
+          "downloadUrl": "https://files.catbox.moe/pabn2y.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "01. Orientation & Core Reading",
+          "folderName": "01. Orientation & Core Reading",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/pabn2y.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3923_-_Starters___Connectors.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_02_parts_of_speech",
+      "label": "02. Parts of Speech & Sentence Formation",
+      "subname": "10 items (5 Videos & 5 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3925",
+          "label": "How to identify Parts of Speech Class 01",
+          "url": "https://bysejikuar.com/e/y3bx5xwnboay",
+          "type": "external",
+          "category": "videos",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/y3bx5xwnboay",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/cphXo2Ii5ihPF",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/y3bx5xwnboay_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3927",
+          "label": "How to identify Parts of Speech Class 01 PDF",
+          "url": "https://files.catbox.moe/cuinjc.pdf",
+          "downloadUrl": "https://files.catbox.moe/cuinjc.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/cuinjc.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3927_-_How_to_identify_Parts_of_Speech_Class_01.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3929",
+          "label": "How to identify Parts of Speech Class 02",
+          "url": "https://bysejikuar.com/e/b04xypulexn6",
+          "type": "external",
+          "category": "videos",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/b04xypulexn6",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/bmC0jX1kMNYR2",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/b04xypulexn6_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3930",
+          "label": "How to identify Parts of Speech Class 02 PDF",
+          "url": "https://files.catbox.moe/c3jv7h.pdf",
+          "downloadUrl": "https://files.catbox.moe/c3jv7h.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/c3jv7h.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3930_-_How_to_identify_Parts_of_Speech_Class_02.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3932",
+          "label": "Basic Concepts of Grammar Sentence Formation Class 03",
+          "url": "https://bysejikuar.com/e/h0izanxm6322",
+          "type": "external",
+          "category": "videos",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/h0izanxm6322",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/aBJl92eOqYy2k",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/h0izanxm6322_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3933",
+          "label": "Basic Concepts of Grammar Sentence Formation Class 03 PDF",
+          "url": "https://files.catbox.moe/3c82gn.pdf",
+          "downloadUrl": "https://files.catbox.moe/3c82gn.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/3c82gn.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3933_-_Basic_Concepts_of_Grammar___Sentence_Formation_Class_03.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3935",
+          "label": "Basic Concepts of Additional Information Class 04",
+          "url": "https://bysejikuar.com/e/926lrbexkmlw",
+          "type": "external",
+          "category": "videos",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/926lrbexkmlw",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/JtrMT05tclW0c",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/926lrbexkmlw_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3936",
+          "label": "Basic Concepts of Additional Information Class 04 PDF",
+          "url": "https://files.catbox.moe/vo7vpr.pdf",
+          "downloadUrl": "https://files.catbox.moe/vo7vpr.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/vo7vpr.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3936_-_Basic_Concepts_of_Additional_Information_Class_04.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3938",
+          "label": "Basic Concepts of Starters Class 05",
+          "url": "https://bysejikuar.com/e/znjvdz7fs3cd",
+          "type": "external",
+          "category": "videos",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/znjvdz7fs3cd",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Z40y0Tk3H3Xu6",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/znjvdz7fs3cd_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3939",
+          "label": "Basic Concepts of Starters Class 05 PDF",
+          "url": "https://files.catbox.moe/lcjecr.pdf",
+          "downloadUrl": "https://files.catbox.moe/lcjecr.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "02. Parts of Speech & Sentence Formation",
+          "folderName": "02. Parts of Speech & Sentence Formation",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/lcjecr.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3939_-_Basic_Concepts_of_Starters_Class_05.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_03_active_passive",
+      "label": "03. Active & Passive Voice",
+      "subname": "6 items (3 Videos & 3 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3941",
+          "label": "Active Passive Voice Class 06",
+          "url": "https://bysejikuar.com/e/rh6qbpkxvcxl",
+          "type": "external",
+          "category": "videos",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/rh6qbpkxvcxl",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/PlVtCPpOq5PFX",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/rh6qbpkxvcxl_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3942",
+          "label": "Active Passive Voice Class 06 PDF",
+          "url": "https://files.catbox.moe/prvb5b.pdf",
+          "downloadUrl": "https://files.catbox.moe/prvb5b.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/prvb5b.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3942_-_Active___Passive_Voice_Class_06.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3944",
+          "label": "Active and Passive Class 07",
+          "url": "https://bysejikuar.com/e/sapfvlp4ovhd",
+          "type": "external",
+          "category": "videos",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/sapfvlp4ovhd",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/sfsJbxU6WCGvi",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/sapfvlp4ovhd_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3945",
+          "label": "Active and Passive Class 07 PDF",
+          "url": "https://files.catbox.moe/ighrfc.pdf",
+          "downloadUrl": "https://files.catbox.moe/ighrfc.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/ighrfc.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3945_-_Active_and_Passive_Class_07.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3946",
+          "label": "Active Passive Voice Class 08",
+          "url": "https://bysejikuar.com/e/79jn0u3bzxq3",
+          "type": "external",
+          "category": "videos",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/79jn0u3bzxq3",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/8rEsiy8BXsnR6",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/79jn0u3bzxq3_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3947",
+          "label": "Active Passive Voice Class 08 PDF",
+          "url": "https://files.catbox.moe/wcaeum.pdf",
+          "downloadUrl": "https://files.catbox.moe/wcaeum.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "03. Active & Passive Voice",
+          "folderName": "03. Active & Passive Voice",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/wcaeum.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3947_-_Active___Passive_Voice_Class_08.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_04_narration",
+      "label": "04. Narration (Direct & Indirect Speech)",
+      "subname": "6 items (3 Videos & 3 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3949",
+          "label": "Narration (Direct and Indirect Speech) Class 09",
+          "url": "https://bysejikuar.com/e/ulj6l7tt8xfm",
+          "type": "external",
+          "category": "videos",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ulj6l7tt8xfm",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/FY7bjQsAEdMFd",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ulj6l7tt8xfm_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3950",
+          "label": "Narration Direct and Indirect Speech Class 09 PDF",
+          "url": "https://files.catbox.moe/vnbo81.pdf",
+          "downloadUrl": "https://files.catbox.moe/vnbo81.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/vnbo81.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3950_-_Narration_Direct_and_Indirect_Speech__Class_09.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3952",
+          "label": "Narration (Direct and Indirect Speech) Class 10",
+          "url": "https://bysejikuar.com/e/kutdxtkiltr4",
+          "type": "external",
+          "category": "videos",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/kutdxtkiltr4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/pdzVg2ROGDnTv",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/kutdxtkiltr4_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3953",
+          "label": "Narration Direct and Indirect Speech Class 10 PDF",
+          "url": "https://files.catbox.moe/sbire6.pdf",
+          "downloadUrl": "https://files.catbox.moe/sbire6.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/sbire6.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3953_-_Narration_Direct_and_Indirect_Speech__Class_10.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3955",
+          "label": "Previous Year Direct Indirect Questions Class 11",
+          "url": "https://bysejikuar.com/e/xr5rastqussu",
+          "type": "external",
+          "category": "videos",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/xr5rastqussu",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Vf241ExR2x5Q4",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/xr5rastqussu_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3956",
+          "label": "Previous Year Direct Indirect Questions Class 11 PDF",
+          "url": "https://files.catbox.moe/u90wf1.pdf",
+          "downloadUrl": "https://files.catbox.moe/u90wf1.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "04. Narration (Direct & Indirect Speech)",
+          "folderName": "04. Narration (Direct & Indirect Speech)",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/u90wf1.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3956_-_Previous_Year_Direct_Indirect_Questions_Class_11.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_05_conditional",
+      "label": "05. Conditional Sentences",
+      "subname": "2 items (1 Videos & 1 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3958",
+          "label": "Conditional Sentences Class 12",
+          "url": "https://bysejikuar.com/e/v7zlqp71jqvn",
+          "type": "external",
+          "category": "videos",
+          "subject": "05. Conditional Sentences",
+          "folderName": "05. Conditional Sentences",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/v7zlqp71jqvn",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/pzlc6WjA3Pikx",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/v7zlqp71jqvn_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3959",
+          "label": "Conditional Sentences Class 12 PDF",
+          "url": "https://files.catbox.moe/9pz7kv.pdf",
+          "downloadUrl": "https://files.catbox.moe/9pz7kv.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "05. Conditional Sentences",
+          "folderName": "05. Conditional Sentences",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/9pz7kv.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3959_-_Conditional_Sentences_Class_12.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_06_sva",
+      "label": "06. Subject Verb Agreement",
+      "subname": "6 items (3 Videos & 3 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3961",
+          "label": "Subject Verb Agreement Class 13",
+          "url": "https://bysejikuar.com/e/42pr02w066pq",
+          "type": "external",
+          "category": "videos",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/42pr02w066pq",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/q88GoEfq4I6hb",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/42pr02w066pq_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3962",
+          "label": "Subject Verb Agreement Class 13 PDF",
+          "url": "https://files.catbox.moe/w5ehz4.pdf",
+          "downloadUrl": "https://files.catbox.moe/w5ehz4.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/w5ehz4.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3962_-_Subject_Verb_Agreement_Class_13.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3964",
+          "label": "Subject Verb Agreement Class 14",
+          "url": "https://bysejikuar.com/e/76je47t21aoi",
+          "type": "external",
+          "category": "videos",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/76je47t21aoi",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Epl0SgTWyDISS",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/76je47t21aoi_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3965",
+          "label": "Subject Verb Agreement Class 14 PDF",
+          "url": "https://files.catbox.moe/7qtmiv.pdf",
+          "downloadUrl": "https://files.catbox.moe/7qtmiv.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/7qtmiv.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3965_-_Subject_Verb_Agreement_Class_Class_14.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3966",
+          "label": "Subject Verb Agreement Class 15",
+          "url": "https://bysejikuar.com/e/bvkcszg7nj46",
+          "type": "external",
+          "category": "videos",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/bvkcszg7nj46",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/IDj1dwUR6IkaZ",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/bvkcszg7nj46_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3967",
+          "label": "Subject Verb Agreement Class 15 PDF",
+          "url": "https://files.catbox.moe/qukabb.pdf",
+          "downloadUrl": "https://files.catbox.moe/qukabb.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "06. Subject Verb Agreement",
+          "folderName": "06. Subject Verb Agreement",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/qukabb.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3967_-_Subject_Verb_Agreement_Class_15.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_07_parallelism_qtag",
+      "label": "07. Parallelism & Question Tag",
+      "subname": "4 items (2 Videos & 2 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3969",
+          "label": "Parallelism Class 16",
+          "url": "https://bysejikuar.com/e/ymipsa2wq2xx",
+          "type": "external",
+          "category": "videos",
+          "subject": "07. Parallelism & Question Tag",
+          "folderName": "07. Parallelism & Question Tag",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ymipsa2wq2xx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/VE1Ar7hOtjA0g",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ymipsa2wq2xx_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3970",
+          "label": "Parallelism Class 16 PDF",
+          "url": "https://files.catbox.moe/j8wh1l.pdf",
+          "downloadUrl": "https://files.catbox.moe/j8wh1l.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "07. Parallelism & Question Tag",
+          "folderName": "07. Parallelism & Question Tag",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/j8wh1l.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3970_-_Parallelism_Class_16.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3972",
+          "label": "Question Tag Class 17",
+          "url": "https://bysejikuar.com/e/jajb26c3vkq8",
+          "type": "external",
+          "category": "videos",
+          "subject": "07. Parallelism & Question Tag",
+          "folderName": "07. Parallelism & Question Tag",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/jajb26c3vkq8",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ANyWTsNdYwx1t",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/jajb26c3vkq8_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3973",
+          "label": "Question Tag Class 17 PDF",
+          "url": "https://files.catbox.moe/92eo2j.pdf",
+          "downloadUrl": "https://files.catbox.moe/92eo2j.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "07. Parallelism & Question Tag",
+          "folderName": "07. Parallelism & Question Tag",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/92eo2j.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3973_-_Question_Tag_Class_17.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_08_nouns",
+      "label": "08. Nouns",
+      "subname": "8 items (4 Videos & 4 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3975",
+          "label": "Nouns Class 18",
+          "url": "https://bysejikuar.com/e/koiz6va4vssi",
+          "type": "external",
+          "category": "videos",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/koiz6va4vssi",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/9YvZCRXt8shY0",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/koiz6va4vssi_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3976",
+          "label": "Nouns Class 18 PDF",
+          "url": "https://files.catbox.moe/oh16rn.pdf",
+          "downloadUrl": "https://files.catbox.moe/oh16rn.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/oh16rn.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3976_-_Nouns_Class_18.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3978",
+          "label": "Nouns Class 19",
+          "url": "https://bysejikuar.com/e/7c366bjvh1iy",
+          "type": "external",
+          "category": "videos",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/7c366bjvh1iy",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/VrX6OHHeowax0",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/7c366bjvh1iy_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3979",
+          "label": "Nouns Class 19 PDF",
+          "url": "https://files.catbox.moe/7zddk9.pdf",
+          "downloadUrl": "https://files.catbox.moe/7zddk9.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/7zddk9.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3979_-_Nouns_Class_19.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3980",
+          "label": "Nouns Class 20",
+          "url": "https://bysejikuar.com/e/d3m4yuvs1vji",
+          "type": "external",
+          "category": "videos",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/d3m4yuvs1vji",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/aIcJX6U12KDq1",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/d3m4yuvs1vji_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3981",
+          "label": "Nouns Class 20 PDF",
+          "url": "https://files.catbox.moe/f553nt.pdf",
+          "downloadUrl": "https://files.catbox.moe/f553nt.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/f553nt.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3981_-_Nouns_Class_20.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3983",
+          "label": "Nouns Class 21",
+          "url": "https://bysejikuar.com/e/kd1m0xx599p6",
+          "type": "external",
+          "category": "videos",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/kd1m0xx599p6",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/BXikDNtKNER3O",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/kd1m0xx599p6_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3984",
+          "label": "Nouns Class 21 PDF",
+          "url": "https://files.catbox.moe/43zfk0.pdf",
+          "downloadUrl": "https://files.catbox.moe/43zfk0.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "08. Nouns",
+          "folderName": "08. Nouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/43zfk0.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3984_-_Nouns_Class_21.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_09_pronouns",
+      "label": "09. Pronouns",
+      "subname": "8 items (4 Videos & 4 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3986",
+          "label": "Pronouns Class 22",
+          "url": "https://bysejikuar.com/e/rg99sx08l461",
+          "type": "external",
+          "category": "videos",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/rg99sx08l461",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/1UFxbz2ehS2OU",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/rg99sx08l461_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3987",
+          "label": "Pronouns Class 22 PDF",
+          "url": "https://files.catbox.moe/i01dn1.pdf",
+          "downloadUrl": "https://files.catbox.moe/i01dn1.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/i01dn1.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3987_-_Pronouns_Class_22.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3988",
+          "label": "Pronouns Class 23",
+          "url": "https://bysejikuar.com/e/6c1hdghx39z4",
+          "type": "external",
+          "category": "videos",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6c1hdghx39z4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/oPphj1nt8Hd3L",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6c1hdghx39z4_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3989",
+          "label": "Pronouns Class 23 PDF",
+          "url": "https://files.catbox.moe/iclkn9.pdf",
+          "downloadUrl": "https://files.catbox.moe/iclkn9.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/iclkn9.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3989_-_Pronouns_Class_23.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3991",
+          "label": "Pronoun Class 24",
+          "url": "https://bysejikuar.com/e/4pon6w7q1jrl",
+          "type": "external",
+          "category": "videos",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/4pon6w7q1jrl",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/ET2OiMmCNEBVw",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/4pon6w7q1jrl_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3992",
+          "label": "Pronoun Class 24 PDF",
+          "url": "https://files.catbox.moe/lzl52i.pdf",
+          "downloadUrl": "https://files.catbox.moe/lzl52i.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/lzl52i.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3992_-_Pronoun_Class_24.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3994",
+          "label": "Pronouns Class 25",
+          "url": "https://bysejikuar.com/e/fg3upaocarfd",
+          "type": "external",
+          "category": "videos",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/fg3upaocarfd",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/1vx7i7iDWWU09",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/fg3upaocarfd_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3995",
+          "label": "Pronouns Class 25 PDF",
+          "url": "https://files.catbox.moe/q624oi.pdf",
+          "downloadUrl": "https://files.catbox.moe/q624oi.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "09. Pronouns",
+          "folderName": "09. Pronouns",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/q624oi.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3995_-_Pronouns_Class_25.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_10_verbs",
+      "label": "10. Verbs",
+      "subname": "8 items (4 Videos & 4 PDFs)",
+      "items": [
+        {
+          "id": "perf12_3996",
+          "label": "Verbs Class 26",
+          "url": "https://bysejikuar.com/e/v3sq7ugtzf82",
+          "type": "external",
+          "category": "videos",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/v3sq7ugtzf82",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/8c5iagKRQpMkD",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/v3sq7ugtzf82_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3997",
+          "label": "Verbs Class 26 PDF",
+          "url": "https://files.catbox.moe/mm5jxw.pdf",
+          "downloadUrl": "https://files.catbox.moe/mm5jxw.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/mm5jxw.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3997_-_Verbs_Class_26.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_3998",
+          "label": "Verbs Class 27",
+          "url": "https://bysejikuar.com/e/yv53z02tnb2f",
+          "type": "external",
+          "category": "videos",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/yv53z02tnb2f",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Ysc7bvzYoNHJ8",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/yv53z02tnb2f_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_3999",
+          "label": "Verbs Class 27 PDF",
+          "url": "https://files.catbox.moe/3l5y17.pdf",
+          "downloadUrl": "https://files.catbox.moe/3l5y17.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/3l5y17.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/3999_-_Verbs_Class_27.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4001",
+          "label": "Verbs Class 28",
+          "url": "https://bysejikuar.com/e/73vcuw3ft6o2",
+          "type": "external",
+          "category": "videos",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/73vcuw3ft6o2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/cCzk8sYeoeSQ5",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/73vcuw3ft6o2_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4002",
+          "label": "Verbs Class 28 PDF",
+          "url": "https://files.catbox.moe/yszbll.pdf",
+          "downloadUrl": "https://files.catbox.moe/yszbll.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/yszbll.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4002_-_Verbs_Class_28.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4004",
+          "label": "Verb Class 29",
+          "url": "https://bysejikuar.com/e/17ln8exlws69",
+          "type": "external",
+          "category": "videos",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/17ln8exlws69",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7mhJEeyjOcM1B",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/17ln8exlws69_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4005",
+          "label": "Verb Class 29 PDF",
+          "url": "https://files.catbox.moe/g3dww4.pdf",
+          "downloadUrl": "https://files.catbox.moe/g3dww4.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "10. Verbs",
+          "folderName": "10. Verbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/g3dww4.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4005_-_Verb_Class_29.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_11_tenses",
+      "label": "11. Tenses",
+      "subname": "6 items (3 Videos & 3 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4007",
+          "label": "Tenses Class 30",
+          "url": "https://bysejikuar.com/e/9gqw7wu41pm2",
+          "type": "external",
+          "category": "videos",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/9gqw7wu41pm2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/9CNELHKjXShJP",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/9gqw7wu41pm2_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4008",
+          "label": "Tenses Class 30 PDF",
+          "url": "https://files.catbox.moe/hrk82t.pdf",
+          "downloadUrl": "https://files.catbox.moe/hrk82t.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/hrk82t.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4008_-_Tenses_Class_30.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4009",
+          "label": "Tenses Class 31",
+          "url": "https://bysejikuar.com/e/tyrzbnt7r7vk",
+          "type": "external",
+          "category": "videos",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/tyrzbnt7r7vk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/EWaLwCvz7tfVl",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/tyrzbnt7r7vk_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4010",
+          "label": "Tenses Class 31 PDF",
+          "url": "https://files.catbox.moe/5hk2xa.pdf",
+          "downloadUrl": "https://files.catbox.moe/5hk2xa.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/5hk2xa.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4010_-_Tenses_Class_31.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4012",
+          "label": "Tenses Class 32",
+          "url": "https://bysejikuar.com/e/dubih1mej17m",
+          "type": "external",
+          "category": "videos",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/dubih1mej17m",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/SWreBVcmo6WKY",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/dubih1mej17m_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4013",
+          "label": "Tenses Class 32 PDF",
+          "url": "https://files.catbox.moe/no1ove.pdf",
+          "downloadUrl": "https://files.catbox.moe/no1ove.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "11. Tenses",
+          "folderName": "11. Tenses",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/no1ove.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4013_-_Tenses_Class_32.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_12_adjectives",
+      "label": "12. Adjectives",
+      "subname": "6 items (3 Videos & 3 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4015",
+          "label": "Adjectives Class 33",
+          "url": "https://bysejikuar.com/e/hhgnq8e5q6vo",
+          "type": "external",
+          "category": "videos",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/hhgnq8e5q6vo",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/xd64jkYHf7TlN",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/hhgnq8e5q6vo_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4016",
+          "label": "Adjectives Class 33 PDF",
+          "url": "https://files.catbox.moe/m24di3.pdf",
+          "downloadUrl": "https://files.catbox.moe/m24di3.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/m24di3.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4016_-_Adjectives_Class_33.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4018",
+          "label": "Adjectives Class 34",
+          "url": "https://bysejikuar.com/e/cc2d14iv7riw",
+          "type": "external",
+          "category": "videos",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/cc2d14iv7riw",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/pS1qMg5sVtu6G",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/cc2d14iv7riw_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4019",
+          "label": "Adjectives Class 34 PDF",
+          "url": "https://files.catbox.moe/3mmdq4.pdf",
+          "downloadUrl": "https://files.catbox.moe/3mmdq4.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/3mmdq4.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4019_-_Adjectives_Class_34.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4021",
+          "label": "Adjectives Class 35",
+          "url": "https://bysejikuar.com/e/fwn98xk6hd1j",
+          "type": "external",
+          "category": "videos",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/fwn98xk6hd1j",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/1H1nHD6Aiqt4D",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/fwn98xk6hd1j_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4022",
+          "label": "Adjectives Class 35 PDF",
+          "url": "https://files.catbox.moe/eg9s80.pdf",
+          "downloadUrl": "https://files.catbox.moe/eg9s80.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "12. Adjectives",
+          "folderName": "12. Adjectives",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/eg9s80.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4022_-_Adjectives_Class_35.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_13_adverbs",
+      "label": "13. Adverbs",
+      "subname": "4 items (2 Videos & 2 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4024",
+          "label": "Adverbs Class 36",
+          "url": "https://bysejikuar.com/e/qpm6hgym2i59",
+          "type": "external",
+          "category": "videos",
+          "subject": "13. Adverbs",
+          "folderName": "13. Adverbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/qpm6hgym2i59",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/D531maPWwYIDf",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/qpm6hgym2i59_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4025",
+          "label": "Adverbs Class 36 PDF",
+          "url": "https://files.catbox.moe/94lrgv.pdf",
+          "downloadUrl": "https://files.catbox.moe/94lrgv.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "13. Adverbs",
+          "folderName": "13. Adverbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/94lrgv.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4025_-_Adverbs_Class_36.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4027",
+          "label": "Adverbs Class 37",
+          "url": "https://bysejikuar.com/e/20xtjaqbmhs5",
+          "type": "external",
+          "category": "videos",
+          "subject": "13. Adverbs",
+          "folderName": "13. Adverbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/20xtjaqbmhs5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/XBQSgYDF97hV4",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/20xtjaqbmhs5_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4028",
+          "label": "Adverbs Class 37 PDF",
+          "url": "https://files.catbox.moe/qccf29.pdf",
+          "downloadUrl": "https://files.catbox.moe/qccf29.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "13. Adverbs",
+          "folderName": "13. Adverbs",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/qccf29.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4028_-_Adverbs_Class_37.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_14_prepositions",
+      "label": "14. Prepositions",
+      "subname": "8 items (4 Videos & 4 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4030",
+          "label": "Prepositions Class 38",
+          "url": "https://bysejikuar.com/e/iuwlbuust20f",
+          "type": "external",
+          "category": "videos",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/iuwlbuust20f",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/GhgcUfBt459tN",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/iuwlbuust20f_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4031",
+          "label": "Prepositions Class 38 PDF",
+          "url": "https://files.catbox.moe/8vniwb.pdf",
+          "downloadUrl": "https://files.catbox.moe/8vniwb.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/8vniwb.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4031_-_Prepositions_Class_38.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4032",
+          "label": "Prepositions Class 39",
+          "url": "https://bysejikuar.com/e/sgby1be0n8zf",
+          "type": "external",
+          "category": "videos",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/sgby1be0n8zf",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/GiXXVln0kn4JG",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/sgby1be0n8zf_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4033",
+          "label": "Prepositions Class 39 PDF",
+          "url": "https://files.catbox.moe/dae5xa.pdf",
+          "downloadUrl": "https://files.catbox.moe/dae5xa.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/dae5xa.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4033_-_Prepositions_Class_39.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4034",
+          "label": "Preposition Class 40",
+          "url": "https://bysejikuar.com/e/1aqkg60ml384",
+          "type": "external",
+          "category": "videos",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/1aqkg60ml384",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/6cI9XM4BYUsds",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/1aqkg60ml384_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4035",
+          "label": "Preposition Class 40 PDF",
+          "url": "https://files.catbox.moe/vf7dq6.pdf",
+          "downloadUrl": "https://files.catbox.moe/vf7dq6.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/vf7dq6.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4035_-_Preposition_Class_40.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4037",
+          "label": "Preposition Class 41",
+          "url": "https://bysejikuar.com/e/sn37rptdkclk",
+          "type": "external",
+          "category": "videos",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/sn37rptdkclk",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/XDdhV6uXOvWHF",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/sn37rptdkclk_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4038",
+          "label": "Preposition Class 41 PDF",
+          "url": "https://files.catbox.moe/3mf6yf.pdf",
+          "downloadUrl": "https://files.catbox.moe/3mf6yf.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "14. Prepositions",
+          "folderName": "14. Prepositions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/3mf6yf.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4038_-_Preposition_Class_41.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_15_conjunctions",
+      "label": "15. Conjunctions",
+      "subname": "4 items (2 Videos & 2 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4040",
+          "label": "Conjunctions Class 42",
+          "url": "https://bysejikuar.com/e/fy6qmdb030a4",
+          "type": "external",
+          "category": "videos",
+          "subject": "15. Conjunctions",
+          "folderName": "15. Conjunctions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/fy6qmdb030a4",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7frlQiTD88WNx",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/fy6qmdb030a4_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4041",
+          "label": "Conjunctions Class 42 PDF",
+          "url": "https://files.catbox.moe/4oc0of.pdf",
+          "downloadUrl": "https://files.catbox.moe/4oc0of.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "15. Conjunctions",
+          "folderName": "15. Conjunctions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/4oc0of.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4041_-_Conjunctions_Class_42.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4043",
+          "label": "Conjunctions Class 43",
+          "url": "https://bysejikuar.com/e/2b2hp05ss6ow",
+          "type": "external",
+          "category": "videos",
+          "subject": "15. Conjunctions",
+          "folderName": "15. Conjunctions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/2b2hp05ss6ow",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/df7h3xmuCQIXY",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/2b2hp05ss6ow_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4044",
+          "label": "Conjunctions Class 43 PDF",
+          "url": "https://files.catbox.moe/r8z1ez.pdf",
+          "downloadUrl": "https://files.catbox.moe/r8z1ez.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "15. Conjunctions",
+          "folderName": "15. Conjunctions",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/r8z1ez.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4044_-_Conjunctions_Class_43.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_16_articles",
+      "label": "16. Articles",
+      "subname": "4 items (2 Videos & 2 PDFs)",
+      "items": [
+        {
+          "id": "perf12_4046",
+          "label": "Article Class 44",
+          "url": "https://bysejikuar.com/e/c9dv96niwomy",
+          "type": "external",
+          "category": "videos",
+          "subject": "16. Articles",
+          "folderName": "16. Articles",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/c9dv96niwomy",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/odwnmnYa2K1OR",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/c9dv96niwomy_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4047",
+          "label": "Article Class 44 PDF",
+          "url": "https://files.catbox.moe/aiwoeg.pdf",
+          "downloadUrl": "https://files.catbox.moe/aiwoeg.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "16. Articles",
+          "folderName": "16. Articles",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/aiwoeg.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4047_-_Article_Class_44.pdf",
+              "type": "pdf"
+            }
+          ]
+        },
+        {
+          "id": "perf12_4048",
+          "label": "Article Class 45",
+          "url": "https://bysejikuar.com/e/m1woqpr7bxrx",
+          "type": "external",
+          "category": "videos",
+          "subject": "16. Articles",
+          "folderName": "16. Articles",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/m1woqpr7bxrx",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/7EojbOSigTvdb",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/m1woqpr7bxrx_t.jpg"
+        },
+        {
+          "id": "perf12_pdf_4049",
+          "label": "Article Class 45 PDF",
+          "url": "https://files.catbox.moe/i2md12.pdf",
+          "downloadUrl": "https://files.catbox.moe/i2md12.pdf",
+          "type": "pdf",
+          "category": "pdfs",
+          "subject": "16. Articles",
+          "folderName": "16. Articles",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://files.catbox.moe/i2md12.pdf",
+              "type": "pdf"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://archive.org/download/stutosed-course-pdfs/perfection_12_0/4049_-_Article_Class_45.pdf",
+              "type": "pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

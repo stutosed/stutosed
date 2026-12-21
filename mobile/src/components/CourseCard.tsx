@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, ImageSourcePropType } from 'react-native';
 import { Course } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
@@ -12,11 +12,18 @@ interface CourseCardProps {
   onPress: () => void;
 }
 
+const COURSE_THUMBNAILS: Record<string, ImageSourcePropType> = {
+  'banking-quant-hero': require('../../assets/thumbnails/banking-quant-hero.jpg'),
+  'maths-hero-2026': require('../../assets/thumbnails/maths-hero-2026.jpg'),
+  'perfection-12-0': require('../../assets/thumbnails/perfection-12-0.jpg'),
+};
+
 export const CourseCard: React.FC<CourseCardProps> = ({ course, onPress }) => {
   const { colors, isDark } = useTheme();
   const { bookmarks, toggleCourseBookmark } = useAuth();
   const stats = countCourseStats(course);
   const isBookmarked = bookmarks.includes(course.id);
+  const thumbSource = COURSE_THUMBNAILS[course.id] || null;
 
   return (
     <TouchableOpacity
@@ -30,67 +37,108 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onPress }) => {
       onPress={onPress}
       activeOpacity={0.82}
     >
-      {/* Top Thumbnail Header Strip matching CourseGrid.tsx .course-card */}
-      <View
-        style={[
-          styles.topBanner,
-          {
-            backgroundColor: isDark
-              ? 'rgba(204, 120, 92, 0.12)'
-              : 'rgba(204, 120, 92, 0.09)',
-            borderBottomColor: colors.border,
-          },
-        ]}
-      >
+      {/* Top Thumbnail Header (Full 16:9 Image if available, else tinted strip) */}
+      {thumbSource ? (
+        <View style={[styles.thumbBanner, { borderBottomColor: colors.border }]}>
+          <Image source={thumbSource} style={styles.thumbImage} resizeMode="cover" />
+          <View style={styles.thumbOverlayRight}>
+            <View
+              style={[
+                styles.lecturesPill,
+                {
+                  backgroundColor: 'rgba(18, 17, 16, 0.78)',
+                  borderColor: 'rgba(255, 255, 255, 0.18)',
+                },
+              ]}
+            >
+              <Text style={[styles.lecturesPillText, { color: '#ffffff' }]}>
+                {stats.videos} Lectures
+              </Text>
+            </View>
+            <TouchableOpacity
+              onPress={(e) => {
+                e.stopPropagation?.();
+                toggleCourseBookmark(course.id);
+              }}
+              style={[
+                styles.bookmarkBtn,
+                {
+                  backgroundColor: 'rgba(18, 17, 16, 0.78)',
+                  borderColor: isBookmarked ? colors.accent : 'rgba(255, 255, 255, 0.22)',
+                },
+              ]}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Bookmark
+                size={13}
+                color={isBookmarked ? colors.accent : '#ffffff'}
+                fill={isBookmarked ? colors.accent : 'transparent'}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+      ) : (
         <View
           style={[
-            styles.iconTile,
+            styles.topBanner,
             {
-              backgroundColor: colors.bgCard,
-              borderColor: colors.border,
+              backgroundColor: isDark
+                ? 'rgba(204, 120, 92, 0.12)'
+                : 'rgba(204, 120, 92, 0.09)',
+              borderBottomColor: colors.border,
             },
           ]}
         >
-          <BookOpen size={18} color={colors.accent} />
-        </View>
-
-        <View style={styles.bannerRight}>
           <View
             style={[
-              styles.lecturesPill,
+              styles.iconTile,
               {
                 backgroundColor: colors.bgCard,
                 borderColor: colors.border,
               },
             ]}
           >
-            <Text style={[styles.lecturesPillText, { color: colors.text }]}>
-              {stats.videos} Lectures
-            </Text>
+            <BookOpen size={18} color={colors.accent} />
           </View>
 
-          <TouchableOpacity
-            onPress={(e) => {
-              e.stopPropagation?.();
-              toggleCourseBookmark(course.id);
-            }}
-            style={[
-              styles.bookmarkBtn,
-              {
-                backgroundColor: colors.bgCard,
-                borderColor: isBookmarked ? colors.accent : colors.border,
-              },
-            ]}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          >
-            <Bookmark
-              size={13}
-              color={isBookmarked ? colors.accent : colors.textDim}
-              fill={isBookmarked ? colors.accent : 'transparent'}
-            />
-          </TouchableOpacity>
+          <View style={styles.bannerRight}>
+            <View
+              style={[
+                styles.lecturesPill,
+                {
+                  backgroundColor: colors.bgCard,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
+              <Text style={[styles.lecturesPillText, { color: colors.text }]}>
+                {stats.videos} Lectures
+              </Text>
+            </View>
+
+            <TouchableOpacity
+              onPress={(e) => {
+                e.stopPropagation?.();
+                toggleCourseBookmark(course.id);
+              }}
+              style={[
+                styles.bookmarkBtn,
+                {
+                  backgroundColor: colors.bgCard,
+                  borderColor: isBookmarked ? colors.accent : colors.border,
+                },
+              ]}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Bookmark
+                size={13}
+                color={isBookmarked ? colors.accent : colors.textDim}
+                fill={isBookmarked ? colors.accent : 'transparent'}
+              />
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
+      )}
 
       {/* Course Body */}
       <View style={styles.body}>
@@ -136,6 +184,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  thumbBanner: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    borderBottomWidth: 1,
+    position: 'relative',
+    backgroundColor: '#121110',
+  },
+  thumbImage: {
+    width: '100%',
+    height: '100%',
+  },
+  thumbOverlayRight: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   iconTile: {
     width: 38,

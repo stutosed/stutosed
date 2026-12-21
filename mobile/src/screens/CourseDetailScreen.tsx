@@ -319,30 +319,35 @@ export const CourseDetailScreen: React.FC = () => {
   const handleOpenLecture = (item: LectureItem, index: number) => {
     const secId = activeSection?.id || 'videos';
     const key = getLectureKey(item, index, secId);
-    markLectureWatched(courseId, key);
-    if (!isPdfItem(item)) {
-      recordCourseMemory({
-        courseId,
-        courseName: course?.name || title,
-        lectureTitle: item.label,
-        tabId: secId,
-        url: key,
-        timestamp: Date.now(),
-      });
-    }
-    const sectionVideos = (activeSection?.items || []).filter((i) => !isPdfItem(i));
-    const vidIdx = !isPdfItem(item)
+    const isPdf = isPdfItem(item);
+    const sectionVideos = !isPdf ? (activeSection?.items || []).filter((i) => !isPdfItem(i)) : [];
+    const vidIdx = !isPdf
       ? Math.max(0, sectionVideos.findIndex((i) => i === item || (i.id && i.id === item.id)))
       : 0;
+
+    // Navigate FIRST without passing a giant playlist array (WatchScreen hydrates it in background)
     navigation.navigate('Watch', {
       lecture: item,
       courseId,
       courseTitle: course?.name || title,
       tabId: secId,
-      ...(!isPdfItem(item) && sectionVideos.length > 0
-        ? { playlist: sectionVideos, initialIndex: vidIdx }
-        : {}),
+      initialIndex: vidIdx,
     });
+
+    // Defer global AuthContext state updates so the push transition stays instant
+    setTimeout(() => {
+      markLectureWatched(courseId, key);
+      if (!isPdf) {
+        recordCourseMemory({
+          courseId,
+          courseName: course?.name || title,
+          lectureTitle: item.label,
+          tabId: secId,
+          url: key,
+          timestamp: Date.now(),
+        });
+      }
+    }, 150);
   };
 
   const openSection = (secId: string) => {
@@ -394,6 +399,7 @@ export const CourseDetailScreen: React.FC = () => {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.directoryList}
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
           ListHeaderComponent={
             <View style={styles.directoryHeaderWrap}>
               <View
@@ -612,6 +618,7 @@ export const CourseDetailScreen: React.FC = () => {
             data={bentoListItems}
             keyExtractor={(b) => b.key}
             contentContainerStyle={styles.lectureList}
+            keyboardShouldPersistTaps="handled"
             renderItem={({ item: entry }) => {
               const secId = activeSection?.id || 'videos';
 

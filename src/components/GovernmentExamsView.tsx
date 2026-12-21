@@ -60,7 +60,7 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
     accentGradient: 'linear-gradient(135deg, #cc785c 0%, #e86238 100%)',
-    featuredEducators: ['Aashish Arora Sir', 'Banking Quant Faculty'],
+    featuredEducators: ['Aashish Arora Sir', "Nimisha Bansal Ma'am"],
   },
   {
     id: 'maths',
@@ -1044,71 +1044,140 @@ const CourseCardItem: React.FC<CourseCardItemProps> = ({
       }}
     >
       {/* Course Banner Header */}
-      <div
-        style={{
-          width: '100%',
-          padding: '18px 20px 14px',
-          background: 'linear-gradient(135deg, rgba(204, 120, 92, 0.14) 0%, rgba(204, 120, 92, 0.03) 100%)',
-          borderBottom: '1px solid var(--border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '12px',
-        }}
-      >
+      {course.thumb && /\.(jpe?g|png|webp)(\?|$)/i.test(course.thumb) ? (
         <div
           style={{
-            width: '38px',
-            height: '38px',
-            borderRadius: 'var(--r-md)',
-            background: 'rgba(204, 120, 92, 0.15)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--accent)',
-            flexShrink: 0,
+            position: 'relative',
+            width: '100%',
+            aspectRatio: '16 / 9',
+            overflow: 'hidden',
+            borderBottom: '1px solid var(--border)',
+            background: '#121110',
           }}
         >
-          <BookOpen width={18} height={18} />
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          {/* Top-Right Tag */}
-          {isCombinedHighlight && (
-            <div
-              style={{
-                padding: '3px 8px',
-                borderRadius: 'var(--r-pill)',
-                background: 'rgba(15, 23, 42, 0.75)',
-                backdropFilter: 'blur(6px)',
-                color: '#ffffff',
-                fontSize: '10px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <Sparkles width={10} height={10} style={{ color: '#f59e0b' }} />
-              <span>All-In-One</span>
-            </div>
-          )}
-
-          <span
+          <img
+            src={course.thumb}
+            alt={course.name}
+            loading="lazy"
             style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              color: 'var(--accent)',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              padding: '3px 8px',
-              borderRadius: 'var(--r-pill)',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              top: '10px',
+              right: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
             }}
           >
-            {stats.videos} Lectures
-          </span>
+            {isCombinedHighlight && (
+              <div
+                style={{
+                  padding: '3px 8px',
+                  borderRadius: 'var(--r-pill)',
+                  background: 'rgba(15, 23, 42, 0.75)',
+                  backdropFilter: 'blur(6px)',
+                  color: '#ffffff',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <Sparkles width={10} height={10} style={{ color: '#f59e0b' }} />
+                <span>All-In-One</span>
+              </div>
+            )}
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                color: '#ffffff',
+                background: 'rgba(18, 17, 16, 0.78)',
+                border: '1px solid rgba(255, 255, 255, 0.18)',
+                padding: '3px 9px',
+                borderRadius: 'var(--r-pill)',
+                backdropFilter: 'blur(6px)',
+              }}
+            >
+              {stats.videos} Lectures
+            </span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div
+          style={{
+            width: '100%',
+            padding: '18px 20px 14px',
+            background: 'linear-gradient(135deg, rgba(204, 120, 92, 0.14) 0%, rgba(204, 120, 92, 0.03) 100%)',
+            borderBottom: '1px solid var(--border)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+          }}
+        >
+          <div
+            style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: 'var(--r-md)',
+              background: 'rgba(204, 120, 92, 0.15)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--accent)',
+              flexShrink: 0,
+            }}
+          >
+            <BookOpen width={18} height={18} />
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {/* Top-Right Tag */}
+            {isCombinedHighlight && (
+              <div
+                style={{
+                  padding: '3px 8px',
+                  borderRadius: 'var(--r-pill)',
+                  background: 'rgba(15, 23, 42, 0.75)',
+                  backdropFilter: 'blur(6px)',
+                  color: '#ffffff',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <Sparkles width={10} height={10} style={{ color: '#f59e0b' }} />
+                <span>All-In-One</span>
+              </div>
+            )}
+
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                color: 'var(--accent)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                padding: '3px 8px',
+                borderRadius: 'var(--r-pill)',
+              }}
+            >
+              {stats.videos} Lectures
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Course Body */}
       <div
@@ -1217,21 +1286,38 @@ const CourseListItem: React.FC<CourseListItemProps> = ({
       className="course-list-item-hover"
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-        <div
-          style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: 'var(--r-md)',
-            background: 'rgba(204, 120, 92, 0.12)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--accent)',
-            flexShrink: 0,
-          }}
-        >
-          <BookOpen width={18} height={18} />
-        </div>
+        {course.thumb && /\.(jpe?g|png|webp)(\?|$)/i.test(course.thumb) ? (
+          <img
+            src={course.thumb}
+            alt={course.name}
+            loading="lazy"
+            style={{
+              width: '72px',
+              height: '42px',
+              borderRadius: 'var(--r-md)',
+              objectFit: 'cover',
+              flexShrink: 0,
+              border: '1px solid var(--border)',
+              background: '#121110',
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: '40px',
+              height: '40px',
+              borderRadius: 'var(--r-md)',
+              background: 'rgba(204, 120, 92, 0.12)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--accent)',
+              flexShrink: 0,
+            }}
+          >
+            <BookOpen width={18} height={18} />
+          </div>
+        )}
 
         <div style={{ minWidth: 0 }}>
           <h4

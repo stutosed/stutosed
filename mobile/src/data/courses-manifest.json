@@ -18,19 +18,53 @@
   },
   {
     "id": "banking-quant-hero",
-    "name": "Banking Quantitative Aptitude (Quant)",
-    "subname": "The Maths Hero Complete Quant for SBI PO, IBPS PO, RRB & RBI",
+    "name": "Complete Quant Syllabus Recorded Batch",
+    "subname": "Target - Bank & Insurance Exams 2026-2027 · The Maths Hero 2025, Udaan Pre DI, Operation Mains, Level Up Mains Course",
     "teacher": "Aashish Arora Sir",
     "subject": "Banking",
     "thumb": "https://files.catbox.moe/97ydfl.jpg",
     "category": "gov-exams",
-    "desc": "Complete Banking Quantitative Aptitude curriculum by Aashish Arora Sir. 348 sequenced lectures streamed via Abyss player plus 695 PDFs, Filetosed Telegram bot links, and File Stream links.",
+    "desc": "Target - Bank & Insurance Exams 2026-2027. Includes The Maths Hero 2025, Udaan Pre DI, Operation Mains, and Level Up Mains Course by Aashish Arora Sir.",
     "isParmar": false,
     "isPratham": false,
     "isFolderMode": true,
     "stats": {
       "videos": 348,
       "resources": 695
+    }
+  },
+  {
+    "id": "maths-hero-2026",
+    "name": "The Maths Hero 2026",
+    "subname": "Foundation to High Level Quant for Bank & Insurance Exams · Aashish Arora Sir",
+    "teacher": "Aashish Arora Sir",
+    "subject": "Banking",
+    "thumb": "/thumbnails/maths-hero-2026.jpg",
+    "category": "gov-exams",
+    "desc": "The Maths Hero 2026 — Foundation to High Level Quant for Bank & Insurance Exams by Aashish Arora Sir. 147 lectures and 296 PDFs across 19 chapters.",
+    "isParmar": false,
+    "isPratham": false,
+    "isFolderMode": true,
+    "stats": {
+      "videos": 147,
+      "resources": 296
+    }
+  },
+  {
+    "id": "perfection-12-0",
+    "name": "Perfection 12.0 (2026)",
+    "subname": "Complete English Grammar & Reading Comprehension for Bank Exams · Nimisha Bansal Ma'am",
+    "teacher": "Nimisha Bansal Ma'am",
+    "subject": "Banking",
+    "thumb": "/thumbnails/perfection-12-0.jpg",
+    "category": "gov-exams",
+    "desc": "Perfection 12.0 (2026) Complete English Batch by Nimisha Bansal Ma'am. 49 sequenced lectures covering Parts of Speech, Voice, Narration, Tenses, Prepositions, Articles & Reading.",
+    "isParmar": false,
+    "isPratham": false,
+    "isFolderMode": true,
+    "stats": {
+      "videos": 49,
+      "resources": 49
     }
   },
   {

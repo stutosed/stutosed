@@ -125,46 +125,88 @@ export const CourseGrid: React.FC<CourseGridProps> = ({
                   className="course-card"
                   onClick={() => onSelectCourse(course)}
                 >
-                  <div
-                    style={{
-                      padding: '18px 20px 14px',
-                      background: 'linear-gradient(135deg, rgba(204, 120, 92, 0.14) 0%, rgba(204, 120, 92, 0.03) 100%)',
-                      borderBottom: '1px solid var(--border)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '12px',
-                    }}
-                  >
+                  {course.thumb && /\.(jpe?g|png|webp)(\?|$)/i.test(course.thumb) ? (
                     <div
                       style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: 'var(--r-md)',
-                        background: 'rgba(204, 120, 92, 0.15)',
+                        position: 'relative',
+                        width: '100%',
+                        aspectRatio: '16 / 9',
+                        overflow: 'hidden',
+                        borderBottom: '1px solid var(--border)',
+                        background: '#121110',
+                      }}
+                    >
+                      <img
+                        src={course.thumb}
+                        alt={course.name}
+                        loading="lazy"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          display: 'block',
+                        }}
+                      />
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '10px',
+                          right: '10px',
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          color: '#ffffff',
+                          background: 'rgba(18, 17, 16, 0.78)',
+                          border: '1px solid rgba(255, 255, 255, 0.18)',
+                          padding: '3px 9px',
+                          borderRadius: 'var(--r-pill)',
+                          backdropFilter: 'blur(6px)',
+                        }}
+                      >
+                        {stats.videos} Lectures
+                      </span>
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        padding: '18px 20px 14px',
+                        background: 'linear-gradient(135deg, rgba(204, 120, 92, 0.14) 0%, rgba(204, 120, 92, 0.03) 100%)',
+                        borderBottom: '1px solid var(--border)',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'var(--accent)',
-                        flexShrink: 0,
+                        justifyContent: 'space-between',
+                        gap: '12px',
                       }}
                     >
-                      <BookOpen width={18} height={18} />
+                      <div
+                        style={{
+                          width: '38px',
+                          height: '38px',
+                          borderRadius: 'var(--r-md)',
+                          background: 'rgba(204, 120, 92, 0.15)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--accent)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <BookOpen width={18} height={18} />
+                      </div>
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          color: 'var(--accent)',
+                          background: 'var(--bg-card)',
+                          border: '1px solid var(--border)',
+                          padding: '3px 8px',
+                          borderRadius: 'var(--r-pill)',
+                        }}
+                      >
+                        {stats.videos} Lectures
+                      </span>
                     </div>
-                    <span
-                      style={{
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        color: 'var(--accent)',
-                        background: 'var(--bg-card)',
-                        border: '1px solid var(--border)',
-                        padding: '3px 8px',
-                        borderRadius: 'var(--r-pill)',
-                      }}
-                    >
-                      {stats.videos} Lectures
-                    </span>
-                  </div>
+                  )}
                   <div className="course-body">
                     <h3 className="course-name">{course.name}</h3>
                     {course.teacher && <div className="course-teacher">{course.teacher}</div>}

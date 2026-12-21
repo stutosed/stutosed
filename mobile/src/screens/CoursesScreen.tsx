@@ -43,9 +43,6 @@ export const CoursesScreen: React.FC = () => {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.pageTitle, { color: colors.text }]}>Explore All Courses</Text>
-              <Text style={[styles.pageSub, { color: colors.textMuted }]}>
-                Choose Government Exam batches or GATE Engineering preparation tracks below.
-              </Text>
             </View>
           </View>
         </FadeInView>
@@ -72,27 +69,14 @@ export const CoursesScreen: React.FC = () => {
             </View>
 
             <Text style={[styles.portalTitle, { color: colors.text }]}>
-              Government Exam Section
+              Government Exams
             </Text>
             <Text style={[styles.portalDesc, { color: colors.textMuted }]}>
               All SSC, CGL, CHSL, MTS, Railway &amp; Banking foundation batches organized into Maths,
               Reasoning, English, GK/GS &amp; Computer folders.
             </Text>
 
-            <View style={styles.portalFooter}>
-              <View style={styles.portalTags}>
-                {['SSC CGL/CHSL', 'Banking', 'GK/GS'].map((t) => (
-                  <View
-                    key={t}
-                    style={[
-                      styles.portalTagChip,
-                      { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-                    ]}
-                  >
-                    <Text style={[styles.portalTagText, { color: colors.textDim }]}>{t}</Text>
-                  </View>
-                ))}
-              </View>
+            <View style={[styles.portalFooter, { justifyContent: 'flex-end' }]}>
               <View style={styles.portalExplore}>
                 <Text style={[styles.portalExploreText, { color: colors.govtIndigo }]}>
                   Open Portal
@@ -125,27 +109,14 @@ export const CoursesScreen: React.FC = () => {
             </View>
 
             <Text style={[styles.portalTitle, { color: colors.text }]}>
-              GATE Section
+              GATE
             </Text>
             <Text style={[styles.portalDesc, { color: colors.textMuted }]}>
               Structured GATE ECE preparation featuring Made Easy Signals &amp; Systems full video
               series, Fourier, Laplace &amp; Z-Transform.
             </Text>
 
-            <View style={styles.portalFooter}>
-              <View style={styles.portalTags}>
-                {['GATE ECE', 'Made Easy', 'Signals'].map((t) => (
-                  <View
-                    key={t}
-                    style={[
-                      styles.portalTagChip,
-                      { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-                    ]}
-                  >
-                    <Text style={[styles.portalTagText, { color: colors.textDim }]}>{t}</Text>
-                  </View>
-                ))}
-              </View>
+            <View style={[styles.portalFooter, { justifyContent: 'flex-end' }]}>
               <View style={styles.portalExplore}>
                 <Text style={[styles.portalExploreText, { color: '#d97706' }]}>Open Portal</Text>
                 <ArrowRight size={15} color="#d97706" />

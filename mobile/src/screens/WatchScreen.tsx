@@ -14,8 +14,11 @@ import {
   Share,
   Animated,
   Easing,
+  Modal,
+  Pressable,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { WebView } from 'react-native-webview';
@@ -49,6 +52,10 @@ import {
   Download,
   ExternalLink,
   ListVideo,
+  ThumbsUp,
+  ThumbsDown,
+  MoreHorizontal,
+  Flag,
 } from 'lucide-react-native';
 
 type WatchRouteProp = RouteProp<RootStackParamList, 'Watch'>;
@@ -371,6 +378,7 @@ export const WatchScreen: React.FC = () => {
   const route = useRoute<WatchRouteProp>();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const {
     bookmarks,
@@ -454,6 +462,58 @@ export const WatchScreen: React.FC = () => {
   const [embedFallbackToInlineHtml, setEmbedFallbackToInlineHtml] = useState(false);
   const [pdfLoadError, setPdfLoadError] = useState(false);
   const [pdfRetryCount, setPdfRetryCount] = useState(0);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const sheetBackdropAnim = useRef(new Animated.Value(0)).current;
+  const sheetSlideAnim = useRef(new Animated.Value(360)).current;
+
+  const openMoreMenu = useCallback(() => {
+    sheetBackdropAnim.stopAnimation();
+    sheetSlideAnim.stopAnimation();
+    sheetBackdropAnim.setValue(0);
+    sheetSlideAnim.setValue(360);
+    setMoreMenuOpen(true);
+    Animated.parallel([
+      Animated.timing(sheetBackdropAnim, {
+        toValue: 1,
+        duration: 180,
+        easing: Easing.out(Easing.quad),
+        useNativeDriver: true,
+      }),
+      Animated.timing(sheetSlideAnim, {
+        toValue: 0,
+        duration: 240,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [sheetBackdropAnim, sheetSlideAnim]);
+
+  const closeMoreMenu = useCallback(
+    (after?: () => void) => {
+      Animated.parallel([
+        Animated.timing(sheetBackdropAnim, {
+          toValue: 0,
+          duration: 150,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(sheetSlideAnim, {
+          toValue: 360,
+          duration: 180,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setMoreMenuOpen(false);
+        if (after) after();
+      });
+    },
+    [sheetBackdropAnim, sheetSlideAnim]
+  );
+  const [likesCount, setLikesCount] = useState(0);
+  const [dislikesCount, setDislikesCount] = useState(0);
+  const [userReaction, setUserReaction] = useState<'like' | 'dislike' | null>(null);
+  const clientIdRef = useRef<string>('');
   const [pdfChromeVisible, setPdfChromeVisible] = useState(true);
   const [pdfChromeHeight, setPdfChromeHeight] = useState(106);
   const pdfHeaderAnim = useRef(new Animated.Value(1)).current;
@@ -478,6 +538,7 @@ export const WatchScreen: React.FC = () => {
   // Native video player (expo-video) for direct HLS/MP4 streams
   const videoPlayer = useVideoPlayer('', (p) => {
     p.loop = false;
+    p.preservesPitch = true;
   });
 
   // EdgA bypasses Abyss broken ServiceWorker (/sw.import.v3.js) and serves direct mp4_native streams to JWPlayer
@@ -525,6 +586,7 @@ export const WatchScreen: React.FC = () => {
       // Not API-resolved: feed direct URL straight into videoPlayer if native mode
       if (mediaConfig.mode === 'native-video' && mediaConfig.resolvedUrl) {
         videoPlayer.replace({ uri: mediaConfig.resolvedUrl });
+        videoPlayer.preservesPitch = true;
         videoPlayer.play();
       }
       return;
@@ -537,6 +599,7 @@ export const WatchScreen: React.FC = () => {
         if (url) {
           setApiStreamUrl(url);
           videoPlayer.replace({ uri: url });
+          videoPlayer.preservesPitch = true;
           videoPlayer.play();
         } else {
           setNativeFallbackToWebView(true);
@@ -598,6 +661,103 @@ export const WatchScreen: React.FC = () => {
   const isBookmarked = Boolean(courseId && bookmarks.includes(courseId));
   const isSaved = savedVideos.some(
     (v) => v.id === (lecture.id || watchKey) || v.url === watchKey || v.url === lecture.url
+  );
+
+  const reactionKey = useMemo(
+    () => `${courseId}:${lecture.id || lecture.label || watchKey}`.slice(0, 480),
+    [courseId, lecture.id, lecture.label, watchKey]
+  );
+
+  // Sync universal real-time likes/dislikes from Turso DB via /api/v1/reactions
+  useEffect(() => {
+    if (mediaConfig.mode === 'pdf' || !reactionKey) return;
+    let active = true;
+
+    const loadReactions = async () => {
+      try {
+        if (!clientIdRef.current) {
+          let stored = await AsyncStorage.getItem('stutosed_device_client_id');
+          if (!stored) {
+            stored = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+            await AsyncStorage.setItem('stutosed_device_client_id', stored);
+          }
+          clientIdRef.current = stored;
+        }
+        const url = `${API_BASE_URL.replace(/\/+$/, '')}/api/v1/reactions?lectureKey=${encodeURIComponent(
+          reactionKey
+        )}&clientId=${encodeURIComponent(clientIdRef.current)}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok || !active) return;
+        const json = await res.json();
+        const data = json?.data;
+        if (data && active) {
+          setLikesCount(Number(data.likes || 0));
+          setDislikesCount(Number(data.dislikes || 0));
+          setUserReaction(data.userReaction === 'like' || data.userReaction === 'dislike' ? data.userReaction : null);
+        }
+      } catch {}
+    };
+
+    loadReactions();
+    const interval = setInterval(loadReactions, 15000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [reactionKey, mediaConfig.mode]);
+
+  const handleToggleReaction = useCallback(
+    async (target: 'like' | 'dislike') => {
+      const next: 'like' | 'dislike' | 'none' = userReaction === target ? 'none' : target;
+      const prev = userReaction;
+      const prevLikes = likesCount;
+      const prevDislikes = dislikesCount;
+
+      // Optimistic real-time update
+      setUserReaction(next === 'none' ? null : next);
+      if (prev === 'like') setLikesCount((c) => Math.max(0, c - 1));
+      if (prev === 'dislike') setDislikesCount((c) => Math.max(0, c - 1));
+      if (next === 'like') setLikesCount((c) => c + 1);
+      if (next === 'dislike') setDislikesCount((c) => c + 1);
+
+      try {
+        if (!clientIdRef.current) {
+          let stored = await AsyncStorage.getItem('stutosed_device_client_id');
+          if (!stored) {
+            stored = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+            await AsyncStorage.setItem('stutosed_device_client_id', stored);
+          }
+          clientIdRef.current = stored;
+        }
+        const res = await fetch(`${API_BASE_URL.replace(/\/+$/, '')}/api/v1/reactions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lectureKey: reactionKey,
+            reaction: next,
+            clientId: clientIdRef.current,
+          }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const data = json?.data;
+          if (data) {
+            setLikesCount(Number(data.likes || 0));
+            setDislikesCount(Number(data.dislikes || 0));
+            setUserReaction(
+              data.userReaction === 'like' || data.userReaction === 'dislike'
+                ? data.userReaction
+                : null
+            );
+          }
+        }
+      } catch {
+        setUserReaction(prev);
+        setLikesCount(prevLikes);
+        setDislikesCount(prevDislikes);
+      }
+    },
+    [userReaction, likesCount, dislikesCount, reactionKey]
   );
 
   const finalNativeStreamUrl =
@@ -1410,36 +1570,103 @@ export const WatchScreen: React.FC = () => {
               </View>
             )}
 
-            {/* Web-Matching Action Buttons Dock */}
-            <View style={styles.actionDock}>
-              {courseId ? (
+            {/* YouTube-Style Clean Single-Row Action Bar (plain View so no ScrollView swallows taps) */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 6,
+                paddingTop: 4,
+              }}
+            >
+              {/* Segmented Like / Dislike Pill (Universal Real-Time DB Synced) */}
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  borderRadius: radii.pill,
+                  backgroundColor: colors.bgCardSubtle,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                  overflow: 'hidden',
+                }}
+              >
                 <TouchableOpacity
-                  style={[
-                    styles.actionBtn,
-                    {
-                      backgroundColor: isBookmarked ? 'rgba(204,120,92,0.16)' : colors.bgCardSubtle,
-                      borderColor: isBookmarked ? colors.accent : colors.border,
-                    },
-                  ]}
-                  onPress={() => toggleCourseBookmark(courseId)}
-                  activeOpacity={0.8}
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 6,
+                    paddingHorizontal: 13,
+                    paddingVertical: 8,
+                    backgroundColor: userReaction === 'like' ? 'rgba(204,120,92,0.16)' : 'transparent',
+                  }}
+                  onPress={() => handleToggleReaction('like')}
+                  activeOpacity={0.78}
                 >
-                  {isBookmarked ? (
-                    <BookmarkCheck size={15} color={colors.accent} />
-                  ) : (
-                    <Bookmark size={15} color={colors.textMuted} />
-                  )}
+                  <ThumbsUp
+                    size={15}
+                    color={userReaction === 'like' ? colors.accent : colors.text}
+                    fill={userReaction === 'like' ? colors.accent : 'transparent'}
+                  />
                   <Text
-                    style={[
-                      styles.actionBtnText,
-                      { color: isBookmarked ? colors.accent : colors.text },
-                    ]}
+                    style={{
+                      fontSize: 12.5,
+                      fontWeight: '700',
+                      color: userReaction === 'like' ? colors.accent : colors.text,
+                    }}
                   >
-                    {isBookmarked ? 'Bookmarked' : 'Bookmark Batch'}
+                    {likesCount}
                   </Text>
                 </TouchableOpacity>
-              ) : null}
 
+                <View style={{ width: 1, height: 18, backgroundColor: colors.border }} />
+
+                <TouchableOpacity
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: 5,
+                    paddingHorizontal: 12,
+                    paddingVertical: 8,
+                    backgroundColor: userReaction === 'dislike' ? 'rgba(204,120,92,0.16)' : 'transparent',
+                  }}
+                  onPress={() => handleToggleReaction('dislike')}
+                  activeOpacity={0.78}
+                >
+                  <ThumbsDown
+                    size={15}
+                    color={userReaction === 'dislike' ? colors.accent : colors.text}
+                    fill={userReaction === 'dislike' ? colors.accent : 'transparent'}
+                  />
+                  {dislikesCount > 0 && (
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: '600',
+                        color: userReaction === 'dislike' ? colors.accent : colors.textMuted,
+                      }}
+                    >
+                      {dislikesCount}
+                    </Text>
+                  )}
+                </TouchableOpacity>
+              </View>
+
+              {/* Share */}
+              <TouchableOpacity
+                style={[
+                  styles.actionBtn,
+                  { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
+                ]}
+                onPress={handleShareLecture}
+                activeOpacity={0.8}
+              >
+                <Share2 size={14} color={colors.text} />
+                <Text style={[styles.actionBtnText, { color: colors.text }]}>Share</Text>
+              </TouchableOpacity>
+
+              {/* Save */}
               <TouchableOpacity
                 style={[
                   styles.actionBtn,
@@ -1452,9 +1679,9 @@ export const WatchScreen: React.FC = () => {
                 activeOpacity={0.8}
               >
                 {isSaved ? (
-                  <FolderHeart size={15} color={colors.accent} />
+                  <FolderHeart size={14} color={colors.accent} />
                 ) : (
-                  <FolderPlus size={15} color={colors.textMuted} />
+                  <Bookmark size={14} color={colors.text} />
                 )}
                 <Text
                   style={[
@@ -1462,81 +1689,161 @@ export const WatchScreen: React.FC = () => {
                     { color: isSaved ? colors.accent : colors.text },
                   ]}
                 >
-                  {isSaved ? 'Saved' : 'Save Video'}
+                  {isSaved ? 'Saved' : 'Save'}
                 </Text>
               </TouchableOpacity>
 
+              {/* 3-Dot More Menu Trigger */}
               <TouchableOpacity
                 style={[
                   styles.actionBtn,
-                  { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
+                  {
+                    minWidth: 42,
+                    minHeight: 36,
+                    paddingHorizontal: 10,
+                    justifyContent: 'center',
+                    backgroundColor: colors.bgCardSubtle,
+                    borderColor: colors.border,
+                  },
                 ]}
-                onPress={handleShareLecture}
-                activeOpacity={0.8}
+                onPress={openMoreMenu}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                activeOpacity={0.7}
+                accessibilityLabel="More options"
               >
-                <Share2 size={15} color={colors.textMuted} />
-                <Text style={[styles.actionBtnText, { color: colors.text }]}>Share</Text>
-              </TouchableOpacity>
-
-              {/* Individual Video Link: Get File on Filetosed (Telegram Bot) */}
-              {lecture.fileStoreUrl ? (
-                <TouchableOpacity
-                  style={[
-                    styles.actionBtn,
-                    {
-                      backgroundColor: 'rgba(56, 189, 248, 0.14)',
-                      borderColor: 'rgba(56, 189, 248, 0.42)',
-                    },
-                  ]}
-                  onPress={() => Linking.openURL(lecture.fileStoreUrl!).catch(() => {})}
-                  activeOpacity={0.82}
-                >
-                  <Send size={14} color="#38bdf8" />
-                  <Text style={[styles.actionBtnText, { color: '#38bdf8' }]}>
-                    Get File on Filetosed
-                  </Text>
-                </TouchableOpacity>
-              ) : null}
-
-              {/* Individual Video Link: File Stream Bot (Website Link) */}
-              {lecture.streamBotUrl ? (
-                <TouchableOpacity
-                  style={[
-                    styles.actionBtn,
-                    {
-                      backgroundColor: 'rgba(204, 120, 92, 0.15)',
-                      borderColor: 'rgba(204, 120, 92, 0.45)',
-                    },
-                  ]}
-                  onPress={() => Linking.openURL(lecture.streamBotUrl!).catch(() => {})}
-                  activeOpacity={0.82}
-                >
-                  <ExternalLink size={14} color={colors.accent} />
-                  <Text style={[styles.actionBtnText, { color: colors.accent }]}>
-                    File Stream Bot
-                  </Text>
-                </TouchableOpacity>
-              ) : null}
-
-              <TouchableOpacity
-                style={[
-                  styles.actionBtn,
-                  { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
-                ]}
-                onPress={() => {
-                  const target =
-                    embedPageUrl ||
-                    `${API_BASE_URL.replace(/\/+$/, '')}/watch?course=${encodeURIComponent(courseId)}&index=${currentIdx}`;
-                  Linking.openURL(target).catch(() => {});
-                }}
-                activeOpacity={0.8}
-              >
-                <ExternalLink size={14} color={colors.textMuted} />
-                <Text style={[styles.actionBtnText, { color: colors.text }]}>
-                  Open in Browser
-                </Text>
+                <MoreHorizontal size={18} color={colors.text} />
               </TouchableOpacity>
             </View>
+
+            {/* YouTube-Style Bottom Sheet Modal for Secondary Actions */}
+            <Modal
+              visible={moreMenuOpen}
+              transparent
+              animationType="none"
+              statusBarTranslucent
+              navigationBarTranslucent
+              onRequestClose={() => closeMoreMenu()}
+            >
+              <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+                <Animated.View
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+                    opacity: sheetBackdropAnim,
+                  }}
+                >
+                  <Pressable style={{ flex: 1 }} onPress={() => closeMoreMenu()} />
+                </Animated.View>
+
+                <Animated.View
+                  style={{
+                    backgroundColor: colors.bgCard,
+                    borderTopLeftRadius: 22,
+                    borderTopRightRadius: 22,
+                    borderTopWidth: 1,
+                    borderColor: colors.border,
+                    paddingHorizontal: 18,
+                    paddingTop: 10,
+                    paddingBottom: Math.max(insets.bottom, 20) + 12,
+                    gap: 4,
+                    transform: [{ translateY: sheetSlideAnim }],
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 38,
+                      height: 4,
+                      borderRadius: 2,
+                      backgroundColor: colors.border,
+                      alignSelf: 'center',
+                      marginBottom: 14,
+                    }}
+                  />
+
+                  {courseId ? (
+                    <TouchableOpacity
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13 }}
+                      onPress={() => {
+                        toggleCourseBookmark(courseId);
+                        setMoreMenuOpen(false);
+                      }}
+                    >
+                      {isBookmarked ? (
+                        <BookmarkCheck size={20} color={colors.accent} />
+                      ) : (
+                        <Bookmark size={20} color={colors.text} />
+                      )}
+                      <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>
+                        {isBookmarked ? 'Remove Batch Bookmark' : 'Bookmark Batch'}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+
+                  {lecture.fileStoreUrl ? (
+                    <TouchableOpacity
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13 }}
+                      onPress={() => {
+                        setMoreMenuOpen(false);
+                        Linking.openURL(lecture.fileStoreUrl!).catch(() => {});
+                      }}
+                    >
+                      <Send size={20} color="#38bdf8" />
+                      <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>
+                        Get File on Filetosed
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+
+                  {lecture.streamBotUrl ? (
+                    <TouchableOpacity
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13 }}
+                      onPress={() => {
+                        setMoreMenuOpen(false);
+                        Linking.openURL(lecture.streamBotUrl!).catch(() => {});
+                      }}
+                    >
+                      <ExternalLink size={20} color={colors.accent} />
+                      <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>
+                        File Stream Bot
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
+
+                  <TouchableOpacity
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13 }}
+                    onPress={() => {
+                      setMoreMenuOpen(false);
+                      const target =
+                        embedPageUrl ||
+                        `${API_BASE_URL.replace(/\/+$/, '')}/watch?course=${encodeURIComponent(courseId)}&index=${currentIdx}`;
+                      Linking.openURL(target).catch(() => {});
+                    }}
+                  >
+                    <ExternalLink size={20} color={colors.text} />
+                    <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>
+                      Open in Browser
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13 }}
+                    onPress={() => {
+                      setMoreMenuOpen(false);
+                      Linking.openURL('https://t.me/chatstubot').catch(() => {});
+                    }}
+                  >
+                    <Flag size={20} color={colors.textMuted} />
+                    <Text style={{ fontSize: 15, fontWeight: '600', color: colors.text }}>
+                      Report Issue
+                    </Text>
+                  </TouchableOpacity>
+                </Animated.View>
+              </View>
+            </Modal>
           </View>
 
           {/* Batch Lecture Queue / Playlist */}

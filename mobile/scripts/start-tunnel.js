@@ -9,9 +9,22 @@ const expoExtraArgs = args.filter((_, i) => i !== portIdx && i !== portIdx + 1);
 
 console.log('[tunnel] Starting Cloudflare Quick Tunnel (stable alternative to ngrok)...');
 
-const cfProc = spawn(cloudflaredBin, ['tunnel', '--no-autoupdate', '--url', `http://localhost:${port}`], {
-  stdio: ['ignore', 'pipe', 'pipe'],
-});
+const cfProc = spawn(
+  cloudflaredBin,
+  [
+    'tunnel',
+    '--no-autoupdate',
+    '--edge-ip-version',
+    '4',
+    '--protocol',
+    'http2',
+    '--url',
+    `http://localhost:${port}`,
+  ],
+  {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }
+);
 
 let expoProc = null;
 let startedExpo = false;

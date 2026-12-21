@@ -56,16 +56,18 @@ function applyManifestList(nextCourses: Course[]) {
   notifyCatalogUpdated();
 }
 
-// Hydrate any cached remote courses immediately in background
-AsyncStorage.getItem(REMOTE_MANIFEST_KEY)
-  .then((raw) => {
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      applyManifestList(parsed as Course[]);
-    }
-  })
-  .catch(() => {});
+// Hydrate any cached remote courses immediately in background (production builds only)
+if (!__DEV__) {
+  AsyncStorage.getItem(REMOTE_MANIFEST_KEY)
+    .then((raw) => {
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        applyManifestList(parsed as Course[]);
+      }
+    })
+    .catch(() => {});
+}
 
 // Static course registry matching exact filenames in ./courses/ for Metro offline fallback
 const COURSE_MODULES: Record<string, () => Promise<{ default: Course }>> = {
@@ -78,6 +80,7 @@ const COURSE_MODULES: Record<string, () => Promise<{ default: Course }>> = {
   'gate-ece-made-easy-signal-system': () =>
     import('./courses/gate-ece-made-easy-signal-system.json') as any,
   'maths-b39': () => import('./courses/maths-b39.json') as any,
+  'maths-hero-2026': () => import('./courses/maths-hero-2026.json') as any,
   'maths-special-1': () => import('./courses/maths-special-1.json') as any,
   'maths-special-vod-2': () => import('./courses/maths-special-vod-2.json') as any,
   'maths-special-vod': () => import('./courses/maths-special-vod.json') as any,
@@ -86,6 +89,7 @@ const COURSE_MODULES: Record<string, () => Promise<{ default: Course }>> = {
   'maths-spl38': () => import('./courses/maths-spl38.json') as any,
   'parmar-gk-3-0': () => import('./courses/parmar-gk-3-0.json') as any,
   'parmar': () => import('./courses/parmar.json') as any,
+  'perfection-12-0': () => import('./courses/perfection-12-0.json') as any,
   'pratham': () => import('./courses/pratham.json') as any,
   'reasoning-spl-38': () => import('./courses/reasoning-spl-38.json') as any,
   'reasoning-spl-58': () => import('./courses/reasoning-spl-58.json') as any,
@@ -119,6 +123,7 @@ async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 8000): Promise<T
  * in mobile app automatically without rebuilding/reinstalling the APK.
  */
 export async function syncRemoteCoursesCatalog(): Promise<boolean> {
+  if (__DEV__) return false;
   const data = await fetchJsonWithTimeout<{ courses?: Course[] }>(
     `${API_BASE_URL}/api/v1/courses?_ts=${Date.now()}`
   );

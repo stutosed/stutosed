@@ -65,7 +65,7 @@ interface DisciplineDef {
 const GOVT_DISCIPLINES: DisciplineDef[] = [
   {
     id: 'banking',
-    title: 'Banking Exams (IBPS, SBI, RBI, RRB)',
+    title: 'Banking Exams',
     shortTitle: 'Banking Exams',
     subjectMatches: ['Banking'],
     description:
@@ -73,11 +73,11 @@ const GOVT_DISCIPLINES: DisciplineDef[] = [
     icon: Landmark,
     accentColor: '#0ea5e9',
     accentDim: 'rgba(14, 165, 233, 0.12)',
-    featuredEducators: ['Aashish Arora Sir'],
+    featuredEducators: ['Aashish Arora Sir', "Nimisha Bansal Ma'am"],
   },
   {
     id: 'maths',
-    title: 'Quantitative Aptitude / Mathematics',
+    title: 'Mathematics',
     shortTitle: 'Mathematics',
     subjectMatches: ['Maths'],
     description:
@@ -89,7 +89,7 @@ const GOVT_DISCIPLINES: DisciplineDef[] = [
   },
   {
     id: 'english',
-    title: 'English Language & Comprehension',
+    title: 'English',
     shortTitle: 'English',
     subjectMatches: ['English'],
     description:
@@ -101,7 +101,7 @@ const GOVT_DISCIPLINES: DisciplineDef[] = [
   },
   {
     id: 'reasoning',
-    title: 'General Intelligence & Reasoning',
+    title: 'Reasoning',
     shortTitle: 'Reasoning',
     subjectMatches: ['Reasoning'],
     description:
@@ -329,7 +329,7 @@ export const GovtExamsScreen: React.FC = () => {
           )}
 
           {/* Section Header */}
-          <View style={styles.headerBlock}>
+          <View style={[styles.headerBlock, { alignItems: 'center' }]}>
             <View
               style={[
                 styles.headerIconBox,
@@ -346,12 +346,7 @@ export const GovtExamsScreen: React.FC = () => {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.pageTitle, { color: colors.text }]}>
-                {activeDef ? activeDef.title : 'Government Exam Section'}
-              </Text>
-              <Text style={[styles.pageSub, { color: colors.textMuted }]}>
-                {activeDef
-                  ? activeDef.description
-                  : 'Select a subject folder or search across SSC CGL, CHSL, Railway & Banking batches.'}
+                {activeDef ? activeDef.title : 'Government Exams'}
               </Text>
             </View>
           </View>
@@ -389,8 +384,6 @@ export const GovtExamsScreen: React.FC = () => {
             <View style={styles.foldersList}>
               {GOVT_DISCIPLINES.map((def) => {
                 const matching = govtCourses.filter((c) => matchCourseDiscipline(c, def));
-                const totalVids = matching.reduce((acc, c) => acc + countCourseStats(c).videos, 0);
-                const totalRes = matching.reduce((acc, c) => acc + countCourseStats(c).resources, 0);
                 const IconComp = def.icon;
 
                 return (
@@ -403,11 +396,35 @@ export const GovtExamsScreen: React.FC = () => {
                     onPress={() => openDiscipline(def.id)}
                     activeOpacity={0.82}
                   >
-                    <View style={styles.folderTopRow}>
-                      <View style={[styles.folderIconBox, { backgroundColor: def.accentDim }]}>
-                        <IconComp size={22} color={def.accentColor} />
+                    <View style={[styles.folderTopRow, { marginBottom: 14 }]}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 }}>
+                        <View
+                          style={[
+                            styles.folderIconBox,
+                            { backgroundColor: def.accentDim, width: 46, height: 46 },
+                          ]}
+                        >
+                          <IconComp size={22} color={def.accentColor} />
+                        </View>
+                        <View style={{ flex: 1, minWidth: 0 }}>
+                          <Text
+                            style={[styles.folderTitle, { color: colors.text, marginBottom: 2 }]}
+                            numberOfLines={1}
+                          >
+                            {def.title}
+                          </Text>
+                          {def.featuredEducators.length > 0 && (
+                            <Text
+                              style={{ fontSize: 12, color: colors.textDim, fontWeight: '500' }}
+                              numberOfLines={1}
+                            >
+                              {def.featuredEducators.join(' · ')}
+                            </Text>
+                          )}
+                        </View>
                       </View>
-                      <View style={[styles.batchCountPill, { backgroundColor: def.accentDim }]}>
+
+                      <View style={[styles.batchCountPill, { backgroundColor: def.accentDim, marginLeft: 8 }]}>
                         <Layers size={12} color={def.accentColor} />
                         <Text style={[styles.batchCountText, { color: def.accentColor }]}>
                           {matching.length} {matching.length === 1 ? 'Batch' : 'Batches'}
@@ -415,29 +432,12 @@ export const GovtExamsScreen: React.FC = () => {
                       </View>
                     </View>
 
-                    <Text style={[styles.folderTitle, { color: colors.text }]}>{def.title}</Text>
-                    <Text style={[styles.folderDesc, { color: colors.textMuted }]} numberOfLines={2}>
-                      {def.description}
-                    </Text>
-
-                    <View style={[styles.folderFooter, { borderTopColor: colors.borderSubtle }]}>
-                      <View style={styles.folderStatsRow}>
-                        <View style={styles.folderStat}>
-                          <Video size={12} color={colors.textDim} />
-                          <Text style={[styles.folderStatText, { color: colors.textDim }]}>
-                            {totalVids} Videos
-                          </Text>
-                        </View>
-                        {totalRes > 0 && (
-                          <View style={styles.folderStat}>
-                            <FileText size={12} color={colors.textDim} />
-                            <Text style={[styles.folderStatText, { color: colors.textDim }]}>
-                              {totalRes} PDFs
-                            </Text>
-                          </View>
-                        )}
-                      </View>
-
+                    <View
+                      style={[
+                        styles.folderFooter,
+                        { borderTopColor: colors.borderSubtle, justifyContent: 'flex-end', paddingTop: 10 },
+                      ]}
+                    >
                       <View style={styles.folderExplore}>
                         <Text style={[styles.folderExploreText, { color: def.accentColor }]}>
                           Open Folder
@@ -589,7 +589,7 @@ const styles = StyleSheet.create({
   folderCard: {
     borderRadius: radii.xl,
     borderWidth: 1,
-    padding: 18,
+    padding: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,

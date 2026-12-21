@@ -9,7 +9,7 @@ export const NOTIFICATION_CHANNEL_ID = 'stutosed_updates';
 const LEGACY_4HR_ID = 'stutosed-4hr-study-reminder';
 const LEGACY_PREF_KEY = 'stutosed-4hr-reminder-enabled';
 const INACTIVITY_24H_ID = 'stutosed-inactivity-24h';
-const DAILY_SLOTS_VERSION_KEY = 'stutosed-timely-notifs-v1';
+const DAILY_SLOTS_VERSION_KEY = 'stutosed-timely-notifs-v2';
 const TWENTY_FOUR_HOURS_SECONDS = 24 * 60 * 60;
 
 interface DailyReminderSlot {
@@ -25,29 +25,29 @@ const DAILY_REMINDER_SLOTS: DailyReminderSlot[] = [
     id: 'stutosed-daily-8am',
     hour: 8,
     minute: 0,
-    title: "Never forget to start today's study!",
-    body: 'Kick off your morning strong — open your batch and complete a lecture.',
+    title: 'Morning study time! ☀️',
+    body: 'Kickstart your day with 1 lecture. Keep it up!',
   },
   {
     id: 'stutosed-daily-12pm',
     hour: 12,
     minute: 0,
-    title: 'Lunch time soon — take a meal & short rest',
-    body: 'Refuel and recharge for a bit, then get right back to your study desk.',
+    title: 'Lunch break! 🍱',
+    body: 'Refuel, take a rest, and crush your next topic soon.',
   },
   {
     id: 'stutosed-daily-4pm',
     hour: 16,
     minute: 0,
-    title: 'Ready for an evening study lap?',
-    body: "Don't lose momentum — pick up a lecture or practice set this evening.",
+    title: 'Evening study lap ⚡',
+    body: "Don't lose momentum — finish 1 lecture or practice set.",
   },
   {
     id: 'stutosed-daily-8pm',
     hour: 20,
     minute: 0,
-    title: "Make sure to revise today's topics",
-    body: 'Review your notes and PDFs before wrapping up for the day.',
+    title: 'Quick revision time 📝',
+    body: "Review today's notes & PDFs before wrapping up.",
   },
 ];
 
@@ -125,8 +125,8 @@ async function syncTimelyStudyNotifications(): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       identifier: INACTIVITY_24H_ID,
       content: {
-        title: 'Did you forget us?',
-        body: "It's been 24 hours since your last session on stutosed. Come back and keep your streak alive!",
+        title: 'Streak in danger! 🔥',
+        body: "It's been 24 hours. Watch a lecture now to keep your streak alive!",
         sound: 'default',
         ...(Platform.OS === 'android' ? { channelId: NOTIFICATION_CHANNEL_ID } : {}),
       },

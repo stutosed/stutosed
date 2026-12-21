@@ -30,6 +30,8 @@ import {
   FolderHeart,
   CheckCircle2,
   Share2,
+  ThumbsUp,
+  ThumbsDown,
   Sparkles,
   ChevronDown,
   ChevronUp,
@@ -298,6 +300,104 @@ export default function WatchClient() {
   const [isSaved, setIsSaved] = useState(false);
   const [isWatched, setIsWatched] = useState(false);
   const [copiedToast, setCopiedToast] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
+  const [dislikesCount, setDislikesCount] = useState(0);
+  const [userReaction, setUserReaction] = useState<'like' | 'dislike' | null>(null);
+
+  const getReactionClientId = () => {
+    try {
+      let id = localStorage.getItem('stutosed_device_client_id');
+      if (!id) {
+        id = `web_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem('stutosed_device_client_id', id);
+      }
+      return id;
+    } catch {
+      return '';
+    }
+  };
+
+  // Universal real-time likes/dislikes synced with Turso DB via /api/v1/reactions
+  useEffect(() => {
+    const lectureKey = currentItem
+      ? `${courseInfo.id}:${currentItem.id || currentItem.label || getCanonicalLectureKey(currentItem)}`.slice(0, 480)
+      : '';
+    if (!lectureKey || !courseInfo.id) return;
+    let active = true;
+
+    const loadReactions = async () => {
+      try {
+        const cid = getReactionClientId();
+        const res = await fetch(
+          `/api/v1/reactions?lectureKey=${encodeURIComponent(lectureKey)}&clientId=${encodeURIComponent(cid)}`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok || !active) return;
+        const json = await res.json();
+        const data = json?.data;
+        if (data && active) {
+          setLikesCount(Number(data.likes || 0));
+          setDislikesCount(Number(data.dislikes || 0));
+          setUserReaction(
+            data.userReaction === 'like' || data.userReaction === 'dislike'
+              ? data.userReaction
+              : null
+          );
+        }
+      } catch {}
+    };
+
+    loadReactions();
+    const interval = setInterval(loadReactions, 15000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [courseInfo.id, currentIndex, playlist.length]);
+
+  const handleToggleReaction = async (target: 'like' | 'dislike') => {
+    if (!currentItem || !courseInfo.id) return;
+    const lectureKey = `${courseInfo.id}:${currentItem.id || currentItem.label || getCanonicalLectureKey(currentItem)}`.slice(0, 480);
+    const next: 'like' | 'dislike' | 'none' = userReaction === target ? 'none' : target;
+    const prev = userReaction;
+    const prevLikes = likesCount;
+    const prevDislikes = dislikesCount;
+
+    setUserReaction(next === 'none' ? null : next);
+    if (prev === 'like') setLikesCount((c) => Math.max(0, c - 1));
+    if (prev === 'dislike') setDislikesCount((c) => Math.max(0, c - 1));
+    if (next === 'like') setLikesCount((c) => c + 1);
+    if (next === 'dislike') setDislikesCount((c) => c + 1);
+
+    try {
+      const res = await fetch('/api/v1/reactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lectureKey,
+          reaction: next,
+          clientId: getReactionClientId(),
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const data = json?.data;
+        if (data) {
+          setLikesCount(Number(data.likes || 0));
+          setDislikesCount(Number(data.dislikes || 0));
+          setUserReaction(
+            data.userReaction === 'like' || data.userReaction === 'dislike'
+              ? data.userReaction
+              : null
+          );
+        }
+      }
+    } catch {
+      setUserReaction(prev);
+      setLikesCount(prevLikes);
+      setDislikesCount(prevDislikes);
+    }
+  };
 
   // 1. Initial Load: Sync Theme & Resolve Playlist from SessionStorage or Course Data
   useEffect(() => {
@@ -1766,7 +1866,10 @@ export default function WatchClient() {
                       cursor: 'default',
                     }}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+                    referrerPolicy="no-referrer"
+                    {...(!isByseUrl && !isVidaraUrl
+                      ? { sandbox: 'allow-scripts allow-same-origin allow-forms allow-presentation' }
+                      : {})}
                     allowFullScreen
                     onLoad={() => {
                       setStreamLoading(false);
@@ -2182,6 +2285,66 @@ export default function WatchClient() {
 
             {/* YouTube Action Buttons Dock */}
             <div className="watch-action-bar">
+              {/* 0. Universal Real-Time Like / Dislike Pill */}
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  borderRadius: 'var(--r-pill)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg-card-subtle)',
+                  overflow: 'hidden',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleToggleReaction('like')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '7px 13px',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                    background: userReaction === 'like' ? 'rgba(204,120,92,0.16)' : 'transparent',
+                    color: userReaction === 'like' ? 'var(--accent)' : 'var(--text)',
+                    border: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ThumbsUp
+                    width={15}
+                    height={15}
+                    fill={userReaction === 'like' ? 'currentColor' : 'none'}
+                  />
+                  <span>{likesCount}</span>
+                </button>
+                <span style={{ width: '1px', height: '18px', background: 'var(--border)' }} />
+                <button
+                  type="button"
+                  onClick={() => handleToggleReaction('dislike')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '7px 12px',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    background: userReaction === 'dislike' ? 'rgba(204,120,92,0.16)' : 'transparent',
+                    color: userReaction === 'dislike' ? 'var(--accent)' : 'var(--text-muted)',
+                    border: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ThumbsDown
+                    width={15}
+                    height={15}
+                    fill={userReaction === 'dislike' ? 'currentColor' : 'none'}
+                  />
+                  {dislikesCount > 0 && <span>{dislikesCount}</span>}
+                </button>
+              </div>
+
               {/* 1. Bookmark Batch */}
               {courseInfo.id && (
                 <button

@@ -10,10 +10,11 @@ import {
   Easing,
 } from 'react-native';
 import Constants from 'expo-constants';
-import { Download, Sparkles, X } from 'lucide-react-native';
-import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
+import { Download, ExternalLink, X } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import { API_BASE_URL } from '../lib/config';
+import { BrandSpike } from './BrandSpike';
+import { StutosedLogo } from './StutosedLogo';
 import { radii, spacing } from '../theme/spacing';
 
 interface AppVersionPayload {
@@ -118,95 +119,132 @@ export const AppUpdateModal: React.FC = () => {
     >
       <View style={styles.backdrop}>
         <View
-          style={[styles.card, { backgroundColor: colors.bgCard, borderColor: colors.border }]}
-          onLayout={(e) => setCardWidth(Math.max(240, Math.round(e.nativeEvent.layout.width)))}
+          style={[
+            styles.card,
+            {
+              backgroundColor: colors.bgCard,
+              borderColor: colors.border,
+              borderRadius: 26,
+            },
+          ]}
         >
-          {/* Glowing Blue + Claude Orange Flowing Top Bar */}
-          <View style={styles.topBarTrack}>
-            <Animated.View
-              style={[
-                styles.topBarStrip,
-                {
-                  width: cardWidth * 2,
-                  opacity: glowAnim,
-                  transform: [
-                    {
-                      translateX: flowAnim.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [-cardWidth, 0],
-                      }),
-                    },
-                  ],
-                },
-              ]}
-            >
-              <Svg width={cardWidth * 2} height={4}>
-                <Defs>
-                  <LinearGradient id="updBar" x1="0" y1="0" x2="1" y2="0">
-                    <Stop offset="0" stopColor="#2563eb" />
-                    <Stop offset="0.33" stopColor="#cc785c" />
-                    <Stop offset="0.66" stopColor="#38bdf8" />
-                    <Stop offset="1" stopColor="#2563eb" />
-                  </LinearGradient>
-                </Defs>
-                <Rect x="0" y="0" width={cardWidth * 2} height={4} fill="url(#updBar)" />
-              </Svg>
-            </Animated.View>
+          {/* Subtle Stutosed S logo watermark in background */}
+          <View
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              right: -28,
+              bottom: -24,
+              opacity: 0.06,
+            }}
+          >
+            <StutosedLogo size={190} color={colors.accent} />
           </View>
 
           <View style={styles.body}>
-            <View style={styles.headerRow}>
-              <View style={styles.badge}>
-                <Sparkles size={13} color={colors.accent} />
-                <Text style={[styles.badgeText, { color: colors.accent }]}>
-                  NEW APP UPDATE AVAILABLE
-                </Text>
-              </View>
-              {!isForced && (
-                <TouchableOpacity onPress={() => setVisible(false)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <X size={18} color={colors.textMuted} />
-                </TouchableOpacity>
-              )}
+            {!isForced && (
+              <TouchableOpacity
+                style={[
+                  {
+                    position: 'absolute',
+                    top: 16,
+                    right: 16,
+                    width: 34,
+                    height: 34,
+                    borderRadius: 17,
+                    backgroundColor: colors.bgCardSubtle,
+                    borderWidth: 1,
+                    borderColor: colors.borderSubtle,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    zIndex: 4,
+                  },
+                ]}
+                onPress={() => setVisible(false)}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <X size={17} color={colors.textMuted} />
+              </TouchableOpacity>
+            )}
+
+            {/* Centered transparent Stutosed S Logo */}
+            <View style={{ alignItems: 'center', marginTop: 10, marginBottom: 16 }}>
+              <StutosedLogo size={58} color={colors.accent} />
             </View>
 
-            <Text style={[styles.title, { color: colors.text }]}>
-              stutosed v{updateInfo.latestVersion} Ready
-            </Text>
-            <Text style={[styles.sub, { color: colors.textDim }]}>
-              Installed: v{installedVersion} → Latest: v{updateInfo.latestVersion}
+            <Text
+              style={[
+                styles.title,
+                {
+                  color: colors.text,
+                  textAlign: 'center',
+                  fontSize: 21,
+                  fontWeight: '800',
+                  marginBottom: 18,
+                },
+              ]}
+            >
+              New stutosed is available
             </Text>
 
             <View
               style={[
                 styles.notesBox,
-                { backgroundColor: colors.bgCardSubtle, borderColor: colors.borderSubtle },
+                {
+                  backgroundColor: 'rgba(204, 120, 92, 0.08)',
+                  borderColor: 'rgba(204, 120, 92, 0.22)',
+                  borderRadius: 16,
+                  padding: 16,
+                  marginBottom: 18,
+                },
               ]}
             >
-              <Text style={[styles.notesText, { color: colors.textMuted }]} numberOfLines={6}>
-                {updateInfo.releaseNotes ||
-                  'New improvements, bug fixes, and faster streaming experience are ready to install.'}
+              <Text
+                style={{
+                  fontSize: 13.5,
+                  fontWeight: '700',
+                  color: colors.text,
+                  marginBottom: 8,
+                }}
+              >
+                What&apos;s New:
               </Text>
+              <Text style={[styles.notesText, { color: colors.textMuted, fontSize: 14, lineHeight: 21 }]}>
+                • PDF view is fixed
+              </Text>
+              {Boolean(updateInfo.releasePageUrl) && (
+                <TouchableOpacity
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 10 }}
+                  onPress={() => Linking.openURL(updateInfo.releasePageUrl!).catch(() => {})}
+                  activeOpacity={0.75}
+                >
+                  <Text style={{ fontSize: 12.5, fontWeight: '600', color: colors.accent }}>
+                    View full release notes
+                  </Text>
+                  <ExternalLink size={12} color={colors.accent} />
+                </TouchableOpacity>
+              )}
             </View>
 
             <TouchableOpacity
-              style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
+              style={[styles.primaryBtn, { backgroundColor: colors.accent, borderRadius: 14, height: 48 }]}
               activeOpacity={0.85}
               onPress={() => {
                 const target = updateInfo.downloadUrl || updateInfo.releasePageUrl;
                 if (target) Linking.openURL(target).catch(() => {});
               }}
             >
-              <Download size={16} color="#ffffff" />
-              <Text style={styles.primaryBtnText}>Download Update (APK)</Text>
+              <Download size={17} color="#ffffff" />
+              <Text style={styles.primaryBtnText}>Update Now</Text>
             </TouchableOpacity>
 
             {!isForced && (
               <TouchableOpacity
-                style={[styles.laterBtn, { borderColor: colors.border }]}
+                style={[styles.laterBtn, { borderColor: colors.border, borderRadius: 14, height: 46 }]}
                 onPress={() => setVisible(false)}
                 activeOpacity={0.75}
               >
-                <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>Remind Me Later</Text>
+                <Text style={[styles.laterBtnText, { color: colors.textMuted }]}>Remind me later</Text>
               </TouchableOpacity>
             )}
           </View>

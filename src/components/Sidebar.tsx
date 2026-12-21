@@ -169,8 +169,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Help &amp; Community</span>
           </button>
 
-          <Link
-            href="/get-app"
+          <a
+            href="https://stutosed.cc.cd"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => {
               if (typeof window !== 'undefined' && window.innerWidth <= 768) {
                 onClose();
@@ -194,7 +196,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 APK
               </span>
             </div>
-          </Link>
+          </a>
         </nav>
 
         {/* Bottom toolbar with light/dark theme switch & Account */}
