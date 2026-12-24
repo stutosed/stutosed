@@ -19,6 +19,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useDrawer } from '../context/DrawerContext';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { StutosedLogo } from '../components/StutosedLogo';
 import { API_BASE_URL } from '../lib/config';
 import { spacing, radii } from '../theme/spacing';
@@ -38,6 +39,7 @@ import {
 } from 'lucide-react-native';
 
 const PRIMARY_TRACK_KEY = 'stutosed_primary_track_v1';
+const STUMAA_LOTUS = require('../../assets/themes/stumaa-lotus.jpg');
 type PrimaryTrack = 'ssc-banking' | 'gate-ece' | 'all';
 
 function getInitials(name: string): string {
@@ -49,7 +51,7 @@ function getInitials(name: string): string {
 
 export const ProfileScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { colors } = useTheme();
+  const { colors, brandTheme, setBrandTheme } = useTheme();
   const { openPrivacyModal } = useDrawer();
   const {
     user,
@@ -109,6 +111,7 @@ export const ProfileScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
       <ScrollView
         contentContainerStyle={styles.container}
@@ -275,7 +278,88 @@ export const ProfileScreen: React.FC = () => {
           })}
         </View>
 
-        {/* 3. Target Exam Preference */}
+        {/* 3. App Theme (Default Terracotta vs Stumaa Lotus Purple) */}
+        <View
+          style={[
+            styles.prefCard,
+            { backgroundColor: colors.bgCard, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.prefTitle, { color: colors.text }]}>App Theme</Text>
+          <Text style={[styles.prefSub, { color: colors.textMuted }]}>
+            Choose between classic Stumaa (Terracotta) and Sturple (Dark Mode Only).
+          </Text>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <TouchableOpacity
+              style={{
+                flex: 1,
+                borderRadius: radii.lg,
+                borderWidth: 1.5,
+                borderColor: brandTheme === 'default' ? '#cc785c' : colors.border,
+                backgroundColor: brandTheme === 'default' ? 'rgba(204,120,92,0.12)' : colors.bgCardSubtle,
+                padding: 10,
+                alignItems: 'center',
+                gap: 6,
+              }}
+              onPress={() => setBrandTheme('default')}
+              activeOpacity={0.82}
+            >
+              <View
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 18,
+                  backgroundColor: '#cc785c',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <StutosedLogo size={20} color="#ffffff" />
+              </View>
+              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>
+                Stumaa
+              </Text>
+              <Text style={{ fontSize: 10.5, fontWeight: '600', color: colors.textDim }}>
+                Terracotta
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={{
+                flex: 1,
+                borderRadius: radii.lg,
+                borderWidth: 1.5,
+                borderColor: brandTheme === 'stumaa' ? '#a855f7' : colors.border,
+                backgroundColor: brandTheme === 'stumaa' ? 'rgba(168,85,247,0.14)' : colors.bgCardSubtle,
+                padding: 10,
+                alignItems: 'center',
+                gap: 6,
+              }}
+              onPress={() => setBrandTheme('stumaa')}
+              activeOpacity={0.82}
+            >
+              <Image
+                source={STUMAA_LOTUS}
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 18,
+                  borderWidth: 1,
+                  borderColor: 'rgba(168,85,247,0.5)',
+                }}
+                resizeMode="cover"
+              />
+              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>
+                Sturple
+              </Text>
+              <Text style={{ fontSize: 10.5, fontWeight: '600', color: '#a855f7' }}>
+                Dark Mode Only
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* 3b. Target Exam Preference */}
         <View
           style={[
             styles.prefCard,

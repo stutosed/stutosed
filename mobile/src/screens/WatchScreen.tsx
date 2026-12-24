@@ -36,6 +36,7 @@ import { loadCourseDetails } from '../data/coursesData';
 import { resolveMobileMedia, fetchResolvedStreamUrl, getWorkerProxyUrl } from '../lib/streamResolver';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { LectureRow } from '../components/LectureRow';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { spacing, radii } from '../theme/spacing';
 import {
   ArrowLeft,
@@ -623,7 +624,7 @@ export const WatchScreen: React.FC = () => {
       await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
       setTimeout(() => {
         ScreenOrientation.unlockAsync().catch(() => {});
-      }, 350);
+      }, 800);
     } catch {}
   }, []);
 
@@ -631,10 +632,10 @@ export const WatchScreen: React.FC = () => {
     if (isExpandedPlayer) {
       await exitLandscapeFullscreen();
     } else {
-      setIsManualFullscreen(true);
       try {
         await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
       } catch {}
+      setIsManualFullscreen(true);
     }
   }, [isExpandedPlayer, exitLandscapeFullscreen]);
 
@@ -805,7 +806,12 @@ export const WatchScreen: React.FC = () => {
       const targetKey =
         target.url || target.links?.url || target.servers?.[0]?.url || target.id || '';
       if (targetKey) {
-        markLectureWatched(courseId, targetKey);
+        markLectureWatched(courseId, targetKey, {
+          label: target.label,
+          courseName: courseTitle,
+          thumb: target.thumb || target.preview,
+          tabId: tabId || 'videos',
+        });
         if (!isPdfLecture(target)) {
           recordCourseMemory({
             courseId,
@@ -948,7 +954,7 @@ export const WatchScreen: React.FC = () => {
       if (request.isTopFrame !== false) {
         try {
           const reqHost = new URL(reqUrl).hostname;
-          const allowedHosts = ['byse', 'vidara', 'vjobaio', 'abyss', 'hydrax', 'short.icu', 'stutosed', 'youtube', 'youtu.be'];
+          const allowedHosts = ['byse', 'vidara', 'ogbnequ', 's1q2105', 'vjobaio', 'abyss', 'hydrax', 'short.icu', 'stutosed', 'youtube', 'youtu.be'];
           const initialHost = mediaConfig.resolvedUrl ? new URL(mediaConfig.resolvedUrl).hostname.toLowerCase() : '';
           if (
             reqHost !== initialHost &&
@@ -964,7 +970,7 @@ export const WatchScreen: React.FC = () => {
   };
 
   const playerBoxStyle = isExpandedPlayer
-    ? { width, height, backgroundColor: '#000000' }
+    ? { flex: 1, width: '100%' as const, height: '100%' as const, backgroundColor: '#000000' }
     : { width, height: (width * 9) / 16, backgroundColor: '#000000' };
 
   useEffect(() => {
@@ -1344,7 +1350,8 @@ export const WatchScreen: React.FC = () => {
       style={[styles.safeArea, { backgroundColor: isExpandedPlayer ? '#000000' : colors.bg }]}
       edges={isExpandedPlayer ? [] : ['top']}
     >
-      <StatusBar hidden={isExpandedPlayer} />
+      <StatusBar hidden={isExpandedPlayer} animated />
+      {!isExpandedPlayer && <HomeHaloBackground />}
 
       {/* Top Header (Hidden in Landscape / Fullscreen) */}
       {!isExpandedPlayer && (

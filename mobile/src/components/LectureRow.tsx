@@ -4,23 +4,19 @@ import { LectureItem } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { spacing, radii } from '../theme/spacing';
 import { Play, FileText, CheckCircle2 } from 'lucide-react-native';
+import { StutosedLogo } from './StutosedLogo';
 
 interface LectureRowProps {
   item: LectureItem;
   index: number;
   isWatched?: boolean;
-  variant?: 'list' | 'grid';
+  variant?: 'list' | 'grid' | 'bento';
   onPress: () => void;
   onToggleWatched?: () => void;
 }
 
 const SLIDE_THEMES: Array<{ bg: string; glow: string; accent: string; pillBg: string }> = [
-  { bg: '#6b2d1c', glow: 'rgba(244, 162, 132, 0.28)', accent: '#f6a88e', pillBg: 'rgba(20, 10, 8, 0.45)' },
-  { bg: '#263163', glow: 'rgba(129, 140, 248, 0.30)', accent: '#a5b4fc', pillBg: 'rgba(12, 16, 36, 0.45)' },
-  { bg: '#13465e', glow: 'rgba(56, 189, 248, 0.28)', accent: '#7dd3fc', pillBg: 'rgba(8, 24, 34, 0.45)' },
-  { bg: '#164d3b', glow: 'rgba(52, 211, 153, 0.26)', accent: '#6ee7b7', pillBg: 'rgba(8, 28, 22, 0.45)' },
-  { bg: '#572043', glow: 'rgba(244, 114, 182, 0.28)', accent: '#f9a8d4', pillBg: 'rgba(28, 8, 22, 0.45)' },
-  { bg: '#5c3814', glow: 'rgba(251, 191, 36, 0.28)', accent: '#fcd34d', pillBg: 'rgba(28, 18, 6, 0.45)' },
+  { bg: '#161412', glow: 'transparent', accent: '#cc785c', pillBg: 'rgba(20, 18, 16, 0.65)' },
 ];
 
 function hashString(input: string): number {
@@ -55,6 +51,16 @@ function getSlideHeadline(label: string): string {
   return cleaned || label.trim() || 'Video Lecture';
 }
 
+function buildThumbCandidates(rawUrl: string | null): string[] {
+  if (!rawUrl) return [];
+  const m = rawUrl.match(/^(https:\/\/videothumbs\.me\/[a-zA-Z0-9]+)(?:_xt|_t)?\.jpg$/i);
+  if (m) {
+    const base = m[1];
+    return [`${base}.jpg`, `${base}_t.jpg`];
+  }
+  return [rawUrl];
+}
+
 export const LectureRow: React.FC<LectureRowProps> = ({
   item,
   index,
@@ -66,15 +72,19 @@ export const LectureRow: React.FC<LectureRowProps> = ({
   const { colors } = useTheme();
   const isPdf = item.type === 'pdf' || item.category === 'pdfs' || (item.url || '').toLowerCase().endsWith('.pdf');
   const [imgLoaded, setImgLoaded] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [candidateIdx, setCandidateIdx] = useState(0);
 
-  const remoteThumb = useMemo(() => {
+  const thumbCandidates = useMemo(() => {
     const candidate = item.thumb || item.preview;
-    if (candidate && candidate.startsWith('http') && !isUnreliablePosterUrl(candidate)) {
-      return candidate;
-    }
-    return getYouTubeThumb(item);
+    const picked =
+      candidate && candidate.startsWith('http') && !isUnreliablePosterUrl(candidate)
+        ? candidate
+        : getYouTubeThumb(item);
+    return buildThumbCandidates(picked);
   }, [item]);
+
+  const remoteThumb = candidateIdx < thumbCandidates.length ? thumbCandidates[candidateIdx] : null;
+  const imgFailed = !remoteThumb;
 
   const slideTheme = useMemo(() => {
     const seed = hashString(`${item.label || ''}-${index}`);
@@ -101,24 +111,26 @@ export const LectureRow: React.FC<LectureRowProps> = ({
             { backgroundColor: slideTheme.glow },
           ]}
         />
-        <View
-          style={{
-            width: isGridMode ? 40 : 28,
-            height: isGridMode ? 40 : 28,
-            borderRadius: isGridMode ? 20 : 14,
-            backgroundColor: 'rgba(255, 255, 255, 0.16)',
-            borderWidth: 1,
-            borderColor: 'rgba(255, 255, 255, 0.3)',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          {isPdf ? (
-            <FileText size={isGridMode ? 17 : 12} color="#ffffff" />
-          ) : (
-            <Play size={isGridMode ? 16 : 11} color="#ffffff" fill="#ffffff" style={{ marginLeft: 1 }} />
-          )}
-        </View>
+        {isPdf ? (
+          <View
+            style={{
+              width: isGridMode ? 40 : 28,
+              height: isGridMode ? 40 : 28,
+              borderRadius: isGridMode ? 20 : 14,
+              backgroundColor: 'rgba(204, 120, 92, 0.14)',
+              borderWidth: 1,
+              borderColor: 'rgba(204, 120, 92, 0.28)',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <FileText size={isGridMode ? 17 : 12} color="#cc785c" />
+          </View>
+        ) : (
+          <View style={{ opacity: 0.75 }}>
+            <StutosedLogo size={isGridMode ? 48 : 30} color="#cc785c" />
+          </View>
+        )}
       </View>
 
       {/* Remote thumbnail overlays only once successfully decoded */}
@@ -131,7 +143,7 @@ export const LectureRow: React.FC<LectureRowProps> = ({
           ]}
           resizeMode="cover"
           onLoad={() => setImgLoaded(true)}
-          onError={() => setImgFailed(true)}
+          onError={() => setCandidateIdx((i) => i + 1)}
         />
       )}
     </View>
@@ -183,6 +195,105 @@ export const LectureRow: React.FC<LectureRowProps> = ({
           >
             <CheckCircle2
               size={16}
+              color={isWatched ? colors.green : colors.border}
+              fill={isWatched ? `${colors.green}20` : 'transparent'}
+            />
+          </TouchableOpacity>
+        </View>
+      </TouchableOpacity>
+    );
+  }
+
+  if (variant === 'bento' && !isPdf) {
+    return (
+      <TouchableOpacity
+        style={{ width: '100%' }}
+        onPress={onPress}
+        activeOpacity={0.82}
+      >
+        {/* Full-width crisp 16:9 thumbnail on top */}
+        <View
+          style={{
+            width: '100%',
+            aspectRatio: 16 / 9,
+            backgroundColor: slideTheme.bg,
+            overflow: 'hidden',
+            position: 'relative',
+          }}
+        >
+          <View style={[styles.slideCanvas, { alignItems: 'center', justifyContent: 'center' }]}>
+            <View style={{ opacity: 0.78 }}>
+              <StutosedLogo size={56} color="#cc785c" />
+            </View>
+          </View>
+          {shouldLoadImage && remoteThumb && (
+            <Image
+              source={{ uri: remoteThumb }}
+              style={[styles.thumbImageOverlay, { opacity: imgLoaded ? 1 : 0 }]}
+              resizeMode="cover"
+              onLoad={() => setImgLoaded(true)}
+              onError={() => setCandidateIdx((i) => i + 1)}
+            />
+          )}
+          <View
+            style={{
+              position: 'absolute',
+              top: 10,
+              left: 10,
+              backgroundColor: 'rgba(18, 17, 16, 0.78)',
+              paddingHorizontal: 9,
+              paddingVertical: 3,
+              borderRadius: radii.pill,
+            }}
+          >
+            <Text style={{ color: '#ffffff', fontSize: 10.5, fontWeight: '800', letterSpacing: 0.4 }}>
+              LECTURE {indexLabel}
+            </Text>
+          </View>
+        </View>
+
+        {/* Title & Mark button cleanly below thumbnail */}
+        <View
+          style={{
+            paddingHorizontal: 14,
+            paddingVertical: 12,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 10,
+          }}
+        >
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text
+              style={{
+                fontSize: 14.5,
+                fontWeight: '700',
+                lineHeight: 20,
+                color: isWatched ? colors.textMuted : colors.text,
+              }}
+              numberOfLines={2}
+            >
+              {item.label}
+            </Text>
+            {Boolean(item.subject) && (
+              <Text
+                style={{ fontSize: 11.5, color: colors.textDim, marginTop: 2 }}
+                numberOfLines={1}
+              >
+                {item.subject}
+              </Text>
+            )}
+          </View>
+
+          <TouchableOpacity
+            style={styles.checkButton}
+            onPress={(e) => {
+              e.stopPropagation?.();
+              onToggleWatched?.();
+            }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <CheckCircle2
+              size={20}
               color={isWatched ? colors.green : colors.border}
               fill={isWatched ? `${colors.green}20` : 'transparent'}
             />

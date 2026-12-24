@@ -3,9 +3,9 @@ import {
   View,
   Text,
   StyleSheet,
-  TouchableOpacity,
   ScrollView,
-  TextInput,
+  TouchableOpacity,
+  Image,
   ActivityIndicator,
   Animated,
   Easing,
@@ -14,52 +14,72 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList, Course, LectureItem } from '../types';
+import { RootStackParamList, Course, LectureItem, CourseTab } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { Header } from '../components/Header';
-import { loadCourseDetails } from '../data/coursesData';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { LectureRow } from '../components/LectureRow';
+import { loadCourseDetails } from '../data/coursesData';
 import { spacing, radii } from '../theme/spacing';
-import {
-  Cpu,
-  GraduationCap,
-  Folder,
-  ArrowLeft,
-  ArrowRight,
-  Search,
-  X,
-  Video,
-} from 'lucide-react-native';
+import { Cpu, ArrowLeft, ArrowRight, Video, Layers } from 'lucide-react-native';
 
 type GateStep = 'branches' | 'institutes' | 'subjects' | 'lectures';
 
+const GATE_ECE_THUMB = require('../../assets/thumbnails/gate/ece.jpg');
+const GATE_MADE_EASY_THUMB = require('../../assets/thumbnails/gate/made-easy.jpg');
+
+const SUBJECT_THUMB_MAP: Record<string, number> = {
+  tab_signals_and_systems: require('../../assets/thumbnails/gate/subjects/signals-and-systems.jpg'),
+  tab_network_theory: require('../../assets/thumbnails/gate/subjects/network-theory.jpg'),
+  tab_control_system: require('../../assets/thumbnails/gate/subjects/control-system.jpg'),
+  tab_edc: require('../../assets/thumbnails/gate/subjects/edc.jpg'),
+  tab_analog_electronics: require('../../assets/thumbnails/gate/subjects/analog-electronics.jpg'),
+  tab_digital_electronics: require('../../assets/thumbnails/gate/subjects/digital-electronics.jpg'),
+  tab_microprocessor: require('../../assets/thumbnails/gate/subjects/microprocessor.jpg'),
+  tab_emt: require('../../assets/thumbnails/gate/subjects/emt.jpg'),
+  tab_measurement: require('../../assets/thumbnails/gate/subjects/measurement.jpg'),
+  tab_engineering_maths: require('../../assets/thumbnails/gate/subjects/engineering-maths.jpg'),
+  tab_mathematics: require('../../assets/thumbnails/gate/subjects/mathematics.jpg'),
+  tab_coa: require('../../assets/thumbnails/gate/subjects/coa.jpg'),
+  tab_ict: require('../../assets/thumbnails/gate/subjects/ict.jpg'),
+  tab_ethics: require('../../assets/thumbnails/gate/subjects/ethics.jpg'),
+  tab_engineering_drawing: require('../../assets/thumbnails/gate/subjects/engineering-drawing.jpg'),
+  tab_energy_environment: require('../../assets/thumbnails/gate/subjects/energy-environment.jpg'),
+  tab_project_management: require('../../assets/thumbnails/gate/subjects/project-management.jpg'),
+  tab_standard_quantity: require('../../assets/thumbnails/gate/subjects/standard-quantity.jpg'),
+  tab_material_science: require('../../assets/thumbnails/gate/subjects/material-science.jpg'),
+  tab_material_science_core: require('../../assets/thumbnails/gate/subjects/material-science-core.jpg'),
+};
+
+const GATE_COURSE_ID = 'gate-ece-made-easy-signal-system';
+
 export const GateScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { colors } = useTheme();
+  const { colors, brandTheme } = useTheme();
   const { watchedMap, markLectureWatched, toggleLectureWatched, recordCourseMemory } = useAuth();
 
   const [step, setStep] = useState<GateStep>('branches');
   const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTabId, setSelectedTabId] = useState<string | null>(null);
 
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const stepSlideX = useRef(new Animated.Value(0)).current;
-  const stepOpacity = useRef(new Animated.Value(1)).current;
+  const layerSlideX = useRef(new Animated.Value(0)).current;
+  const layerOpacity = useRef(new Animated.Value(1)).current;
 
-  const animateStepTransition = useCallback(
+  const animateLayerTransition = useCallback(
     (direction: 'forward' | 'back') => {
-      stepSlideX.setValue(direction === 'forward' ? 28 : -28);
-      stepOpacity.setValue(0.35);
+      layerSlideX.setValue(direction === 'forward' ? 28 : -28);
+      layerOpacity.setValue(0.35);
       Animated.parallel([
-        Animated.timing(stepSlideX, {
+        Animated.timing(layerSlideX, {
           toValue: 0,
           duration: 240,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         }),
-        Animated.timing(stepOpacity, {
+        Animated.timing(layerOpacity, {
           toValue: 1,
           duration: 220,
           easing: Easing.out(Easing.quad),
@@ -68,307 +88,309 @@ export const GateScreen: React.FC = () => {
       ]).start();
       scrollRef.current?.scrollTo({ y: 0, animated: false });
     },
-    [stepSlideX, stepOpacity]
+    [layerSlideX, layerOpacity]
   );
 
-  const goForwardStep = useCallback(
-    (nextStep: GateStep) => {
+  const changeStep = useCallback(
+    (nextStep: GateStep, direction: 'forward' | 'back') => {
       setStep(nextStep);
-      animateStepTransition('forward');
+      animateLayerTransition(direction);
     },
-    [animateStepTransition]
+    [animateLayerTransition]
   );
-
-  const handleBackStep = useCallback((): boolean => {
-    if (step === 'lectures') {
-      setStep('subjects');
-      setSearchQuery('');
-      animateStepTransition('back');
-      return true;
-    }
-    if (step === 'subjects') {
-      setStep('institutes');
-      animateStepTransition('back');
-      return true;
-    }
-    if (step === 'institutes') {
-      setStep('branches');
-      animateStepTransition('back');
-      return true;
-    }
-    return false;
-  }, [step, animateStepTransition]);
 
   useFocusEffect(
     useCallback(() => {
-      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-        return handleBackStep();
-      });
+      const onBackPress = () => {
+        if (step === 'lectures') {
+          changeStep('subjects', 'back');
+          return true;
+        }
+        if (step === 'subjects') {
+          changeStep('institutes', 'back');
+          return true;
+        }
+        if (step === 'institutes') {
+          changeStep('branches', 'back');
+          return true;
+        }
+        return false;
+      };
+      const sub = BackHandler.addEventListener('hardwareBackPress', onBackPress);
       return () => sub.remove();
-    }, [handleBackStep])
+    }, [step, changeStep])
   );
 
   useEffect(() => {
-    let active = true;
-    loadCourseDetails('gate-ece-made-easy-signal-system').then((loaded) => {
-      if (active) {
-        setCourse(loaded);
-        setLoading(false);
-      }
+    loadCourseDetails(GATE_COURSE_ID).then((c) => {
+      setCourse(c);
+      setLoading(false);
     });
-    return () => {
-      active = false;
-    };
   }, []);
 
-  const lectures = useMemo<LectureItem[]>(() => {
-    if (!course?.tabs || course.tabs.length === 0) return [];
-    const all = course.tabs.flatMap((t) => t.items);
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return all;
-    return all.filter((item) => item.label.toLowerCase().includes(q));
-  }, [course, searchQuery]);
+  const subjectTabs: CourseTab[] = useMemo(
+    () => (course?.tabs || []).filter((t) => Array.isArray(t.items) && t.items.length > 0),
+    [course]
+  );
 
-  const onHeaderBackPress = () => {
-    const handled = handleBackStep();
-    if (!handled) {
-      if (navigation.canGoBack()) {
-        navigation.goBack();
-      } else {
-        (navigation as any).navigate('MainTabs', { screen: 'CoursesTab' });
-      }
+  const activeTab: CourseTab | null = useMemo(() => {
+    if (!subjectTabs.length) return null;
+    if (selectedTabId) {
+      const found = subjectTabs.find((t) => t.id === selectedTabId);
+      if (found) return found;
     }
-  };
+    return subjectTabs[0];
+  }, [subjectTabs, selectedTabId]);
+
+  const lectures: LectureItem[] = useMemo(() => activeTab?.items || [], [activeTab]);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={styles.container}
-        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <Animated.View
           style={{
-            opacity: stepOpacity,
-            transform: [{ translateX: stepSlideX }],
+            opacity: layerOpacity,
+            transform: [{ translateX: layerSlideX }],
           }}
         >
           {/* Breadcrumb */}
           <View style={styles.breadcrumbRow}>
-            <TouchableOpacity style={styles.backBtn} onPress={onHeaderBackPress}>
-              <ArrowLeft size={14} color={colors.accent} />
-              <Text style={[styles.backBtnText, { color: colors.accent }]}>Back</Text>
-            </TouchableOpacity>
-            <Text style={{ color: colors.textDim }}>/</Text>
-            <Text style={[styles.breadcrumbText, { color: colors.textMuted }]} numberOfLines={1}>
-              GATE {step !== 'branches' ? '› ECE' : ''}
-              {step === 'subjects' || step === 'lectures' ? ' › Made Easy' : ''}
-              {step === 'lectures' ? ' › Signals & Systems' : ''}
-            </Text>
+            {step === 'branches' ? (
+              <TouchableOpacity
+                style={styles.backBtn}
+                onPress={() => {
+                  if (navigation.canGoBack()) {
+                    navigation.goBack();
+                  } else {
+                    (navigation as any).navigate('MainTabs', { screen: 'CoursesTab' });
+                  }
+                }}
+              >
+                <ArrowLeft size={14} color={colors.accent} />
+                <Text style={[styles.backText, { color: colors.accent }]}>Back</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={styles.backBtn}
+                onPress={() => {
+                  if (step === 'institutes') changeStep('branches', 'back');
+                  else if (step === 'subjects') changeStep('institutes', 'back');
+                  else changeStep('subjects', 'back');
+                }}
+              >
+                <ArrowLeft size={14} color={colors.accent} />
+                <Text style={[styles.backText, { color: colors.accent }]}>
+                  {step === 'institutes'
+                    ? 'GATE'
+                    : step === 'subjects'
+                    ? 'ECE'
+                    : 'Made Easy'}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
 
-          {/* Title Header */}
+          {/* Header */}
           <View style={styles.headerBlock}>
-            <View style={[styles.iconBox, { backgroundColor: 'rgba(245, 158, 11, 0.12)' }]}>
-              <Cpu size={22} color="#f59e0b" />
+            <View style={[styles.headerIconBox, { backgroundColor: 'rgba(204, 120, 92, 0.14)' }]}>
+              <Cpu size={22} color={colors.accent} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.pageTitle, { color: colors.text }]}>
-                {step === 'branches' && 'GATE Engineering Branches'}
-                {step === 'institutes' && 'ECE — Select Coaching Portal'}
-                {step === 'subjects' && 'Made Easy — ECE Subjects'}
-                {step === 'lectures' && 'Signals and Systems (36 Lectures)'}
-              </Text>
-              <Text style={[styles.pageSub, { color: colors.textMuted }]}>
-                {step === 'branches' && 'Select your engineering branch to access curated GATE lectures.'}
-                {step === 'institutes' && 'Choose an educator or institute track.'}
-                {step === 'subjects' && 'Browse structured subject folders with lecture tracking.'}
-                {step === 'lectures' && 'Made Easy premier lectures covering Signals, Fourier, Laplace & Z-Transform.'}
+                {step === 'branches' && 'GATE Engineering'}
+                {step === 'institutes' && 'ECE'}
+                {step === 'subjects' && 'Made Easy — GATE ECE'}
+                {step === 'lectures' && (activeTab?.label || 'Playlist')}
               </Text>
             </View>
           </View>
 
-          {/* STEP 1: BRANCHES */}
+          {/* STEP 1: ECE BRANCH CARD */}
           {step === 'branches' && (
             <TouchableOpacity
               style={[
-                styles.drillCard,
+                styles.thumbCard,
                 { backgroundColor: colors.bgCard, borderColor: colors.border },
               ]}
-              onPress={() => goForwardStep('institutes')}
-              activeOpacity={0.82}
+              onPress={() => changeStep('institutes', 'forward')}
+              activeOpacity={0.84}
             >
-              <View style={styles.drillTop}>
-                <View style={[styles.drillIconBox, { backgroundColor: 'rgba(245,158,11,0.12)' }]}>
-                  <Cpu size={22} color="#f59e0b" />
-                </View>
-                <View style={[styles.pillBadge, { backgroundColor: 'rgba(245,158,11,0.12)' }]}>
-                  <Text style={[styles.pillBadgeText, { color: '#f59e0b' }]}>ECE Branch</Text>
+              <View style={styles.thumbWrap}>
+                <Image source={GATE_ECE_THUMB} style={styles.thumbImg} resizeMode="cover" />
+                {brandTheme === 'stumaa' && (
+                  <View
+                    pointerEvents="none"
+                    style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(168, 85, 247, 0.28)' }]}
+                  />
+                )}
+                <View style={styles.thumbPill}>
+                  <Layers size={11} color="#f5f1e8" />
+                  <Text style={styles.thumbPillText}>Active Track</Text>
                 </View>
               </View>
-              <Text style={[styles.drillTitle, { color: colors.text }]}>
-                Electronics &amp; Communication (ECE)
-              </Text>
-              <Text style={[styles.drillDesc, { color: colors.textMuted }]}>
-                Structured GATE ECE core subjects with full high-definition lecture playlists.
-              </Text>
-              <View style={[styles.drillFooter, { borderTopColor: colors.borderSubtle }]}>
-                <Text style={[styles.drillFooterMeta, { color: colors.textDim }]}>
-                  1 Premier Institute Available
+              <View style={styles.cardBody}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>
+                  ECE (Electronics &amp; Communication)
                 </Text>
-                <View style={styles.exploreRow}>
-                  <Text style={[styles.exploreText, { color: colors.accent }]}>Open Branch</Text>
+                <View style={[styles.cardFooter, { borderTopColor: colors.borderSubtle }]}>
+                  <Text style={[styles.footerCta, { color: colors.accent }]}>Open ECE</Text>
                   <ArrowRight size={14} color={colors.accent} />
                 </View>
               </View>
             </TouchableOpacity>
           )}
 
-          {/* STEP 2: INSTITUTES */}
+          {/* STEP 2: MADE EASY CARD */}
           {step === 'institutes' && (
             <TouchableOpacity
               style={[
-                styles.drillCard,
+                styles.thumbCard,
                 { backgroundColor: colors.bgCard, borderColor: colors.border },
               ]}
-              onPress={() => goForwardStep('subjects')}
-              activeOpacity={0.82}
+              onPress={() => changeStep('subjects', 'forward')}
+              activeOpacity={0.84}
             >
-              <View style={styles.drillTop}>
-                <View style={[styles.drillIconBox, { backgroundColor: colors.govtDim }]}>
-                  <GraduationCap size={22} color={colors.govtIndigo} />
-                </View>
-                <View style={[styles.pillBadge, { backgroundColor: colors.govtDim }]}>
-                  <Text style={[styles.pillBadgeText, { color: colors.govtIndigo }]}>
-                    Premier Batch
+              <View style={styles.thumbWrap}>
+                <Image source={GATE_MADE_EASY_THUMB} style={styles.thumbImg} resizeMode="cover" />
+                {brandTheme === 'stumaa' && (
+                  <View
+                    pointerEvents="none"
+                    style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(168, 85, 247, 0.28)' }]}
+                  />
+                )}
+                <View style={styles.thumbPill}>
+                  <Layers size={11} color="#f5f1e8" />
+                  <Text style={styles.thumbPillText}>
+                    {subjectTabs.length || 8} Subjects
                   </Text>
                 </View>
               </View>
-              <Text style={[styles.drillTitle, { color: colors.text }]}>Made Easy Education</Text>
-              <Text style={[styles.drillDesc, { color: colors.textMuted }]}>
-                Complete subject modules taught by senior Made Easy GATE faculty.
-              </Text>
-              <View style={[styles.drillFooter, { borderTopColor: colors.borderSubtle }]}>
-                <Text style={[styles.drillFooterMeta, { color: colors.textDim }]}>
-                  1 Subject Ready
-                </Text>
-                <View style={styles.exploreRow}>
-                  <Text style={[styles.exploreText, { color: colors.govtIndigo }]}>
-                    Open Portal
-                  </Text>
-                  <ArrowRight size={14} color={colors.govtIndigo} />
-                </View>
-              </View>
-            </TouchableOpacity>
-          )}
-
-          {/* STEP 3: SUBJECTS */}
-          {step === 'subjects' && (
-            <TouchableOpacity
-              style={[
-                styles.drillCard,
-                { backgroundColor: colors.bgCard, borderColor: colors.border },
-              ]}
-              onPress={() => goForwardStep('lectures')}
-              activeOpacity={0.82}
-            >
-              <View style={styles.drillTop}>
-                <View style={[styles.drillIconBox, { backgroundColor: 'rgba(204,120,92,0.12)' }]}>
-                  <Folder size={22} color={colors.accent} />
-                </View>
-                <View style={[styles.pillBadge, { backgroundColor: 'rgba(204,120,92,0.12)' }]}>
-                  <Video size={12} color={colors.accent} />
-                  <Text style={[styles.pillBadgeText, { color: colors.accent }]}>
-                    {course?.stats?.videos || 36} Lectures
-                  </Text>
-                </View>
-              </View>
-              <Text style={[styles.drillTitle, { color: colors.text }]}>
-                Signals and Systems
-              </Text>
-              <Text style={[styles.drillDesc, { color: colors.textMuted }]}>
-                Continuous &amp; Discrete Signals, LTI Systems, Fourier Series/Transform, Laplace,
-                Z-Transform &amp; Sampling.
-              </Text>
-              <View style={[styles.drillFooter, { borderTopColor: colors.borderSubtle }]}>
-                <Text style={[styles.drillFooterMeta, { color: colors.textDim }]}>
-                  Full Video Series
-                </Text>
-                <View style={styles.exploreRow}>
-                  <Text style={[styles.exploreText, { color: colors.accent }]}>
-                    Open Lectures
-                  </Text>
+              <View style={styles.cardBody}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>Made Easy</Text>
+                <View style={[styles.cardFooter, { borderTopColor: colors.borderSubtle }]}>
+                  <Text style={[styles.footerCta, { color: colors.accent }]}>Open Made Easy</Text>
                   <ArrowRight size={14} color={colors.accent} />
                 </View>
               </View>
             </TouchableOpacity>
           )}
 
-          {/* STEP 4: LECTURES */}
-          {step === 'lectures' && (
-            <View>
-              <View
-                style={[
-                  styles.searchWrap,
-                  { backgroundColor: colors.bgCard, borderColor: colors.border },
-                ]}
-              >
-                <Search size={16} color={colors.textDim} />
-                <TextInput
-                  style={[styles.searchInput, { color: colors.text }]}
-                  placeholder="Search Signals & Systems lectures..."
-                  placeholderTextColor={colors.textDim}
-                  value={searchQuery}
-                  onChangeText={setSearchQuery}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                />
-                {searchQuery.length > 0 && (
-                  <TouchableOpacity onPress={() => setSearchQuery('')}>
-                    <X size={16} color={colors.textDim} />
-                  </TouchableOpacity>
-                )}
-              </View>
-
+          {/* STEP 3: ALL 8 MADE EASY SUBJECT CARDS */}
+          {step === 'subjects' && (
+            <View style={{ gap: 14 }}>
               {loading ? (
                 <ActivityIndicator size="large" color={colors.accent} style={{ marginTop: 32 }} />
               ) : (
-                <View>
+                subjectTabs.map((tab) => {
+                  const subjThumb = SUBJECT_THUMB_MAP[tab.id] || GATE_MADE_EASY_THUMB;
+                  return (
+                    <TouchableOpacity
+                      key={tab.id}
+                      style={[
+                        styles.thumbCard,
+                        { backgroundColor: colors.bgCard, borderColor: colors.border },
+                      ]}
+                      onPress={() => {
+                        setSelectedTabId(tab.id);
+                        changeStep('lectures', 'forward');
+                      }}
+                      activeOpacity={0.84}
+                    >
+                      <View style={styles.thumbWrap}>
+                        <Image source={subjThumb} style={styles.thumbImg} resizeMode="cover" />
+                        {brandTheme === 'stumaa' && (
+                          <View
+                            pointerEvents="none"
+                            style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(168, 85, 247, 0.28)' }]}
+                          />
+                        )}
+                        <View style={styles.thumbPill}>
+                          <Video size={11} color="#f5f1e8" />
+                          <Text style={styles.thumbPillText}>
+                            {tab.items.length} {tab.items.length === 1 ? 'Lecture' : 'Lectures'}
+                          </Text>
+                        </View>
+                      </View>
+                      <View style={styles.cardBody}>
+                        <Text style={[styles.cardTitle, { color: colors.text }]}>
+                          {tab.label}
+                        </Text>
+                        <View style={[styles.cardFooter, { borderTopColor: colors.borderSubtle }]}>
+                          <Text style={[styles.footerCta, { color: colors.accent }]}>
+                            Open Playlist
+                          </Text>
+                          <ArrowRight size={14} color={colors.accent} />
+                        </View>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })
+              )}
+            </View>
+          )}
+
+          {/* STEP 4: SELECTED SUBJECT PLAYLIST */}
+          {step === 'lectures' && (
+            <View>
+              {loading ? (
+                <ActivityIndicator size="large" color={colors.accent} style={{ marginTop: 32 }} />
+              ) : (
+                <View style={{ gap: 12 }}>
                   {lectures.map((item, idx) => {
-                    const watchKey = item.links?.url || item.url || item.id || `${idx}`;
+                    const watchKey = item.url || item.links?.url || item.id || `${idx}`;
+                    const subjThumbUri = item.thumb || item.preview || undefined;
                     return (
                       <LectureRow
                         key={watchKey}
                         item={item}
                         index={idx}
+                        variant="bento"
                         isWatched={!!watchedMap[watchKey]}
                         onToggleWatched={() =>
-                          toggleLectureWatched('gate-ece-made-easy-signal-system', watchKey)
+                          toggleLectureWatched(GATE_COURSE_ID, watchKey, {
+                            label: item.label,
+                            courseName: activeTab ? `Made Easy — ${activeTab.label}` : course?.name,
+                            thumb: subjThumbUri,
+                            tabId: activeTab?.id || 'videos',
+                          })
                         }
                         onPress={() => {
-                          markLectureWatched('gate-ece-made-easy-signal-system', watchKey);
-                          if (
-                            item.type !== 'pdf' &&
-                            item.category !== 'pdfs' &&
-                            !(item.url || '').toLowerCase().endsWith('.pdf')
-                          ) {
-                            recordCourseMemory({
-                              courseId: 'gate-ece-made-easy-signal-system',
-                              courseName: course?.name,
-                              lectureTitle: item.label,
-                              tabId: 'all',
-                              url: watchKey,
-                              timestamp: Date.now(),
-                            });
-                          }
                           navigation.navigate('Watch', {
                             lecture: item,
-                            courseId: 'gate-ece-made-easy-signal-system',
-                            courseTitle: course?.name || 'GATE ECE Signals & Systems',
+                            courseId: GATE_COURSE_ID,
+                            courseTitle: activeTab ? `Made Easy — ${activeTab.label}` : (course?.name || 'Made Easy'),
+                            tabId: activeTab?.id || 'videos',
+                            initialIndex: idx,
                           });
+                          setTimeout(() => {
+                            markLectureWatched(GATE_COURSE_ID, watchKey, {
+                              label: item.label,
+                              courseName: activeTab ? `Made Easy — ${activeTab.label}` : course?.name,
+                              thumb: subjThumbUri,
+                              tabId: activeTab?.id || 'videos',
+                            });
+                            if (
+                              item.type !== 'pdf' &&
+                              item.category !== 'pdfs' &&
+                              !(item.url || '').toLowerCase().endsWith('.pdf')
+                            ) {
+                              recordCourseMemory({
+                                courseId: GATE_COURSE_ID,
+                                courseName: activeTab ? `Made Easy — ${activeTab.label}` : course?.name,
+                                lectureTitle: item.label,
+                                tabId: activeTab?.id || 'videos',
+                                url: watchKey,
+                                timestamp: Date.now(),
+                              });
+                            }
+                          }, 150);
                         }}
                       />
                     );
@@ -388,129 +410,95 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    padding: spacing.base,
+    padding: spacing.lg,
     paddingBottom: 120,
   },
   breadcrumbRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     marginBottom: 12,
   },
   backBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 6,
   },
-  backBtnText: {
-    fontSize: 13,
+  backText: {
+    fontSize: 13.5,
     fontWeight: '700',
-  },
-  breadcrumbText: {
-    fontSize: 12.5,
-    fontWeight: '600',
-    flex: 1,
   },
   headerBlock: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     gap: 12,
     marginBottom: 18,
   },
-  iconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: radii.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pageTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    marginBottom: 4,
-  },
-  pageSub: {
-    fontSize: 13,
-    lineHeight: 18.5,
-  },
-  drillCard: {
-    borderRadius: radii.xl,
-    borderWidth: 1,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  drillTop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 14,
-  },
-  drillIconBox: {
+  headerIconBox: {
     width: 44,
     height: 44,
     borderRadius: radii.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pillBadge: {
+  pageTitle: {
+    fontSize: 21,
+    fontWeight: '800',
+    letterSpacing: -0.3,
+  },
+  thumbCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  thumbWrap: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    backgroundColor: '#141210',
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  thumbImg: {
+    width: '100%',
+    height: '100%',
+  },
+  thumbPill: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 11,
-    paddingVertical: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderRadius: radii.pill,
-  },
-  pillBadgeText: {
-    fontSize: 11.5,
-    fontWeight: '700',
-  },
-  drillTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 6,
-  },
-  drillDesc: {
-    fontSize: 13,
-    lineHeight: 19,
-    marginBottom: 16,
-  },
-  drillFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderTopWidth: 1,
-    paddingTop: 12,
-  },
-  drillFooterMeta: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  exploreRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  exploreText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  searchWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderRadius: radii.md,
+    backgroundColor: 'rgba(18, 17, 16, 0.78)',
     borderWidth: 1,
-    paddingHorizontal: 14,
-    height: 44,
-    marginBottom: 14,
+    borderColor: 'rgba(255, 255, 255, 0.18)',
   },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    paddingVertical: 0,
+  thumbPillText: {
+    color: '#f5f1e8',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  cardBody: {
+    padding: 16,
+  },
+  cardTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+    marginBottom: 12,
+    letterSpacing: -0.2,
+  },
+  cardFooter: {
+    paddingTop: 10,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 5,
+  },
+  footerCta: {
+    fontSize: 12.5,
+    fontWeight: '700',
   },
 });

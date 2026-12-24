@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -13,6 +14,7 @@ import { RootStackParamList } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { CourseCard } from '../components/CourseCard';
 import {
   INITIAL_COURSES,
@@ -42,6 +44,7 @@ export const LibraryScreen: React.FC = () => {
   const {
     user,
     watchedMap,
+    watchedMeta,
     bookmarks,
     savedVideos,
     lastPlayed,
@@ -122,18 +125,23 @@ export const LibraryScreen: React.FC = () => {
 
   const suggestedCourses = useMemo(() => {
     void catalogVersion;
-    const preferredIds = ['parmar-gk-3-0', 'banking-quant-hero', 'maths-spl-b43', 'english-spl'];
-    const matched = preferredIds
-      .map((id) => getCourseById(id))
-      .filter((c): c is NonNullable<typeof c> => Boolean(c));
-    return (matched.length > 0 ? matched : INITIAL_COURSES.slice(0, 4)).slice(0, 4);
+    const withRealThumb = (c: { thumb?: string }) =>
+      /\.(jpe?g|png|webp)(\?|$)/i.test(c.thumb || '') ? 1 : 0;
+    return [...INITIAL_COURSES]
+      .sort((a, b) => {
+        const aTime = Date.parse((a as { addedAt?: string }).addedAt || '') || 0;
+        const bTime = Date.parse((b as { addedAt?: string }).addedAt || '') || 0;
+        if (bTime !== aTime) return bTime - aTime;
+        return withRealThumb(b) - withRealThumb(a);
+      })
+      .slice(0, 4);
   }, [catalogVersion]);
 
   const renderSuggestedBatches = () => (
     <View style={styles.suggestedSection}>
       <View style={styles.suggestedHeader}>
         <Text style={[styles.suggestedTitle, { color: colors.text }]}>
-          Suggested Batches to Explore
+          Latest Batches to Explore
         </Text>
         <TouchableOpacity
           style={styles.viewAllBtn}
@@ -184,6 +192,7 @@ export const LibraryScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
@@ -376,17 +385,43 @@ export const LibraryScreen: React.FC = () => {
             )}
 
             {watchedEntries.length > 0 ? (
-              watchedEntries.slice(0, 30).map(([watchKey, timestamp]) => {
+              watchedEntries.slice(0, 60).map(([watchKey, timestamp]) => {
                 const match = watchedLookup[watchKey];
-                const cleanTitle = match?.label || 'Watched Lecture';
+                const meta = watchedMeta[watchKey];
+                const cleanTitle =
+                  match?.label || meta?.label || (match?.courseName ? 'Lecture' : 'Watched Lecture');
+                const courseLabel =
+                  match?.courseName ||
+                  meta?.courseName ||
+                  (meta?.courseId ? getCourseById(meta.courseId)?.name : undefined);
+                const courseObj =
+                  meta?.courseId ? getCourseById(meta.courseId) : match?.courseId ? getCourseById(match.courseId) : undefined;
+                const rawThumb = meta?.thumb || match?.thumb || courseObj?.thumb || '';
+                const hasRealThumb = /^https?:\/\//i.test(rawThumb);
+                const localThumbMap: Record<string, number> = {
+                  '/thumbnails/banking-quant-hero.jpg': require('../../assets/thumbnails/banking-quant-hero.jpg'),
+                  '/thumbnails/maths-hero-2026.jpg': require('../../assets/thumbnails/maths-hero-2026.jpg'),
+                  '/thumbnails/perfection-12-0.jpg': require('../../assets/thumbnails/perfection-12-0.jpg'),
+                };
+                const localThumbSource = localThumbMap[rawThumb] || (courseObj?.thumb ? localThumbMap[courseObj.thumb] : undefined);
+                const dt = new Date(timestamp);
+                const today = new Date();
+                const isToday = dt.toDateString() === today.toDateString();
+                const timeStr = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const dateStr = isToday
+                  ? `Today · ${timeStr}`
+                  : `${dt.toLocaleDateString()} · ${timeStr}`;
+
+                const canOpen = Boolean(match || (meta?.courseId && watchKey));
+
                 return (
                   <TouchableOpacity
                     key={watchKey}
                     style={[
-                      styles.historyRow,
+                      styles.ytHistoryCard,
                       { backgroundColor: colors.bgCard, borderColor: colors.border },
                     ]}
-                    activeOpacity={match ? 0.78 : 1}
+                    activeOpacity={canOpen ? 0.78 : 1}
                     onPress={() => {
                       if (match) {
                         navigation.navigate('Watch', {
@@ -395,17 +430,73 @@ export const LibraryScreen: React.FC = () => {
                           courseTitle: match.courseName,
                           tabId: match.tabId,
                         });
+                      } else if (meta?.courseId) {
+                        navigation.navigate('Watch', {
+                          lecture: {
+                            id: watchKey,
+                            label: cleanTitle,
+                            url: watchKey,
+                            type: 'external',
+                            thumb: hasRealThumb ? rawThumb : undefined,
+                          },
+                          courseId: meta.courseId,
+                          courseTitle: courseLabel || meta.courseId,
+                          tabId: meta.tabId,
+                        });
                       }
                     }}
                   >
-                    <CheckCircle2 size={17} color={colors.green} />
-                    <View style={{ flex: 1 }}>
-                      <Text style={[styles.historyLabel, { color: colors.text }]} numberOfLines={1}>
+                    {/* YouTube-style 16:9 Thumbnail */}
+                    <View
+                      style={[
+                        styles.ytThumbWrap,
+                        { backgroundColor: colors.bgCardSubtle },
+                      ]}
+                    >
+                      {hasRealThumb ? (
+                        <Image
+                          source={{ uri: rawThumb }}
+                          style={styles.ytThumbImg}
+                          resizeMode="cover"
+                        />
+                      ) : localThumbSource ? (
+                        <Image
+                          source={localThumbSource}
+                          style={styles.ytThumbImg}
+                          resizeMode="cover"
+                        />
+                      ) : (
+                        <View style={styles.ytThumbFallback}>
+                          <Play size={18} color={colors.accent} fill={colors.accent} />
+                        </View>
+                      )}
+                      <View style={styles.ytThumbBadge}>
+                        <CheckCircle2 size={10} color="#ffffff" />
+                        <Text style={styles.ytThumbBadgeText}>Watched</Text>
+                      </View>
+                    </View>
+
+                    {/* Details */}
+                    <View style={styles.ytHistoryMeta}>
+                      <Text
+                        style={[styles.ytHistoryTitle, { color: colors.text }]}
+                        numberOfLines={2}
+                      >
                         {cleanTitle}
                       </Text>
-                      <Text style={[styles.historyTime, { color: colors.textDim }]} numberOfLines={1}>
-                        {match?.courseName ? `${match.courseName} • ` : ''}
-                        Completed {new Date(timestamp).toLocaleDateString()}
+                      {Boolean(courseLabel) && (
+                        <Text
+                          style={[styles.ytHistoryCourse, { color: colors.textMuted }]}
+                          numberOfLines={1}
+                        >
+                          {courseLabel}
+                        </Text>
+                      )}
+                      <Text
+                        style={[styles.ytHistoryDate, { color: colors.textDim }]}
+                        numberOfLines={1}
+                      >
+                        {dateStr}
                       </Text>
                     </View>
                   </TouchableOpacity>
@@ -746,6 +837,67 @@ const styles = StyleSheet.create({
     padding: 13,
     borderRadius: radii.md,
     borderWidth: 1,
+  },
+  ytHistoryCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 10,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+  },
+  ytThumbWrap: {
+    width: 128,
+    height: 74,
+    borderRadius: radii.md,
+    overflow: 'hidden',
+    position: 'relative',
+    flexShrink: 0,
+  },
+  ytThumbImg: {
+    width: '100%',
+    height: '100%',
+  },
+  ytThumbFallback: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(204, 120, 92, 0.12)',
+  },
+  ytThumbBadge: {
+    position: 'absolute',
+    bottom: 5,
+    right: 5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: 'rgba(18, 17, 16, 0.78)',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: radii.pill,
+  },
+  ytThumbBadgeText: {
+    color: '#ffffff',
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  ytHistoryMeta: {
+    flex: 1,
+    justifyContent: 'center',
+    gap: 3,
+  },
+  ytHistoryTitle: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    lineHeight: 18,
+  },
+  ytHistoryCourse: {
+    fontSize: 11.5,
+    fontWeight: '600',
+  },
+  ytHistoryDate: {
+    fontSize: 10.5,
+    marginTop: 1,
   },
   historyLabel: {
     fontSize: 13,

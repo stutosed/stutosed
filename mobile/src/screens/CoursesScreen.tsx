@@ -6,6 +6,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { FadeInView } from '../components/FadeInView';
 import { spacing, radii } from '../theme/spacing';
 import { Layers, Landmark, Cpu, ArrowLeft, ArrowRight } from 'lucide-react-native';
@@ -16,6 +17,7 @@ export const CoursesScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
@@ -103,7 +105,7 @@ export const CoursesScreen: React.FC = () => {
               </View>
               <View style={[styles.portalBadge, { backgroundColor: 'rgba(245, 158, 11, 0.12)' }]}>
                 <Text style={[styles.portalBadgeText, { color: '#d97706' }]}>
-                  ECE • 36 Lectures
+                  ECE • 8 Subjects
                 </Text>
               </View>
             </View>
@@ -112,8 +114,8 @@ export const CoursesScreen: React.FC = () => {
               GATE
             </Text>
             <Text style={[styles.portalDesc, { color: colors.textMuted }]}>
-              Structured GATE ECE preparation featuring Made Easy Signals &amp; Systems full video
-              series, Fourier, Laplace &amp; Z-Transform.
+              Structured GATE ECE preparation featuring Made Easy modules across Engineering Maths,
+              Analog, Digital, Microprocessor, Measurement, EMT &amp; Material Science.
             </Text>
 
             <View style={[styles.portalFooter, { justifyContent: 'flex-end' }]}>

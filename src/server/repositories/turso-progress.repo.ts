@@ -5,6 +5,37 @@ export interface WatchHistoryRecord {
   lecture_url: string;
   course_id: string;
   watched_at: string;
+  lecture_title?: string;
+  course_name?: string;
+  thumb_url?: string;
+  tab_id?: string;
+}
+
+export interface WatchHistoryMeta {
+  lectureTitle?: string;
+  courseName?: string;
+  thumbUrl?: string;
+  tabId?: string;
+}
+
+let watchMetaColumnsReady = false;
+
+async function ensureWatchHistoryMetaColumns(): Promise<void> {
+  if (watchMetaColumnsReady) return;
+  const cols = [
+    'ALTER TABLE user_watch_history ADD COLUMN lecture_title TEXT',
+    'ALTER TABLE user_watch_history ADD COLUMN course_name TEXT',
+    'ALTER TABLE user_watch_history ADD COLUMN thumb_url TEXT',
+    'ALTER TABLE user_watch_history ADD COLUMN tab_id TEXT',
+  ];
+  for (const sql of cols) {
+    try {
+      await turso.execute(sql);
+    } catch {
+      // Column likely already exists — safe to ignore
+    }
+  }
+  watchMetaColumnsReady = true;
 }
 
 export interface VideoProgressRecord {
@@ -34,18 +65,34 @@ export interface UserProfileRecord {
 }
 
 /**
- * 1. WATCH HISTORY
+ * 1. WATCH HISTORY (30-day rolling retention + optional metadata)
  */
 export async function getWatchHistory(userId: string): Promise<WatchHistoryRecord[]> {
   try {
+    await ensureWatchHistoryMetaColumns();
+    // Auto-prune watch history older than 1 month (30 days)
+    try {
+      await turso.execute({
+        sql: "DELETE FROM user_watch_history WHERE user_id = ? AND watched_at < datetime('now', '-30 days')",
+        args: [userId],
+      });
+    } catch {}
+
     const res = await turso.execute({
-      sql: 'SELECT lecture_url, course_id, watched_at FROM user_watch_history WHERE user_id = ? ORDER BY watched_at DESC',
+      sql: `SELECT lecture_url, course_id, watched_at, lecture_title, course_name, thumb_url, tab_id
+            FROM user_watch_history
+            WHERE user_id = ? AND watched_at >= datetime('now', '-30 days')
+            ORDER BY watched_at DESC`,
       args: [userId],
     });
     return res.rows.map((r: any) => ({
       lecture_url: String(r.lecture_url),
       course_id: String(r.course_id),
       watched_at: String(r.watched_at),
+      lecture_title: r.lecture_title ? String(r.lecture_title) : undefined,
+      course_name: r.course_name ? String(r.course_name) : undefined,
+      thumb_url: r.thumb_url ? String(r.thumb_url) : undefined,
+      tab_id: r.tab_id ? String(r.tab_id) : undefined,
     }));
   } catch (err) {
     console.error('[turso] getWatchHistory error:', err);
@@ -56,15 +103,38 @@ export async function getWatchHistory(userId: string): Promise<WatchHistoryRecor
 export async function upsertWatchHistory(
   userId: string,
   courseId: string,
-  lectureUrl: string
+  lectureUrl: string,
+  meta?: WatchHistoryMeta
 ): Promise<void> {
   try {
+    await ensureWatchHistoryMetaColumns();
     await turso.execute({
-      sql: `INSERT INTO user_watch_history (user_id, course_id, lecture_url, watched_at)
-            VALUES (?, ?, ?, datetime('now'))
-            ON CONFLICT(user_id, lecture_url) DO UPDATE SET watched_at = datetime('now')`,
-      args: [userId, courseId || 'unknown', lectureUrl],
+      sql: `INSERT INTO user_watch_history (user_id, course_id, lecture_url, watched_at, lecture_title, course_name, thumb_url, tab_id)
+            VALUES (?, ?, ?, datetime('now'), ?, ?, ?, ?)
+            ON CONFLICT(user_id, lecture_url) DO UPDATE SET
+              watched_at = datetime('now'),
+              course_id = excluded.course_id,
+              lecture_title = COALESCE(excluded.lecture_title, user_watch_history.lecture_title),
+              course_name = COALESCE(excluded.course_name, user_watch_history.course_name),
+              thumb_url = COALESCE(excluded.thumb_url, user_watch_history.thumb_url),
+              tab_id = COALESCE(excluded.tab_id, user_watch_history.tab_id)`,
+      args: [
+        userId,
+        courseId || 'unknown',
+        lectureUrl,
+        meta?.lectureTitle?.trim() || null,
+        meta?.courseName?.trim() || null,
+        meta?.thumbUrl?.trim() || null,
+        meta?.tabId?.trim() || null,
+      ],
     });
+    // Prune records older than 30 days on write as well
+    try {
+      await turso.execute({
+        sql: "DELETE FROM user_watch_history WHERE user_id = ? AND watched_at < datetime('now', '-30 days')",
+        args: [userId],
+      });
+    } catch {}
   } catch (err) {
     console.error('[turso] upsertWatchHistory error:', err);
   }

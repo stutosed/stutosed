@@ -115,19 +115,46 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     };
   }, [watchedMap]);
 
-  const suggestedCourses = useMemo(() => {
-    const preferredIds = ['parmar', 'banking-quant-hero', 'maths-spl-b43', 'english-spl'];
-    const picked = preferredIds
-      .map((id) => INITIAL_COURSES.find((c) => c.id === id))
-      .filter((c): c is Course => Boolean(c));
-    return picked.length > 0 ? picked : INITIAL_COURSES.slice(0, 4);
+  const [liveCourses, setLiveCourses] = useState<Course[]>(INITIAL_COURSES);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/v1/courses?_ts=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const list = json?.data?.courses || json?.courses;
+        if (active && Array.isArray(list) && list.length > 0) {
+          setLiveCourses(list);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const suggestedCourses = useMemo(() => {
+    const withRealThumb = (c: Course) =>
+      /\.(jpe?g|png|webp)(\?|$)/i.test(c.thumb || '') ? 1 : 0;
+    const rank = (c: Course) => {
+      const hasAdded = (c as Course & { addedAt?: string }).addedAt ? 2 : 0;
+      return hasAdded + withRealThumb(c);
+    };
+    return [...liveCourses]
+      .sort((a, b) => {
+        const aTime = Date.parse((a as Course & { addedAt?: string }).addedAt || '') || 0;
+        const bTime = Date.parse((b as Course & { addedAt?: string }).addedAt || '') || 0;
+        if (bTime !== aTime) return bTime - aTime;
+        return rank(b) - rank(a);
+      })
+      .slice(0, 4);
+  }, [liveCourses]);
 
   const renderSuggestedBatches = () => (
     <div style={{ marginTop: '28px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
-          Suggested Batches to Explore
+          Latest Batches to Explore
         </h3>
         <button
           onClick={onExploreCourses}

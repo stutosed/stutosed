@@ -1,0 +1,581 @@
+{
+  "id": "parmar-english-toppers",
+  "name": "Parmar's English Toppers Batch",
+  "subname": "Complete English · Parmar Sir",
+  "teacher": "Parmar Sir",
+  "subject": "English",
+  "category": "gov-exams",
+  "thumb": "/thumbnails/govt/english.jpg",
+  "desc": "Parmar's English Toppers Batch — Grammar, Vocabulary & Comprehension by Parmar Sir.",
+  "isFolderMode": true,
+  "stats": {
+    "videos": 23,
+    "resources": 0
+  },
+  "tabs": [
+    {
+      "id": "tab_parmar_english_toppers_batch",
+      "label": "Parmar English Toppers Batch",
+      "subname": "",
+      "items": [
+        {
+          "id": "parmar-english-toppers_parmar_english_toppers_batch_1",
+          "label": "001 - Parmar English Toppers Batch - Strategy",
+          "url": "https://bysejikuar.com/e/3vr00t7i2evh",
+          "type": "external",
+          "category": "videos",
+          "subject": "Parmar English Toppers Batch",
+          "folderName": "Parmar English Toppers Batch",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/3vr00t7i2evh",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/p72I45Lm6WcAM",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/3vr00t7i2evh.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tab_samvaad",
+      "label": "Samvaad",
+      "subname": "",
+      "items": [
+        {
+          "id": "parmar-english-toppers_samvaad_1",
+          "label": "002 - Samvaad - Session-1",
+          "url": "https://bysejikuar.com/e/xw16q5d0cnzn",
+          "type": "external",
+          "category": "videos",
+          "subject": "Samvaad",
+          "folderName": "Samvaad",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/xw16q5d0cnzn",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/jytY3JLcYpdtK",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/xw16q5d0cnzn.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tab_grammar",
+      "label": "Grammar",
+      "subname": "",
+      "items": [
+        {
+          "id": "parmar-english-toppers_grammar_1",
+          "label": "003 - Grammar - Lecture-1 Basics Of English",
+          "url": "https://bysejikuar.com/e/o7b6saezjiu5",
+          "type": "external",
+          "category": "videos",
+          "subject": "Grammar",
+          "folderName": "Grammar",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/o7b6saezjiu5",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/npsCXFiINLCBm",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/o7b6saezjiu5.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_grammar_2",
+          "label": "004 - Grammar - Lecture-2 Basics Of English",
+          "url": "https://bysejikuar.com/e/ae9n1gbagrc7",
+          "type": "external",
+          "category": "videos",
+          "subject": "Grammar",
+          "folderName": "Grammar",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ae9n1gbagrc7",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/DeN4zVNvEGJMm",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ae9n1gbagrc7.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_grammar_3",
+          "label": "005 - Grammar - Lecture-3 Basics Of English",
+          "url": "https://bysejikuar.com/e/byglw6hkcsb0",
+          "type": "external",
+          "category": "videos",
+          "subject": "Grammar",
+          "folderName": "Grammar",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/byglw6hkcsb0",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/byFWeC1BIPLMn",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/byglw6hkcsb0.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tab_lecture",
+      "label": "Lecture",
+      "subname": "",
+      "items": [
+        {
+          "id": "parmar-english-toppers_lecture_1",
+          "label": "006 - Lecture-1 Determiners",
+          "url": "https://bysejikuar.com/e/juobni4k7pyh",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/juobni4k7pyh",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Be3hyBYzGAMEq",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/juobni4k7pyh.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_2",
+          "label": "007 - Lecture-2 Determiners",
+          "url": "https://bysejikuar.com/e/oz4iabdxh87u",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/oz4iabdxh87u",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/NyzqAwFaG5PvL",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/oz4iabdxh87u.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_3",
+          "label": "008 - Lecture-3 Determiners",
+          "url": "https://bysejikuar.com/e/vcb4s7qyuc57",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/vcb4s7qyuc57",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/XPCKdsi1the9W",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/vcb4s7qyuc57.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_4",
+          "label": "009 - Lecture-4 Determiners",
+          "url": "https://bysejikuar.com/e/rrmodswkokeo",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/rrmodswkokeo",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/vUvkd1LvML8tc",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/rrmodswkokeo.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_5",
+          "label": "010 - Lecture-1 One Word Substitution",
+          "url": "https://bysejikuar.com/e/2btvetzdd52l",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/2btvetzdd52l",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/bWNauWtL7FVxw",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/2btvetzdd52l.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_6",
+          "label": "011 - Lecture-2 One Word Substitution",
+          "url": "https://bysejikuar.com/e/d6us21o13pqu",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/d6us21o13pqu",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Xo8YDSBfGNM6i",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/d6us21o13pqu.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_7",
+          "label": "012 - Lecture-3 One Word Substitution",
+          "url": "https://bysejikuar.com/e/r2nywlq5rk19",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/r2nywlq5rk19",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/qZBvwdczc2o6m",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/r2nywlq5rk19.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_8",
+          "label": "013 - Lecture-4 One Word Substitution",
+          "url": "https://bysejikuar.com/e/x9brv1xsgxmg",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/x9brv1xsgxmg",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/Fhm7fwLqooyrX",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/x9brv1xsgxmg.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_9",
+          "label": "014 - Lecture-5 One Word Substitution",
+          "url": "https://bysejikuar.com/e/f2dbmzp8vvp0",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/f2dbmzp8vvp0",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/dkVcUSSOMYP5Q",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/f2dbmzp8vvp0.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_10",
+          "label": "015 - Lecture-6 One Word Substitution",
+          "url": "https://bysejikuar.com/e/34lq58j2vxr2",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/34lq58j2vxr2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/h8n6d7qtUKs3c",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/34lq58j2vxr2.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_11",
+          "label": "016 - Lecture-7 One Word Substitution",
+          "url": "https://bysejikuar.com/e/ligalct7cfkh",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/ligalct7cfkh",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/HGyA38Ywx5CKI",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/ligalct7cfkh.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_12",
+          "label": "017 - Lecture-8 One Word Substitution",
+          "url": "https://bysejikuar.com/e/6yhc1tiij71l",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/6yhc1tiij71l",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/udL6c3jh2t4hG",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/6yhc1tiij71l.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_13",
+          "label": "018 - Lecture-9 One Word Substitution",
+          "url": "https://bysejikuar.com/e/wj6n7ziswac2",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/wj6n7ziswac2",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/uOgca15tXqA5O",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/wj6n7ziswac2.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_14",
+          "label": "019 - Lecture-10 One Word Substitution",
+          "url": "https://bysejikuar.com/e/u3kycyxayfqy",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/u3kycyxayfqy",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/WSW0KD95gXiNz",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/u3kycyxayfqy.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_lecture_15",
+          "label": "020 - Lecture-1 One Word Substitution Test",
+          "url": "https://bysejikuar.com/e/s9crr4s0r64w",
+          "type": "external",
+          "category": "videos",
+          "subject": "Lecture",
+          "folderName": "Lecture",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/s9crr4s0r64w",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/EtOaWAg6LatIC",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/s9crr4s0r64w.jpg"
+        }
+      ]
+    },
+    {
+      "id": "tab_idioms_and_phrases",
+      "label": "Idioms And Phrases",
+      "subname": "",
+      "items": [
+        {
+          "id": "parmar-english-toppers_idioms_and_phrases_1",
+          "label": "021 - Idioms And Phrases - Lecture-1 Idioms & Phrases",
+          "url": "https://bysejikuar.com/e/e9uulj9d31ir",
+          "type": "external",
+          "category": "videos",
+          "subject": "Idioms And Phrases",
+          "folderName": "Idioms And Phrases",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/e9uulj9d31ir",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/OHH3ETU7zdfWK",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/e9uulj9d31ir.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_idioms_and_phrases_2",
+          "label": "022 - Idioms And Phrases - Lecture-2 Idioms & Phrases",
+          "url": "https://bysejikuar.com/e/j7lojur0wvyq",
+          "type": "external",
+          "category": "videos",
+          "subject": "Idioms And Phrases",
+          "folderName": "Idioms And Phrases",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/j7lojur0wvyq",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/OB37Tyo6LbMCR",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/j7lojur0wvyq.jpg"
+        },
+        {
+          "id": "parmar-english-toppers_idioms_and_phrases_3",
+          "label": "023 - Idioms And Phrases - Lecture-3 Idioms & Phrases",
+          "url": "https://bysejikuar.com/e/iavbiacmcmjw",
+          "type": "external",
+          "category": "videos",
+          "subject": "Idioms And Phrases",
+          "folderName": "Idioms And Phrases",
+          "servers": [
+            {
+              "name": "Server 1",
+              "url": "https://bysejikuar.com/e/iavbiacmcmjw",
+              "type": "external"
+            },
+            {
+              "name": "Server 2",
+              "url": "https://vidara.to/e/izUHiayD820h7",
+              "type": "external"
+            }
+          ],
+          "mediaType": "byse",
+          "thumb": "https://videothumbs.me/iavbiacmcmjw.jpg"
+        }
+      ]
+    }
+  ]
+}

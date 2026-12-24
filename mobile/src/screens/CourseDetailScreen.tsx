@@ -19,6 +19,7 @@ import { spacing, radii } from '../theme/spacing';
 import { triggerSmoothLayout } from '../lib/layoutAnim';
 import { loadCourseDetails } from '../data/coursesData';
 import { LectureRow } from '../components/LectureRow';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import {
   ArrowLeft,
   User,
@@ -336,7 +337,12 @@ export const CourseDetailScreen: React.FC = () => {
 
     // Defer global AuthContext state updates so the push transition stays instant
     setTimeout(() => {
-      markLectureWatched(courseId, key);
+      markLectureWatched(courseId, key, {
+        label: item.label,
+        courseName: course?.name || title,
+        thumb: item.thumb || item.preview || course?.thumb,
+        tabId: secId,
+      });
       if (!isPdf) {
         recordCourseMemory({
           courseId,
@@ -361,6 +367,7 @@ export const CourseDetailScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       {/* Top Bar */}
       <View style={[styles.topBar, { borderBottomColor: colors.borderSubtle }]}>
         <TouchableOpacity
@@ -656,7 +663,7 @@ export const CourseDetailScreen: React.FC = () => {
                     item={vidItem}
                     index={vidIdx}
                     isWatched={vidWatched}
-                    variant="list"
+                    variant="bento"
                     onPress={() => handleOpenLecture(vidItem, vidIdx)}
                     onToggleWatched={() => toggleLectureWatched(courseId, vidKey)}
                   />

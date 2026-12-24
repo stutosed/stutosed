@@ -170,7 +170,7 @@ export const CourseModal: React.FC<CourseModalProps> = ({
         return {
           id: subj,
           label: subj,
-          subname: `${parmarLectures.length} Lectures & Notes`,
+          subname: '',
           items,
         };
       });
@@ -739,13 +739,10 @@ export const CourseModal: React.FC<CourseModalProps> = ({
                             fontSize: '17px',
                             fontWeight: 700,
                             color: 'var(--text)',
-                            marginBottom: '6px',
+                            marginBottom: '12px',
                           }}
                         >
                           {sec.label}
-                        </div>
-                        <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                          {sec.subname || `${vids} Video Lectures & ${pdfs} Notes/PDFs`}
                         </div>
                         <div
                           style={{
@@ -1532,74 +1529,120 @@ export const CourseModal: React.FC<CourseModalProps> = ({
                           }`}
                           style={{ boxShadow: 'var(--sh-card)' }}
                         >
-                          {/* Main Video Lecture Row */}
-                          <div
-                            onClick={() => handleItemClick(item, idx)}
-                            className="p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
-                          >
-                            <WebLectureThumb
-                              item={item}
-                              index={idx}
-                              isWatched={isWatched}
-                              variant="list"
-                            />
+                          {/* Responsive Bento Card:
+                              PC/Desktop: LEFT column = Large 16:9 thumbnail + Title underneath | RIGHT column = Attached PDFs + Mark button
+                              Mobile Web: Full-width 16:9 thumbnail -> Title below -> PDFs underneath */}
+                          <div className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-start gap-4">
+                            {/* LEFT (PC) / TOP (Mobile): Large 16:9 Thumbnail + Title Below */}
+                            <div className="w-full md:w-[300px] lg:w-[330px] shrink-0 flex flex-col gap-2.5">
+                              <div
+                                onClick={() => handleItemClick(item, idx)}
+                                className="w-full aspect-video rounded-xl overflow-hidden cursor-pointer bg-[#141210] relative group"
+                              >
+                                <div className="w-full h-full [&>*]:!w-full [&>*]:!h-full [&>*]:!max-w-none [&>*]:!rounded-none">
+                                  <WebLectureThumb
+                                    item={item}
+                                    index={idx}
+                                    isWatched={isWatched}
+                                    variant="grid"
+                                  />
+                                </div>
+                              </div>
 
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2 flex-wrap mb-1">
-                                <span className="text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
-                                  Lecture {String(lectureSeq).padStart(2, '0')}
+                              <div
+                                onClick={() => handleItemClick(item, idx)}
+                                className="cursor-pointer flex flex-col gap-1"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+                                      Lecture {String(lectureSeq).padStart(2, '0')}
+                                    </span>
+                                    {item.duration && (
+                                      <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                                        {formatItemDuration(item.duration)}
+                                      </span>
+                                    )}
+                                    {group.pdfs.length > 0 && (
+                                      <span className="text-[10px] font-semibold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                                        {group.pdfs.length} {group.pdfs.length === 1 ? 'PDF' : 'PDFs'}
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  {/* Mark button shown inline on mobile */}
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      const watchKey = getCanonicalLectureKey(item);
+                                      if (watchKey) {
+                                        syncLectureWatched(course.id, watchKey, item.label, !isWatched);
+                                      }
+                                    }}
+                                    title={isWatched ? 'Mark as unwatched' : 'Mark as watched'}
+                                    className={`md:hidden shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border cursor-pointer transition-colors ${
+                                      isWatched
+                                        ? 'text-[var(--green)] bg-emerald-500/12 border-emerald-500/35'
+                                        : 'text-[var(--text-dim)] bg-transparent border-[var(--border)]'
+                                    }`}
+                                  >
+                                    <CheckCircle2 width={12} height={12} />
+                                  </button>
+                                </div>
+
+                                <div className="text-[14.5px] sm:text-[15px] font-semibold text-[var(--text)] leading-snug line-clamp-2">
+                                  {item.label}
+                                </div>
+                                <div className="text-[11.5px] text-[var(--text-muted)] truncate">
+                                  {item.subject || course.name} {isYt && '• YouTube Direct'}
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* RIGHT (PC) / BELOW (Mobile): Header (Notes + Mark) + Attached PDFs */}
+                            <div className="min-w-0 flex-1 flex flex-col gap-2.5 md:border-l md:border-[var(--border)] md:pl-4">
+                              <div className="hidden md:flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                                  {group.pdfs.length > 0
+                                    ? `Attached Notes (${group.pdfs.length})`
+                                    : 'Lecture'}
                                 </span>
-                                {item.duration && (
-                                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">
-                                    {formatItemDuration(item.duration)}
-                                  </span>
-                                )}
-                                {group.pdfs.length > 0 && (
-                                  <span className="text-[10.5px] font-semibold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full">
-                                    {group.pdfs.length} {group.pdfs.length === 1 ? 'PDF' : 'PDFs'}
-                                  </span>
-                                )}
+
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const watchKey = getCanonicalLectureKey(item);
+                                    if (watchKey) {
+                                      syncLectureWatched(course.id, watchKey, item.label, !isWatched);
+                                    }
+                                  }}
+                                  title={isWatched ? 'Mark as unwatched' : 'Mark as watched'}
+                                  className={`shrink-0 inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${
+                                    isWatched
+                                      ? 'text-[var(--green)] bg-emerald-500/12 border-emerald-500/35'
+                                      : 'text-[var(--text-dim)] bg-transparent border-[var(--border)] hover:border-[var(--accent)]/40'
+                                  }`}
+                                >
+                                  <CheckCircle2 width={13} height={13} />
+                                  <span>{isWatched ? 'Watched' : 'Mark'}</span>
+                                </button>
                               </div>
 
-                              <div className="text-[14px] sm:text-[15px] font-semibold text-[var(--text)] leading-snug line-clamp-2">
-                                {item.label}
-                              </div>
-                              <div className="text-[12px] text-[var(--text-muted)] mt-0.5 truncate">
-                                {item.subject || course.name} {isYt && '• YouTube Direct'}
-                              </div>
+                              {group.pdfs.length > 0 ? (
+                                <div className="flex flex-col gap-2">
+                                  {group.pdfs.map(({ item: pdfItem, idx: pdfIdx }) =>
+                                    renderBentoPdfChip(pdfItem, pdfIdx)
+                                  )}
+                                </div>
+                              ) : (
+                                <div className="hidden md:flex items-center justify-center rounded-xl border border-dashed border-[var(--border)] py-8 text-[12px] text-[var(--text-dim)]">
+                                  No PDF notes attached
+                                </div>
+                              )}
                             </div>
-
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                const watchKey = getCanonicalLectureKey(item);
-                                if (watchKey) {
-                                  syncLectureWatched(course.id, watchKey, item.label, !isWatched);
-                                }
-                              }}
-                              title={isWatched ? 'Mark as unwatched' : 'Mark as watched'}
-                              className={`shrink-0 inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${
-                                isWatched
-                                  ? 'text-[var(--green)] bg-emerald-500/12 border-emerald-500/35'
-                                  : 'text-[var(--text-dim)] bg-transparent border-[var(--border)] hover:border-[var(--accent)]/40'
-                              }`}
-                            >
-                              <CheckCircle2 width={13} height={13} />
-                              <span className="hidden sm:inline">{isWatched ? 'Watched' : 'Mark'}</span>
-                            </button>
                           </div>
-
-                          {/* Attached PDFs Bento Strip */}
-                          {group.pdfs.length > 0 && (
-                            <div className="px-3.5 sm:px-4 py-3 border-t border-[var(--border)] bg-black/[0.018] dark:bg-white/[0.02]">
-                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                                {group.pdfs.map(({ item: pdfItem, idx: pdfIdx }) =>
-                                  renderBentoPdfChip(pdfItem, pdfIdx)
-                                )}
-                              </div>
-                            </div>
-                          )}
                         </div>
                       );
                     })}

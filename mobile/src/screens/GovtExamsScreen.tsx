@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  Image,
   Animated,
   Easing,
   BackHandler,
@@ -16,6 +17,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, Course } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { Header } from '../components/Header';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { CourseCard } from '../components/CourseCard';
 import {
   INITIAL_COURSES,
@@ -23,6 +25,12 @@ import {
   isGovernmentCategory,
   useCatalogVersion,
 } from '../data/coursesData';
+import {
+  loadGovtFolderActivity,
+  recordGovtFolderOpen,
+  compareGovtActivity,
+  GovtActivityMap,
+} from '../lib/govtNavigationMemory';
 import { spacing, radii } from '../theme/spacing';
 import {
   Landmark,
@@ -49,6 +57,16 @@ type GovtDisciplineId =
   | 'gk'
   | 'computer'
   | 'complete-ssc';
+
+const GOVT_THUMBNAILS: Record<GovtDisciplineId, number> = {
+  banking: require('../../assets/thumbnails/govt/banking.jpg'),
+  maths: require('../../assets/thumbnails/govt/maths.jpg'),
+  english: require('../../assets/thumbnails/govt/english.jpg'),
+  reasoning: require('../../assets/thumbnails/govt/reasoning.jpg'),
+  gk: require('../../assets/thumbnails/govt/gk.jpg'),
+  computer: require('../../assets/thumbnails/govt/computer.jpg'),
+  'complete-ssc': require('../../assets/thumbnails/govt/complete-ssc.jpg'),
+};
 
 interface DisciplineDef {
   id: GovtDisciplineId;
@@ -167,12 +185,33 @@ function matchCourseDiscipline(course: Course, def: DisciplineDef): boolean {
 
 export const GovtExamsScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { colors } = useTheme();
+  const { colors, brandTheme } = useTheme();
   const catalogVersion = useCatalogVersion();
 
   const [selectedDiscipline, setSelectedDiscipline] = useState<GovtDisciplineId | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTeacher, setSelectedTeacher] = useState<string>('All');
+  const [folderActivity, setFolderActivity] = useState<GovtActivityMap>({});
+
+  useFocusEffect(
+    useCallback(() => {
+      loadGovtFolderActivity().then(setFolderActivity);
+    }, [])
+  );
+
+  const sortedDisciplines = useMemo(
+    () =>
+      GOVT_DISCIPLINES.map((def, idx) => ({ def, idx }))
+        .sort(
+          (a, b) =>
+            compareGovtActivity(
+              folderActivity[`discipline:${a.def.id}`],
+              folderActivity[`discipline:${b.def.id}`]
+            ) || a.idx - b.idx
+        )
+        .map(({ def }) => def),
+    [folderActivity]
+  );
 
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const layerSlideX = useRef(new Animated.Value(0)).current;
@@ -206,6 +245,7 @@ export const GovtExamsScreen: React.FC = () => {
     setSelectedDiscipline(id);
     setSelectedTeacher('All');
     setSearchQuery('');
+    recordGovtFolderOpen(`discipline:${id}`).then(setFolderActivity);
     animateLayerTransition('forward');
   };
 
@@ -265,17 +305,28 @@ export const GovtExamsScreen: React.FC = () => {
   const visibleCourses = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const pool = activeDef ? disciplineCourses : govtCourses;
-    return pool.filter((c) => {
-      if (activeDef && selectedTeacher !== 'All' && c.teacher !== selectedTeacher) {
-        return false;
-      }
-      if (!q) return true;
-      const hay = `${c.name} ${c.subname || ''} ${c.teacher || ''} ${c.subject || ''}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [activeDef, disciplineCourses, govtCourses, selectedTeacher, searchQuery]);
+    return pool
+      .map((course, idx) => ({ course, idx }))
+      .filter(({ course: c }) => {
+        if (activeDef && selectedTeacher !== 'All' && c.teacher !== selectedTeacher) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = `${c.name} ${c.subname || ''} ${c.teacher || ''} ${c.subject || ''}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .sort(
+        (a, b) =>
+          compareGovtActivity(
+            folderActivity[`course:${a.course.id}`],
+            folderActivity[`course:${b.course.id}`]
+          ) || a.idx - b.idx
+      )
+      .map(({ course }) => course);
+  }, [activeDef, disciplineCourses, govtCourses, selectedTeacher, searchQuery, folderActivity]);
 
   const openCourse = (course: Course) => {
+    recordGovtFolderOpen(`course:${course.id}`).then(setFolderActivity);
     navigation.navigate('CourseDetail', {
       courseId: course.id,
       title: course.name,
@@ -284,6 +335,7 @@ export const GovtExamsScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       <Header />
 
       <ScrollView
@@ -382,7 +434,7 @@ export const GovtExamsScreen: React.FC = () => {
           {/* LEVEL 1: DISCIPLINE FOLDER HUB */}
           {!activeDef && searchQuery.trim().length === 0 ? (
             <View style={styles.foldersList}>
-              {GOVT_DISCIPLINES.map((def) => {
+              {sortedDisciplines.map((def) => {
                 const matching = govtCourses.filter((c) => matchCourseDiscipline(c, def));
                 const IconComp = def.icon;
 
@@ -391,58 +443,93 @@ export const GovtExamsScreen: React.FC = () => {
                     key={def.id}
                     style={[
                       styles.folderCard,
-                      { backgroundColor: colors.bgCard, borderColor: colors.border },
+                      {
+                        backgroundColor: colors.bgCard,
+                        borderColor: colors.border,
+                        padding: 0,
+                        overflow: 'hidden',
+                      },
                     ]}
                     onPress={() => openDiscipline(def.id)}
                     activeOpacity={0.82}
                   >
-                    <View style={[styles.folderTopRow, { marginBottom: 14 }]}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 }}>
+                    {/* 16:9 Branded Stutosed 3D Glass Thumbnail */}
+                    <View
+                      style={{
+                        width: '100%',
+                        aspectRatio: 16 / 9,
+                        backgroundColor: '#141210',
+                        position: 'relative',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <Image
+                        source={GOVT_THUMBNAILS[def.id]}
+                        style={{ width: '100%', height: '100%' }}
+                        resizeMode="cover"
+                      />
+                      {brandTheme === 'stumaa' && (
                         <View
-                          style={[
-                            styles.folderIconBox,
-                            { backgroundColor: def.accentDim, width: 46, height: 46 },
-                          ]}
-                        >
-                          <IconComp size={22} color={def.accentColor} />
-                        </View>
-                        <View style={{ flex: 1, minWidth: 0 }}>
-                          <Text
-                            style={[styles.folderTitle, { color: colors.text, marginBottom: 2 }]}
-                            numberOfLines={1}
-                          >
-                            {def.title}
-                          </Text>
-                          {def.featuredEducators.length > 0 && (
-                            <Text
-                              style={{ fontSize: 12, color: colors.textDim, fontWeight: '500' }}
-                              numberOfLines={1}
-                            >
-                              {def.featuredEducators.join(' · ')}
-                            </Text>
-                          )}
-                        </View>
-                      </View>
-
-                      <View style={[styles.batchCountPill, { backgroundColor: def.accentDim, marginLeft: 8 }]}>
-                        <Layers size={12} color={def.accentColor} />
-                        <Text style={[styles.batchCountText, { color: def.accentColor }]}>
+                          pointerEvents="none"
+                          style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(168, 85, 247, 0.28)' }]}
+                        />
+                      )}
+                      <View
+                        style={[
+                          styles.batchCountPill,
+                          {
+                            position: 'absolute',
+                            top: 10,
+                            right: 10,
+                            backgroundColor: 'rgba(18, 17, 16, 0.78)',
+                            borderWidth: 1,
+                            borderColor: 'rgba(255, 255, 255, 0.18)',
+                          },
+                        ]}
+                      >
+                        <Layers size={11} color="#f5f1e8" />
+                        <Text style={[styles.batchCountText, { color: '#f5f1e8' }]}>
                           {matching.length} {matching.length === 1 ? 'Batch' : 'Batches'}
                         </Text>
                       </View>
                     </View>
 
-                    <View
-                      style={[
-                        styles.folderFooter,
-                        { borderTopColor: colors.borderSubtle, justifyContent: 'flex-end', paddingTop: 10 },
-                      ]}
-                    >
-                      <View style={styles.folderExplore}>
-                        <Text style={[styles.folderExploreText, { color: def.accentColor }]}>
-                          Open Folder
+                    <View style={{ padding: 14 }}>
+                      <Text
+                        style={[styles.folderTitle, { color: colors.text, marginBottom: 4 }]}
+                        numberOfLines={1}
+                      >
+                        {def.title}
+                      </Text>
+                      {def.featuredEducators.length > 0 && (
+                        <Text
+                          style={{
+                            fontSize: 12,
+                            color: colors.textDim,
+                            fontWeight: '500',
+                            marginBottom: 10,
+                          }}
+                          numberOfLines={1}
+                        >
+                          {def.featuredEducators.join(' · ')}
                         </Text>
-                        <ArrowRight size={14} color={def.accentColor} />
+                      )}
+                      <View
+                        style={[
+                          styles.folderFooter,
+                          {
+                            borderTopColor: colors.borderSubtle,
+                            justifyContent: 'flex-end',
+                            paddingTop: 10,
+                          },
+                        ]}
+                      >
+                        <View style={styles.folderExplore}>
+                          <Text style={[styles.folderExploreText, { color: colors.accent }]}>
+                            Explore
+                          </Text>
+                          <ArrowRight size={14} color={colors.accent} />
+                        </View>
                       </View>
                     </View>
                   </TouchableOpacity>

@@ -62,7 +62,12 @@ export const POST = withApi(
         if (payload.isWatched === false) {
           await tursoRepo.removeWatchHistory(userId, payload.lectureUrl);
         } else {
-          await tursoRepo.upsertWatchHistory(userId, payload.courseId, payload.lectureUrl);
+          await tursoRepo.upsertWatchHistory(userId, payload.courseId, payload.lectureUrl, {
+            lectureTitle: payload.lectureTitle || payload.label,
+            courseName: payload.courseName,
+            thumbUrl: payload.thumbUrl || payload.thumb,
+            tabId: payload.tabId,
+          });
         }
         break;
 

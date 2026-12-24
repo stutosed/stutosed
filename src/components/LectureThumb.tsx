@@ -4,14 +4,12 @@ import React, { useState, useMemo } from 'react';
 import { LectureItem } from '@/types';
 import { FileText, Play } from 'lucide-react';
 
-const SLIDE_THEMES: Array<{ bg: string; glow: string; accent: string; pillBg: string }> = [
-  { bg: '#6b2d1c', glow: 'rgba(244, 162, 132, 0.28)', accent: '#f6a88e', pillBg: 'rgba(20, 10, 8, 0.48)' },
-  { bg: '#263163', glow: 'rgba(129, 140, 248, 0.30)', accent: '#a5b4fc', pillBg: 'rgba(12, 16, 36, 0.48)' },
-  { bg: '#13465e', glow: 'rgba(56, 189, 248, 0.28)', accent: '#7dd3fc', pillBg: 'rgba(8, 24, 34, 0.48)' },
-  { bg: '#164d3b', glow: 'rgba(52, 211, 153, 0.26)', accent: '#6ee7b7', pillBg: 'rgba(8, 28, 22, 0.48)' },
-  { bg: '#572043', glow: 'rgba(244, 114, 182, 0.28)', accent: '#f9a8d4', pillBg: 'rgba(28, 8, 22, 0.48)' },
-  { bg: '#5c3814', glow: 'rgba(251, 191, 36, 0.28)', accent: '#fcd34d', pillBg: 'rgba(28, 18, 6, 0.48)' },
-];
+const SIMPLE_PLACEHOLDER = {
+  bg: '#161412',
+  iconBg: 'rgba(204, 120, 92, 0.14)',
+  iconBorder: 'rgba(204, 120, 92, 0.28)',
+  iconColor: '#cc785c',
+};
 
 function hashThumbSeed(input: string): number {
   let hash = 0;
@@ -52,6 +50,16 @@ export function isPdfItem(item: Partial<LectureItem>): boolean {
   );
 }
 
+function buildThumbCandidates(rawUrl: string | null): string[] {
+  if (!rawUrl) return [];
+  const m = rawUrl.match(/^(https:\/\/videothumbs\.me\/[a-zA-Z0-9]+)(?:_xt|_t)?\.jpg$/i);
+  if (m) {
+    const base = m[1];
+    return [`${base}.jpg`, `${base}_t.jpg`];
+  }
+  return [rawUrl];
+}
+
 export const LectureThumb: React.FC<{
   item: Partial<LectureItem>;
   index: number;
@@ -59,24 +67,21 @@ export const LectureThumb: React.FC<{
   variant: 'grid' | 'list' | 'compact';
 }> = ({ item, index, isWatched = false, variant }) => {
   const [imgLoaded, setImgLoaded] = useState(false);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [candidateIdx, setCandidateIdx] = useState(0);
   const isPdf = isPdfItem(item);
 
-  const remoteThumb = useMemo(() => {
+  const thumbCandidates = useMemo(() => {
     const candidate = item.thumb || item.preview;
-    if (candidate && candidate.startsWith('http') && !isUnreliablePosterUrl(candidate)) {
-      return candidate;
-    }
-    return getYouTubeThumbUrl(item);
+    const picked =
+      candidate && candidate.startsWith('http') && !isUnreliablePosterUrl(candidate)
+        ? candidate
+        : getYouTubeThumbUrl(item);
+    return buildThumbCandidates(picked);
   }, [item]);
 
-  const themePalette = useMemo(
-    () => SLIDE_THEMES[hashThumbSeed(`${item.label || ''}-${index}`) % SLIDE_THEMES.length],
-    [item.label, index]
-  );
+  const remoteThumb = candidateIdx < thumbCandidates.length ? thumbCandidates[candidateIdx] : null;
+  const imgFailed = !remoteThumb;
 
-  const headline = useMemo(() => getSlideHeadline(item.label || ''), [item.label]);
-  const indexLabel = String(index + 1).padStart(2, '0');
   const isGrid = variant === 'grid';
   const isCompact = variant === 'compact';
 
@@ -93,11 +98,11 @@ export const LectureThumb: React.FC<{
         borderRadius: isGrid ? '0' : '8px',
         overflow: 'hidden',
         flexShrink: 0,
-        background: themePalette.bg,
-        border: isGrid ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
+        background: SIMPLE_PLACEHOLDER.bg,
+        border: isGrid ? 'none' : '1px solid rgba(255, 255, 255, 0.10)',
       }}
     >
-      {/* Clean icon-only fallback underneath so failed/slow images never show black */}
+      {/* Simple consistent single-tone placeholder underneath */}
       <div
         style={{
           position: 'relative',
@@ -109,44 +114,39 @@ export const LectureThumb: React.FC<{
           boxSizing: 'border-box',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            right: '-14px',
-            bottom: '-14px',
-            width: isGrid ? '92px' : isCompact ? '44px' : '52px',
-            height: isGrid ? '92px' : isCompact ? '44px' : '52px',
-            borderRadius: '50%',
-            background: themePalette.glow,
-            pointerEvents: 'none',
-          }}
-        />
-        <span
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            width: isGrid ? '38px' : isCompact ? '24px' : '28px',
-            height: isGrid ? '38px' : isCompact ? '24px' : '28px',
-            borderRadius: '50%',
-            background: 'rgba(255, 255, 255, 0.16)',
-            border: '1px solid rgba(255, 255, 255, 0.3)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#ffffff',
-          }}
-        >
-          {isPdf ? (
+        {isPdf ? (
+          <span
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              width: isGrid ? '38px' : isCompact ? '24px' : '28px',
+              height: isGrid ? '38px' : isCompact ? '24px' : '28px',
+              borderRadius: '50%',
+              background: SIMPLE_PLACEHOLDER.iconBg,
+              border: `1px solid ${SIMPLE_PLACEHOLDER.iconBorder}`,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: SIMPLE_PLACEHOLDER.iconColor,
+            }}
+          >
             <FileText width={isGrid ? 16 : 12} height={isGrid ? 16 : 12} />
-          ) : (
-            <Play
-              width={isGrid ? 15 : 11}
-              height={isGrid ? 15 : 11}
-              fill="currentColor"
-              style={{ transform: 'translateX(1px)' }}
+          </span>
+        ) : (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="52 90 408 332"
+            width={isGrid ? 58 : isCompact ? 28 : 34}
+            height={isGrid ? 47 : isCompact ? 23 : 28}
+            aria-hidden="true"
+            style={{ display: 'block', opacity: 0.72 }}
+          >
+            <path
+              d="M71.77 100.00 L439.86 99.63 L445.80 102.60 L449.14 106.69 L449.89 108.91 L449.89 180.97 L450.63 181.71 L450.63 185.43 L447.66 192.11 L443.57 196.20 L440.60 197.69 L403.46 197.69 L399.00 195.46 L392.69 188.40 L392.69 186.91 L391.20 184.69 L391.94 183.94 L391.20 183.20 L390.83 152.37 L125.63 152.37 L121.91 153.86 L118.57 158.69 L118.57 205.49 L117.83 206.23 L118.57 206.97 L119.31 215.89 L122.29 221.09 L127.11 225.91 L133.06 228.89 L134.54 228.89 L136.77 230.37 L141.97 230.37 L142.71 231.11 L276.43 231.11 L277.17 230.37 L282.37 230.37 L283.11 231.11 L289.80 231.11 L290.54 230.37 L307.63 230.37 L308.37 231.11 L312.09 231.11 L312.83 230.37 L441.34 230.37 L443.57 231.11 L448.40 235.20 L449.89 238.91 L449.89 255.26 L450.63 256.00 L450.63 258.23 L449.89 258.97 L449.89 304.29 L450.63 305.03 L449.89 306.51 L449.89 345.89 L450.63 346.63 L450.63 352.57 L449.89 353.31 L449.89 371.89 L450.63 372.63 L449.89 388.23 L450.63 388.97 L450.63 400.11 L447.66 406.06 L445.06 408.66 L440.60 410.89 L70.66 410.89 L67.69 409.40 L62.86 404.57 L62.86 403.09 L61.37 400.86 L61.37 316.91 L62.86 314.69 L62.86 313.20 L69.17 307.63 L107.80 307.63 L112.26 309.86 L117.09 314.69 L119.31 321.37 L119.31 354.80 L120.80 358.51 L123.40 361.11 L127.11 362.60 L367.06 362.60 L367.80 361.86 L371.51 361.86 L376.71 360.37 L383.40 356.66 L390.46 348.86 L392.69 343.66 L392.69 339.94 L393.43 339.20 L393.43 305.03 L392.69 304.29 L392.69 302.06 L390.46 296.86 L387.11 292.77 L384.14 290.54 L376.71 287.57 L135.29 287.57 L131.94 284.23 L130.46 279.77 L126.74 274.57 L121.17 269.74 L116.71 267.51 L112.26 266.03 L107.06 266.03 L106.31 265.29 L74.37 265.29 L73.63 266.03 L71.40 266.03 L65.46 263.06 L63.60 261.20 L61.37 256.74 L61.37 110.40 L64.34 104.46 L68.43 101.11 L71.40 100.37 Z"
+              fill="#cc785c"
             />
-          )}
-        </span>
+          </svg>
+        )}
       </div>
 
       {remoteThumb && !imgFailed && (
@@ -155,7 +155,13 @@ export const LectureThumb: React.FC<{
           alt={item.label || 'Lecture thumbnail'}
           loading="lazy"
           onLoad={() => setImgLoaded(true)}
-          onError={() => setImgFailed(true)}
+          onError={() => {
+            if (candidateIdx + 1 < thumbCandidates.length) {
+              setCandidateIdx((i) => i + 1);
+            } else {
+              setCandidateIdx(thumbCandidates.length);
+            }
+          }}
           style={{
             position: 'absolute',
             inset: 0,

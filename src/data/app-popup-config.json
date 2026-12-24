@@ -4,7 +4,12 @@
   "badge": "",
   "notesTitle": "What's New:",
   "notes": [
-    "PDF view is fixed"
+    "Added Sturple theme (AMOLED black with white & purple lotus essence) & Stumaa theme switcher in Profile",
+    "All 20 GATE Made Easy subjects (483 lectures) with Byse & Vidara Server 2 fix + HD thumbnails",
+    "Added Parmar GK 5.0 & English Toppers batches",
+    "Hold Day Streak & Studied Today cards to expand 7-day breakdown",
+    "Warm paper texture in Light Mode, smoother fullscreen transition & smart most-opened sorting",
+    "Fixed foreground study timer & 30-day watch history persistence"
   ],
   "primaryButtonText": "Update Now",
   "secondaryButtonText": "Remind me later",

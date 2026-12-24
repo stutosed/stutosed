@@ -4,10 +4,21 @@ import { authClient } from '../lib/auth-client';
 import { CourseMemory, LectureItem, SavedVideoItem, UserProfile } from '../types';
 import {
   purgeLegacyLocalSyncCache,
+  readCachedSyncSnapshot,
+  writeCachedSyncSnapshot,
+  clearCachedSyncSnapshot,
   pullCloudUserData,
   pushSyncAction,
+  WatchHistoryMeta,
 } from '../lib/progressSync';
 import { registerForPushNotificationsAsync } from '../lib/notifications';
+
+export interface WatchMetaInput {
+  label?: string;
+  courseName?: string;
+  thumb?: string;
+  tabId?: string;
+}
 
 interface AuthContextValue {
   user: UserProfile | null;
@@ -15,11 +26,12 @@ interface AuthContextValue {
   isLoading: boolean;
   isSyncing: boolean;
   watchedMap: Record<string, number>;
+  watchedMeta: Record<string, WatchHistoryMeta>;
   bookmarks: string[];
   savedVideos: SavedVideoItem[];
   lastPlayed: CourseMemory | null;
-  markLectureWatched: (courseId: string, lectureUrl: string) => void;
-  toggleLectureWatched: (courseId: string, lectureUrl: string) => void;
+  markLectureWatched: (courseId: string, lectureUrl: string, meta?: WatchMetaInput) => void;
+  toggleLectureWatched: (courseId: string, lectureUrl: string, meta?: WatchMetaInput) => void;
   recordCourseMemory: (memory: CourseMemory) => void;
   toggleCourseBookmark: (courseId: string) => void;
   toggleSaveVideo: (lecture: LectureItem, courseId: string, courseName: string) => boolean;
@@ -34,6 +46,7 @@ const AuthContext = createContext<AuthContextValue>({
   isLoading: true,
   isSyncing: false,
   watchedMap: {},
+  watchedMeta: {},
   bookmarks: [],
   savedVideos: [],
   lastPlayed: null,
@@ -54,12 +67,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [studentId, setStudentId] = useState<string>(sessionUserId);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [watchedMap, setWatchedMap] = useState<Record<string, number>>({});
+  const [watchedMeta, setWatchedMeta] = useState<Record<string, WatchHistoryMeta>>({});
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [savedVideos, setSavedVideos] = useState<SavedVideoItem[]>([]);
   const [lastPlayed, setLastPlayed] = useState<CourseMemory | null>(null);
 
-  // Always keep latest authenticated user ID accessible immediately without stale closures
   const activeUserIdRef = useRef<string>(sessionUserId);
+  const stateRef = useRef({ watchedMap, watchedMeta, bookmarks, savedVideos, lastPlayed });
+  stateRef.current = { watchedMap, watchedMeta, bookmarks, savedVideos, lastPlayed };
+
   if (sessionUserId) {
     activeUserIdRef.current = sessionUserId;
   }
@@ -96,6 +112,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         activeUserIdRef.current = '';
         setStudentId('');
         setWatchedMap({});
+        setWatchedMeta({});
         setBookmarks([]);
         setSavedVideos([]);
         setLastPlayed(null);
@@ -104,12 +121,50 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       activeUserIdRef.current = authId;
       setStudentId(authId);
+
+      // 1. Immediately hydrate from per-user local snapshot so history NEVER flashes empty
+      const cached = await readCachedSyncSnapshot(authId);
+      if (cached) {
+        setWatchedMap((prev) => ({ ...cached.watchedMap, ...prev }));
+        setWatchedMeta((prev) => ({ ...cached.watchedMeta, ...prev }));
+        if (stateRef.current.bookmarks.length === 0 && cached.bookmarks.length > 0) {
+          setBookmarks(cached.bookmarks);
+        }
+        if (stateRef.current.savedVideos.length === 0 && cached.savedVideos.length > 0) {
+          setSavedVideos(cached.savedVideos);
+        }
+        if (!stateRef.current.lastPlayed && cached.lastPlayed) {
+          setLastPlayed(cached.lastPlayed);
+        }
+      }
+
       registerForPushNotificationsAsync(authId).catch(() => {});
+
+      // 2. Pull fresh cloud data — ONLY overwrite state when cloud.ok === true!
       const cloud = await pullCloudUserData(authId);
-      setWatchedMap(cloud.watchedMap);
-      setBookmarks(cloud.bookmarks);
-      setSavedVideos(cloud.savedVideos);
-      setLastPlayed(cloud.lastPlayed);
+      if (cloud.ok) {
+        setWatchedMap(cloud.watchedMap);
+        // Keep any locally known richer metadata if cloud row lacked it
+        setWatchedMeta((prev) => {
+          const merged: Record<string, WatchHistoryMeta> = {};
+          for (const key of Object.keys(cloud.watchedMap)) {
+            const c = cloud.watchedMeta[key];
+            const p = prev[key] || cached?.watchedMeta?.[key];
+            merged[key] = {
+              label: c?.label || p?.label,
+              courseId: c?.courseId || p?.courseId,
+              courseName: c?.courseName || p?.courseName,
+              thumb: c?.thumb || p?.thumb,
+              tabId: c?.tabId || p?.tabId,
+              watchedAt: cloud.watchedMap[key],
+            };
+          }
+          return merged;
+        });
+        setBookmarks(cloud.bookmarks);
+        setSavedVideos(cloud.savedVideos);
+        setLastPlayed(cloud.lastPlayed);
+      }
     } finally {
       setIsSyncing(false);
     }
@@ -135,12 +190,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [resolveUserId, syncNow]);
 
   const markLectureWatched = useCallback(
-    (courseId: string, lectureUrl: string) => {
+    (courseId: string, lectureUrl: string, meta?: WatchMetaInput) => {
       if (!lectureUrl) return;
-      setWatchedMap((prev) => ({ ...prev, [lectureUrl]: Date.now() }));
+      const now = Date.now();
+      const nextMap = { ...stateRef.current.watchedMap, [lectureUrl]: now };
+      const existingMeta = stateRef.current.watchedMeta[lectureUrl];
+      const nextMetaEntry: WatchHistoryMeta = {
+        label: meta?.label || existingMeta?.label,
+        courseId: courseId || existingMeta?.courseId,
+        courseName: meta?.courseName || existingMeta?.courseName,
+        thumb: meta?.thumb || existingMeta?.thumb,
+        tabId: meta?.tabId || existingMeta?.tabId,
+        watchedAt: now,
+      };
+      const nextMeta = { ...stateRef.current.watchedMeta, [lectureUrl]: nextMetaEntry };
+
+      setWatchedMap(nextMap);
+      setWatchedMeta(nextMeta);
+
       resolveUserId().then((uid) => {
         if (uid) {
-          pushSyncAction(uid, 'watch', { courseId, lectureUrl, isWatched: true });
+          writeCachedSyncSnapshot(uid, {
+            watchedMap: nextMap,
+            watchedMeta: nextMeta,
+            bookmarks: stateRef.current.bookmarks,
+            savedVideos: stateRef.current.savedVideos,
+            lastPlayed: stateRef.current.lastPlayed,
+          }).catch(() => {});
+          pushSyncAction(uid, 'watch', {
+            courseId,
+            lectureUrl,
+            isWatched: true,
+            lectureTitle: meta?.label,
+            courseName: meta?.courseName,
+            thumbUrl: meta?.thumb,
+            tabId: meta?.tabId,
+          });
         }
       });
     },
@@ -148,25 +233,43 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   const toggleLectureWatched = useCallback(
-    (courseId: string, lectureUrl: string) => {
+    (courseId: string, lectureUrl: string, meta?: WatchMetaInput) => {
       if (!lectureUrl) return;
       let willBeWatched = true;
+      const now = Date.now();
       setWatchedMap((prev) => {
         const next = { ...prev };
         willBeWatched = !next[lectureUrl];
         if (!willBeWatched) {
           delete next[lectureUrl];
         } else {
-          next[lectureUrl] = Date.now();
+          next[lectureUrl] = now;
         }
         return next;
       });
+      if (willBeWatched) {
+        setWatchedMeta((prev) => ({
+          ...prev,
+          [lectureUrl]: {
+            label: meta?.label || prev[lectureUrl]?.label,
+            courseId,
+            courseName: meta?.courseName || prev[lectureUrl]?.courseName,
+            thumb: meta?.thumb || prev[lectureUrl]?.thumb,
+            tabId: meta?.tabId || prev[lectureUrl]?.tabId,
+            watchedAt: now,
+          },
+        }));
+      }
       resolveUserId().then((uid) => {
         if (uid) {
           pushSyncAction(uid, 'watch', {
             courseId,
             lectureUrl,
             isWatched: willBeWatched,
+            lectureTitle: meta?.label,
+            courseName: meta?.courseName,
+            thumbUrl: meta?.thumb,
+            tabId: meta?.tabId,
           });
         }
       });
@@ -278,13 +381,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await refetch();
     const latestSession = await authClient.getSession();
     const uid = latestSession?.data?.user?.id || null;
-    await syncNow(uid);
+    if (uid) {
+      await syncNow(uid);
+    }
   }, [refetch, syncNow]);
 
   const signOutUser = useCallback(async () => {
+    const prevUid = activeUserIdRef.current;
     try {
       await authClient.signOut();
     } catch {}
+    if (prevUid) await clearCachedSyncSnapshot(prevUid);
     await purgeLegacyLocalSyncCache();
     await syncNow(null);
   }, [syncNow]);
@@ -297,6 +404,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading: isPending,
         isSyncing,
         watchedMap,
+        watchedMeta,
         bookmarks,
         savedVideos,
         lastPlayed,

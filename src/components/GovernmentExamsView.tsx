@@ -42,6 +42,7 @@ interface GovtDisciplineDef {
   shortTitle: string;
   subjectMatches: string[];
   description: string;
+  thumb: string;
   icon: React.ComponentType<{ width?: number; height?: number; className?: string; style?: React.CSSProperties }>;
   accentColor: string;
   accentDim: string;
@@ -52,10 +53,11 @@ interface GovtDisciplineDef {
 export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
   {
     id: 'banking',
-    title: 'Banking Exams (IBPS, SBI, RBI, RRB)',
+    title: 'Banking Exams',
     shortTitle: 'Banking Exams',
     subjectMatches: ['Banking'],
     description: 'SBI PO/Clerk, IBPS PO/Clerk, RRB, and RBI preparation with Complete Quantitative Aptitude & Speed Maths.',
+    thumb: '/thumbnails/govt/banking.jpg',
     icon: Landmark,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -64,10 +66,11 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
   },
   {
     id: 'maths',
-    title: 'Quantitative Aptitude / Mathematics',
+    title: 'Mathematics',
     shortTitle: 'Mathematics',
     subjectMatches: ['Maths'],
     description: 'Complete Arithmetic, Advanced Algebra, Geometry, Trigonometry, and Calculation Speed mastery.',
+    thumb: '/thumbnails/govt/maths.jpg',
     icon: Calculator,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -76,10 +79,11 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
   },
   {
     id: 'english',
-    title: 'English Language & Comprehension',
+    title: 'English',
     shortTitle: 'English',
     subjectMatches: ['English'],
     description: 'Comprehensive Grammar rules, Vocabulary flashcards, Cloze tests, and Reading Comprehension.',
+    thumb: '/thumbnails/govt/english.jpg',
     icon: BookOpen,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -88,10 +92,11 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
   },
   {
     id: 'reasoning',
-    title: 'General Intelligence & Reasoning',
+    title: 'Reasoning',
     shortTitle: 'Reasoning',
     subjectMatches: ['Reasoning'],
     description: 'Verbal, Non-Verbal, Analytical puzzles, Syllogisms, Critical thinking, and Speed test series.',
+    thumb: '/thumbnails/govt/reasoning.jpg',
     icon: Brain,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -104,6 +109,7 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     shortTitle: 'General Studies (GK/GS)',
     subjectMatches: ['General Knowledge'],
     description: 'Static GK, General Science, Indian History, Polity, Geography, and Revision lectures.',
+    thumb: '/thumbnails/govt/gk.jpg',
     icon: Globe,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -116,6 +122,7 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     shortTitle: 'Computer Awareness',
     subjectMatches: ['Computer'],
     description: 'Computer fundamentals, hardware/software, networking, MS Office, and SSC qualifying syllabus.',
+    thumb: '/thumbnails/govt/computer.jpg',
     icon: Monitor,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -128,6 +135,7 @@ export const GOVT_DISCIPLINES: GovtDisciplineDef[] = [
     shortTitle: 'Combined Batches',
     subjectMatches: ['SSC Complete'],
     description: 'All 4 Subjects (Maths + English + Reasoning + GS) bundled in integrated, exam-targeted programs.',
+    thumb: '/thumbnails/govt/complete-ssc.jpg',
     icon: Trophy,
     accentColor: 'var(--accent)',
     accentDim: 'rgba(204, 120, 92, 0.14)',
@@ -424,7 +432,7 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                   >
                     {activeDiscipline && currentDisciplineDef
                       ? currentDisciplineDef.title
-                      : 'Government Exam Courses'}
+                      : 'Government Exams'}
                   </h1>
 
                   <div
@@ -453,19 +461,6 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                     </span>
                   </div>
                 </div>
-
-                {activeDiscipline && currentDisciplineDef && (
-                  <p
-                    style={{
-                      fontSize: '13.5px',
-                      color: 'var(--text-muted)',
-                      margin: '3px 0 0',
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    {currentDisciplineDef.description}
-                  </p>
-                )}
               </div>
             </div>
 
@@ -643,7 +638,7 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                             background: 'var(--bg-card)',
                             border: '1px solid var(--border)',
                             borderRadius: 'var(--r-xl)',
-                            padding: '24px',
+                            padding: 0,
                             cursor: 'pointer',
                             display: 'flex',
                             flexDirection: 'column',
@@ -654,114 +649,116 @@ export const GovernmentExamsView: React.FC<GovernmentExamsViewProps> = ({
                             transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                           }}
                         >
-                          <div>
-                            {/* Card Top: Icon & Folder Badge */}
+                          {/* 16:9 Custom Stutosed Thumbnail Banner */}
+                          <div
+                            style={{
+                              position: 'relative',
+                              width: '100%',
+                              aspectRatio: '16 / 9',
+                              background: '#141210',
+                              borderBottom: '1px solid var(--border)',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <img
+                              src={disc.thumb}
+                              alt={disc.title}
+                              loading="lazy"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                display: 'block',
+                              }}
+                            />
+                            <span
+                              style={{
+                                position: 'absolute',
+                                top: '12px',
+                                right: '12px',
+                                fontSize: '11px',
+                                fontWeight: 700,
+                                padding: '4px 10px',
+                                borderRadius: 'var(--r-pill)',
+                                background: 'rgba(18, 17, 16, 0.78)',
+                                border: '1px solid rgba(255, 255, 255, 0.18)',
+                                color: '#f5f1e8',
+                                backdropFilter: 'blur(6px)',
+                              }}
+                            >
+                              {stat.courses.length === 1 ? '1 Batch' : `${stat.courses.length} Batches`}
+                            </span>
+                          </div>
+
+                          <div
+                            style={{
+                              padding: '18px 20px 20px',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'space-between',
+                              flex: 1,
+                              gap: '14px',
+                            }}
+                          >
+                            <div>
+                              {/* Title */}
+                              <h3
+                                style={{
+                                  fontFamily: 'var(--font-display)',
+                                  fontSize: '18px',
+                                  fontWeight: 700,
+                                  color: 'var(--text)',
+                                  margin: '0 0 10px',
+                                  lineHeight: 1.3,
+                                }}
+                              >
+                                {disc.title}
+                              </h3>
+
+                              {/* Featured Educators Pills */}
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                                {disc.featuredEducators.map((edu) => (
+                                  <span
+                                    key={edu}
+                                    style={{
+                                      fontSize: '11px',
+                                      fontWeight: 600,
+                                      padding: '2px 8px',
+                                      borderRadius: 'var(--r-sm)',
+                                      background: 'var(--bg-card-subtle)',
+                                      color: 'var(--text-muted)',
+                                      border: '1px solid var(--border)',
+                                    }}
+                                  >
+                                    {edu}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Card Footer: Explore Action */}
                             <div
                               style={{
+                                paddingTop: '12px',
+                                borderTop: '1px solid var(--border)',
                                 display: 'flex',
                                 alignItems: 'center',
-                                justifyContent: 'space-between',
-                                marginBottom: '14px',
+                                justifyContent: 'flex-end',
+                                fontSize: '12px',
                               }}
                             >
                               <div
                                 style={{
-                                  width: '48px',
-                                  height: '48px',
-                                  borderRadius: 'var(--r-lg)',
-                                  background: disc.accentDim,
-                                  color: disc.accentColor,
-                                  display: 'flex',
+                                  display: 'inline-flex',
                                   alignItems: 'center',
-                                  justifyContent: 'center',
-                                  flexShrink: 0,
-                                }}
-                              >
-                                <DiscIcon width={24} height={24} />
-                              </div>
-
-                              <span
-                                style={{
-                                  fontSize: '11px',
-                                  fontWeight: 700,
-                                  padding: '4px 10px',
-                                  borderRadius: 'var(--r-pill)',
-                                  background: disc.accentDim,
+                                  gap: '4px',
                                   color: disc.accentColor,
+                                  fontWeight: 700,
                                 }}
                               >
-                                {stat.courses.length === 1 ? '1 Batch' : `${stat.courses.length} Batches`}
-                              </span>
-                            </div>
-
-                            {/* Title & Description */}
-                            <h3
-                              style={{
-                                fontFamily: 'var(--font-display)',
-                                fontSize: '18px',
-                                fontWeight: 700,
-                                color: 'var(--text)',
-                                margin: '0 0 6px',
-                                lineHeight: 1.3,
-                              }}
-                            >
-                              {disc.title}
-                            </h3>
-
-                            <p
-                              style={{
-                                fontSize: '13px',
-                                color: 'var(--text-muted)',
-                                margin: '0 0 16px',
-                                lineHeight: 1.45,
-                              }}
-                            >
-                              {disc.description}
-                            </p>
-
-                            {/* Featured Educators Pills */}
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
-                              {disc.featuredEducators.map((edu) => (
-                                <span
-                                  key={edu}
-                                  style={{
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    padding: '2px 8px',
-                                    borderRadius: 'var(--r-sm)',
-                                    background: 'var(--bg-card-subtle)',
-                                    color: 'var(--text-muted)',
-                                    border: '1px solid var(--border)',
-                                  }}
-                                >
-                                  {edu}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-
-                          {/* Card Footer: Explore Action */}
-                          <div
-                            style={{
-                              paddingTop: '14px',
-                              borderTop: '1px solid var(--border)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'flex-end',
-                              fontSize: '12px',
-                            }}
-                          >
-                            <div
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                                color: disc.accentColor,
-                                fontWeight: 700,
-                              }}
-                            >
-                              <span>Explore</span>
-                              <ArrowRight width={14} height={14} />
+                                <span>Explore</span>
+                                <ArrowRight width={14} height={14} />
+                              </div>
                             </div>
                           </div>
                         </div>

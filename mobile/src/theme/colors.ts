@@ -63,4 +63,77 @@ export const lightTheme = {
 };
 
 export type ThemeColors = typeof darkTheme;
+export type BrandTheme = 'default' | 'stumaa';
+
+export const stumaaDarkTheme: ThemeColors = {
+  bg: '#000000',
+  bgCard: '#070709',
+  bgCardHover: '#100d14',
+  bgCardSubtle: '#050507',
+  bgOverlay: '#000000',
+  bgInput: '#0a0a0e',
+  bgPlayer: '#000000',
+  border: 'rgba(255,255,255,0.10)',
+  borderSubtle: 'rgba(255,255,255,0.06)',
+  borderHover: '#a855f7',
+  accent: '#a855f7',
+  accentHover: '#d8b4fe',
+  accentGlow: 'rgba(168,85,247,0.38)',
+  text: '#ffffff',
+  textMuted: '#d4d4d8',
+  textDim: '#8b8794',
+
+  beuBlue: '#60a5fa',
+  beuDim: 'rgba(96,165,250,0.12)',
+  govtIndigo: '#c084fc',
+  govtDim: 'rgba(168,85,247,0.14)',
+  green: '#4ade80',
+  greenDim: 'rgba(74,222,128,0.15)',
+  orange: '#fbbf24',
+  purple: '#c084fc',
+  red: '#f87171',
+  yellow: '#facc15',
+  watchedGlow: 'rgba(74,222,128,0.25)',
+  watchedBorder: '#4ade80',
+};
+
+export const stumaaLightTheme: ThemeColors = {
+  bg: '#f7f3fc',
+  bgCard: '#ffffff',
+  bgCardHover: '#f1eaf9',
+  bgCardSubtle: '#ede4f7',
+  bgOverlay: '#f7f3fc',
+  bgInput: '#ede4f7',
+  bgPlayer: '#140a24',
+  border: '#dfd2f0',
+  borderSubtle: '#eae1f5',
+  borderHover: '#9333ea',
+  accent: '#9333ea',
+  accentHover: '#7e22ce',
+  accentGlow: 'rgba(147,51,234,0.3)',
+  text: '#1a1026',
+  textMuted: '#5b4b73',
+  textDim: '#84739e',
+
+  beuBlue: '#2563eb',
+  beuDim: 'rgba(37,99,235,0.08)',
+  govtIndigo: '#9333ea',
+  govtDim: 'rgba(147,51,234,0.1)',
+  green: '#16a34a',
+  greenDim: 'rgba(22,163,74,0.12)',
+  orange: '#d97706',
+  purple: '#9333ea',
+  red: '#dc2626',
+  yellow: '#ca8a04',
+  watchedGlow: 'rgba(22,163,74,0.25)',
+  watchedBorder: '#16a34a',
+};
+
+export function getThemeColors(mode: 'light' | 'dark', brand: BrandTheme): ThemeColors {
+  if (brand === 'stumaa') {
+    return mode === 'light' ? stumaaLightTheme : stumaaDarkTheme;
+  }
+  return mode === 'light' ? lightTheme : darkTheme;
+}
+
 export const colors = darkTheme; // Default mobile theme is dark

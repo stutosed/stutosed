@@ -68,7 +68,12 @@ export default function RootLayout({
               (function() {
                 try {
                   var theme = localStorage.getItem('stutosed-theme') || 'light';
+                  var brand = localStorage.getItem('stutosed-brand-theme') || 'default';
+                  if (brand === 'stumaa') {
+                    theme = 'dark';
+                  }
                   document.documentElement.setAttribute('data-theme', theme);
+                  document.documentElement.setAttribute('data-brand', brand);
                 } catch (e) {}
               })();
             `,

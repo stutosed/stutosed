@@ -87,7 +87,9 @@ const COURSE_MODULES: Record<string, () => Promise<{ default: Course }>> = {
   'maths-spl-b42': () => import('./courses/maths-spl-b42.json') as any,
   'maths-spl-b43': () => import('./courses/maths-spl-b43.json') as any,
   'maths-spl38': () => import('./courses/maths-spl38.json') as any,
+  'parmar-english-toppers': () => import('./courses/parmar-english-toppers.json') as any,
   'parmar-gk-3-0': () => import('./courses/parmar-gk-3-0.json') as any,
+  'parmar-gk-5-0': () => import('./courses/parmar-gk-5-0.json') as any,
   'parmar': () => import('./courses/parmar.json') as any,
   'perfection-12-0': () => import('./courses/perfection-12-0.json') as any,
   'pratham': () => import('./courses/pratham.json') as any,
@@ -162,6 +164,19 @@ export async function loadCourseDetails(
   if (!courseId) return null;
   if (!forceRefresh && courseDetailsCache.has(courseId)) {
     return courseDetailsCache.get(courseId)!;
+  }
+
+  // In development (__DEV__), load fresh local bundled JSON first so local edits show immediately
+  if (__DEV__) {
+    try {
+      const loader = COURSE_MODULES[courseId];
+      if (loader) {
+        const mod = await loader();
+        const course = (mod.default || mod) as Course;
+        courseDetailsCache.set(courseId, course);
+        return course;
+      }
+    } catch {}
   }
 
   // 1. Fetch live course JSON from backend when online / refreshing
@@ -268,6 +283,7 @@ export interface WatchedLectureMatch {
   label: string;
   courseId: string;
   courseName: string;
+  thumb?: string;
   lecture: LectureItem;
   tabId?: string;
 }
@@ -297,6 +313,7 @@ export async function resolveWatchedLecturesMap(
           label,
           courseId: course.id,
           courseName: course.name,
+          thumb: lecture.thumb || lecture.preview || course.thumb || undefined,
           lecture,
           tabId,
         };

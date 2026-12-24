@@ -1,5 +1,39 @@
 [
   {
+    "id": "parmar-english-toppers",
+    "name": "Parmar's English Toppers Batch",
+    "subname": "Complete English · Parmar Sir",
+    "teacher": "Parmar Sir",
+    "subject": "English",
+    "thumb": "/thumbnails/govt/english.jpg",
+    "category": "gov-exams",
+    "desc": "Parmar's English Toppers Batch — Grammar, Vocabulary & Comprehension by Parmar Sir.",
+    "isParmar": false,
+    "isPratham": false,
+    "isFolderMode": true,
+    "stats": {
+      "videos": 23,
+      "resources": 0
+    }
+  },
+  {
+    "id": "parmar-gk-5-0",
+    "name": "Parmar's GK 5.0 Toppers Batch",
+    "subname": "General Knowledge & GS · Parmar Sir",
+    "teacher": "Parmar Sir",
+    "subject": "General Knowledge",
+    "thumb": "/thumbnails/govt/gk.jpg",
+    "category": "gov-exams",
+    "desc": "Parmar's GK 5.0 Toppers Batch — Complete GS & General Knowledge by Parmar Sir.",
+    "isParmar": false,
+    "isPratham": false,
+    "isFolderMode": true,
+    "stats": {
+      "videos": 55,
+      "resources": 0
+    }
+  },
+  {
     "id": "aarambh-batch-100hr-sw",
     "name": "Aarambh Batch 100hr SW",
     "subname": "100 Hours Fast Track Revision & Problem Solving",
@@ -375,18 +409,18 @@
   },
   {
     "id": "gate-ece-made-easy-signal-system",
-    "name": "Signal and System — Made Easy",
-    "subname": "ECE • Made Easy Complete GATE Course",
+    "name": "Made Easy — GATE ECE",
+    "subname": "ECE · Made Easy Complete Subject Modules",
     "teacher": "Made Easy Faculty",
     "subject": "ECE",
-    "thumb": "",
+    "thumb": "/thumbnails/gate/made-easy.jpg",
     "category": "gate",
     "desc": "",
     "isParmar": false,
     "isPratham": false,
-    "isFolderMode": false,
+    "isFolderMode": true,
     "stats": {
-      "videos": 36,
+      "videos": 483,
       "resources": 0
     }
   },

@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useEffect } from 'react';
-import { useWindowDimensions } from 'react-native';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { AppState, AppStateStatus, useWindowDimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -16,12 +16,50 @@ import { SidebarDrawer, DRAWER_WIDTH } from './src/components/SidebarDrawer';
 import { PrivacyTermsModal } from './src/components/PrivacyTermsModal';
 import { AppUpdateModal } from './src/components/AppUpdateModal';
 import { syncRemoteCoursesCatalog } from './src/data/coursesData';
+import { incrementStudySecondsToday } from './src/lib/nativeStudyTracker';
 
 const AppShell: React.FC = () => {
   const { width } = useWindowDimensions();
   const { isDark, colors } = useTheme();
   const { isOpen, openDrawer, closeDrawer, privacyModal, closePrivacyModal } = useDrawer();
   const [isWatchScreen, setIsWatchScreen] = useState(false);
+  const activeStartRef = useRef<number | null>(
+    AppState.currentState === 'active' ? Date.now() : null
+  );
+
+  // Accurate global wall-clock foreground study time tracker (works across ALL screens including Watch/PDF)
+  useEffect(() => {
+    const flushElapsed = () => {
+      if (activeStartRef.current === null) return;
+      const now = Date.now();
+      const deltaSec = (now - activeStartRef.current) / 1000;
+      if (deltaSec >= 1) {
+        activeStartRef.current = now;
+        incrementStudySecondsToday(deltaSec).catch(() => {});
+      }
+    };
+
+    const interval = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        flushElapsed();
+      }
+    }, 15000);
+
+    const appSub = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+      if (nextState === 'active') {
+        activeStartRef.current = Date.now();
+      } else {
+        flushElapsed();
+        activeStartRef.current = null;
+      }
+    });
+
+    return () => {
+      flushElapsed();
+      clearInterval(interval);
+      appSub.remove();
+    };
+  }, []);
 
   const handleNavStateChange = useCallback(() => {
     try {

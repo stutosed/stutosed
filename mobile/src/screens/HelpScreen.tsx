@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
 import { useDrawer } from '../context/DrawerContext';
+import { HomeHaloBackground } from '../components/HomeHaloBackground';
 import { spacing, radii } from '../theme/spacing';
 import {
   ArrowLeft,
@@ -31,6 +32,7 @@ export const HelpScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+      <HomeHaloBackground />
       {/* Top Bar */}
       <View
         style={[

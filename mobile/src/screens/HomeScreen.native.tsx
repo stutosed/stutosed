@@ -8,8 +8,13 @@ import {
   Image,
   AppState,
   Animated,
+  Easing,
+  Modal,
+  Pressable,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BlurView } from 'expo-blur';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, Course, LectureItem } from '../types';
@@ -31,9 +36,10 @@ import {
 } from '../data/coursesData';
 import {
   loadStudyMinutesToday,
-  incrementStudyMinutesToday,
+  subscribeStudyTime,
   computeDashboardMetrics,
   formatStudyDuration,
+  getLast7DaysActivity,
 } from '../lib/nativeStudyTracker';
 import { spacing, radii } from '../theme/spacing';
 import {
@@ -49,6 +55,9 @@ import {
   Cpu,
   ArrowRight,
   BookOpen,
+  X,
+  Check,
+  Calendar,
 } from 'lucide-react-native';
 
 function getGreetingPrefix(): string {
@@ -109,7 +118,8 @@ function extractCourseLectureItems(course: Course): { item: LectureItem; tabId: 
 
 export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { colors } = useTheme();
+  const { width: winWidth, height: winHeight } = useWindowDimensions();
+  const { colors, brandTheme } = useTheme();
   const {
     user,
     isLoading,
@@ -123,9 +133,69 @@ export const HomeScreen: React.FC = () => {
   const [studyMinutesToday, setStudyMinutesToday] = useState(0);
   const [dailyMinutesMap, setDailyMinutesMap] = useState<Record<string, number>>({});
   const [resumeCourseDetails, setResumeCourseDetails] = useState<Course | null>(null);
+  const [expandedCard, setExpandedCard] = useState<'streak' | 'study' | null>(null);
+  const [expandTransform, setExpandTransform] = useState({ dx: 0, dy: 0, sx: 0.45, sy: 0.45 });
   const catalogVersion = useCatalogVersion();
 
   const pulseAnim = useRef(new Animated.Value(0.45)).current;
+  const expandAnim = useRef(new Animated.Value(0)).current;
+  const streakCardRef = useRef<any>(null);
+  const studyCardRef = useRef<any>(null);
+  const safeAreaRef = useRef<any>(null);
+
+  const openExpandedCard = useCallback(
+    (type: 'streak' | 'study') => {
+      const targetRef = type === 'streak' ? streakCardRef.current : studyCardRef.current;
+      const runOpen = (dx: number, dy: number, s: number) => {
+        setExpandTransform({ dx, dy, sx: s, sy: s });
+        expandAnim.stopAnimation();
+        expandAnim.setValue(0);
+        setExpandedCard(type);
+        requestAnimationFrame(() => {
+          Animated.timing(expandAnim, {
+            toValue: 1,
+            duration: 250,
+            easing: Easing.bezier(0.22, 1, 0.36, 1),
+            useNativeDriver: true,
+          }).start();
+        });
+      };
+
+      if (targetRef && typeof targetRef.measureInWindow === 'function') {
+        targetRef.measureInWindow((x: number, y: number, w: number, h: number) => {
+          if (w > 0 && h > 0) {
+            const modalW = Math.min(winWidth - 36, 400);
+            const uniformScale = Math.max(0.56, Math.min(0.9, w / modalW));
+            if (safeAreaRef.current && typeof safeAreaRef.current.measureInWindow === 'function') {
+              safeAreaRef.current.measureInWindow((rx: number, ry: number, rw: number, rh: number) => {
+                const originCx = (x - rx) + w / 2;
+                const originCy = (y - ry) + h / 2;
+                const targetCx = (rw || winWidth) / 2;
+                const targetCy = (rh || winHeight) / 2;
+                runOpen(originCx - targetCx, originCy - targetCy, uniformScale);
+              });
+            } else {
+              runOpen(x + w / 2 - winWidth / 2, y + h / 2 - winHeight / 2, uniformScale);
+            }
+          } else {
+            runOpen(0, -30, 0.72);
+          }
+        });
+      } else {
+        runOpen(0, -30, 0.72);
+      }
+    },
+    [expandAnim, winWidth, winHeight]
+  );
+
+  const closeExpandedCard = useCallback(() => {
+    Animated.timing(expandAnim, {
+      toValue: 0,
+      duration: 200,
+      easing: Easing.bezier(0.4, 0, 0.2, 1),
+      useNativeDriver: true,
+    }).start(() => setExpandedCard(null));
+  }, [expandAnim]);
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -142,29 +212,19 @@ export const HomeScreen: React.FC = () => {
     return () => loop.stop();
   }, [isLoading, hydrating, pulseAnim]);
 
-  // Track real active study minutes locally on native every 60s
+  // Subscribe to global wall-clock foreground study timer (accurate across Watch/PDF/all screens)
   useEffect(() => {
     loadStudyMinutesToday().then(({ todayMinutes, dailyMinutes }) => {
       setStudyMinutesToday(todayMinutes);
       setDailyMinutesMap(dailyMinutes);
     });
 
-    const interval = setInterval(() => {
-      if (AppState.currentState === 'active') {
-        incrementStudyMinutesToday(1).then((updated) => {
-          setStudyMinutesToday(updated);
-          setDailyMinutesMap((prev) => {
-            const d = new Date();
-            const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
-              d.getDate()
-            ).padStart(2, '0')}`;
-            return { ...prev, [k]: updated };
-          });
-        });
-      }
-    }, 60000);
+    const unsubscribe = subscribeStudyTime(({ todayMinutes, dailyMinutes }) => {
+      setStudyMinutesToday(todayMinutes);
+      setDailyMinutesMap(dailyMinutes);
+    });
 
-    return () => clearInterval(interval);
+    return unsubscribe;
   }, []);
 
   const loadDashboardData = useCallback(async () => {
@@ -197,6 +257,19 @@ export const HomeScreen: React.FC = () => {
     [watchedMap, dailyMinutesMap]
   );
 
+  const last7Days = useMemo(
+    () => getLast7DaysActivity(watchedMap, dailyMinutesMap),
+    [watchedMap, dailyMinutesMap]
+  );
+
+  const study7DayStats = useMemo(() => {
+    const totalMins = last7Days.reduce((acc, d) => acc + d.minutes, 0);
+    const activeDays = last7Days.filter((d) => d.isActive).length;
+    const maxMins = Math.max(15, ...last7Days.map((d) => d.minutes));
+    const avgMins = Math.round(totalMins / 7);
+    return { totalMins, activeDays, maxMins, avgMins };
+  }, [last7Days]);
+
   const totalCatalogStats = useMemo(() => {
     void catalogVersion;
     return getTotalStats();
@@ -211,7 +284,7 @@ export const HomeScreen: React.FC = () => {
     () => getCourseById('gate-ece-made-easy-signal-system'),
     []
   );
-  const gateLectureCount = gateCourse ? countCourseStats(gateCourse).videos : 36;
+  const gateLectureCount = gateCourse ? countCourseStats(gateCourse).videos : 229;
 
   // Resume Lecture computed metrics (real course progress %)
   const lastPlayedCourse = useMemo(() => {
@@ -284,7 +357,7 @@ export const HomeScreen: React.FC = () => {
   const showSkeleton = isLoading || hydrating;
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
+    <SafeAreaView ref={safeAreaRef} style={[styles.safeArea, { backgroundColor: colors.bg }]} edges={['top']}>
       <HomeHaloBackground />
       <Header />
 
@@ -309,6 +382,11 @@ export const HomeScreen: React.FC = () => {
                 <Image source={{ uri: user.avatar_url }} style={styles.greetingAvatarImg} />
               ) : user ? (
                 <Text style={styles.greetingAvatarText}>{initials}</Text>
+              ) : brandTheme === 'stumaa' ? (
+                <Image
+                  source={require('../../assets/themes/stumaa-lotus.jpg')}
+                  style={styles.greetingAvatarImg}
+                />
               ) : (
                 <StutosedLogo size={32} color={colors.accent} />
               )}
@@ -322,12 +400,20 @@ export const HomeScreen: React.FC = () => {
         {/* 2. ONE ROW, TWO COLUMNS: BIG STREAK SQUARE BOX + TODAY'S STUDY STATS COLUMN */}
         <FadeInView delay={55}>
           <View style={styles.bentoRow}>
-          {/* Column 1: Big Static Square Streak Box */}
-          <View
+          {/* Column 1: Big Static Square Streak Box (Long-Press to Expand) */}
+          <TouchableOpacity
+            ref={streakCardRef}
             style={[
               styles.streakSquareCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              {
+                backgroundColor: colors.bgCard,
+                borderColor: colors.border,
+                opacity: expandedCard === 'streak' ? 0 : 1,
+              },
             ]}
+            onLongPress={() => openExpandedCard('streak')}
+            delayLongPress={220}
+            activeOpacity={0.9}
           >
             <View
               style={[
@@ -346,16 +432,24 @@ export const HomeScreen: React.FC = () => {
             </Text>
             <Text style={[styles.streakBoxLabel, { color: colors.accent }]}>Day Streak</Text>
             <Text style={[styles.streakBoxHint, { color: colors.textDim }]} numberOfLines={1}>
-              {metrics.streakDays > 0 ? 'Active study streak' : 'Watch 1 lecture today'}
+              {metrics.streakDays > 0 ? 'Hold for 7-day log' : 'Hold for details'}
             </Text>
-          </View>
+          </TouchableOpacity>
 
-          {/* Column 2: Study Duration & Progress Stats */}
-          <View
+          {/* Column 2: Study Duration & Progress Stats (Long-Press to Expand) */}
+          <TouchableOpacity
+            ref={studyCardRef}
             style={[
               styles.statsColumnCard,
-              { backgroundColor: colors.bgCard, borderColor: colors.border },
+              {
+                backgroundColor: colors.bgCard,
+                borderColor: colors.border,
+                opacity: expandedCard === 'study' ? 0 : 1,
+              },
             ]}
+            onLongPress={() => openExpandedCard('study')}
+            delayLongPress={220}
+            activeOpacity={0.9}
           >
             <View style={styles.statLineItem}>
               <View style={[styles.statLineIcon, { backgroundColor: 'rgba(204, 120, 92, 0.12)' }]}>
@@ -415,7 +509,7 @@ export const HomeScreen: React.FC = () => {
                 </View>
               </View>
             </View>
-          </View>
+          </TouchableOpacity>
         </View>
         </FadeInView>
 
@@ -488,55 +582,56 @@ export const HomeScreen: React.FC = () => {
         ) : lastPlayed && lastPlayedCourse ? (
           <TouchableOpacity
             style={[
-              styles.resumeCard,
+              styles.resumeBentoCard,
               { backgroundColor: colors.bgCard, borderColor: colors.border },
             ]}
             onPress={handleResumePress}
-            activeOpacity={0.85}
+            activeOpacity={0.86}
           >
-            <View style={styles.resumeTopRow}>
+            <View style={styles.resumeHeroWrap}>
               {resumeThumbUri ? (
-                <Image source={{ uri: resumeThumbUri }} style={styles.resumeThumb} />
+                <Image
+                  source={{ uri: resumeThumbUri }}
+                  style={styles.resumeHeroImg}
+                  resizeMode="cover"
+                />
               ) : (
-                <View
-                  style={[
-                    styles.resumeThumbPlaceholder,
-                    { backgroundColor: 'rgba(204, 120, 92, 0.12)', borderColor: colors.border },
-                  ]}
-                >
-                  <BookOpen size={22} color={colors.accent} />
+                <View style={styles.resumeHeroFallback}>
+                  <StutosedLogo size={42} color={colors.accent} />
                 </View>
               )}
-
-              <View style={styles.resumeInfo}>
-                <Text style={[styles.resumeBatch, { color: colors.accent }]} numberOfLines={1}>
-                  {lastPlayedCourse.name}
-                </Text>
-                <Text style={[styles.resumeLectureTitle, { color: colors.text }]} numberOfLines={2}>
-                  {lastPlayed.lectureTitle || lastPlayedCourse.name}
-                </Text>
+              <View style={styles.resumeHeroBadge}>
+                <Play size={11} color="#ffffff" fill="#ffffff" />
+                <Text style={styles.resumeHeroBadgeText}>Continue Watching</Text>
               </View>
-
-              <View style={[styles.resumePlayBtn, { backgroundColor: colors.accent }]}>
-                <Play size={16} color="#ffffff" fill="#ffffff" />
+              <View style={styles.resumeHeroPlayOrb}>
+                <Play size={20} color="#ffffff" fill="#ffffff" />
               </View>
             </View>
 
-            <View style={styles.progressBlock}>
-              <View style={[styles.progressTrack, { backgroundColor: colors.bgCardSubtle }]}>
-                <View
-                  style={[
-                    styles.progressFill,
-                    {
-                      backgroundColor: colors.accent,
-                      width: `${Math.max(resumeProgress.pct, resumeProgress.watched > 0 ? 4 : 0)}%`,
-                    },
-                  ]}
-                />
-              </View>
-              <Text style={[styles.progressLabel, { color: colors.textMuted }]}>
-                {resumeProgress.pct}% ({resumeProgress.watched}/{resumeProgress.total})
+            <View style={styles.resumeBentoBody}>
+              <Text style={[styles.resumeBatch, { color: colors.accent }]} numberOfLines={1}>
+                {lastPlayedCourse.name}
               </Text>
+              <Text style={[styles.resumeLectureTitle, { color: colors.text }]} numberOfLines={2}>
+                {lastPlayed.lectureTitle || lastPlayedCourse.name}
+              </Text>
+              <View style={[styles.progressBlock, { marginTop: 4 }]}>
+                <View style={[styles.progressTrack, { backgroundColor: colors.bgCardSubtle }]}>
+                  <View
+                    style={[
+                      styles.progressFill,
+                      {
+                        backgroundColor: colors.accent,
+                        width: `${Math.max(resumeProgress.pct, resumeProgress.watched > 0 ? 4 : 0)}%`,
+                      },
+                    ]}
+                  />
+                </View>
+                <Text style={[styles.progressLabel, { color: colors.textMuted }]}>
+                  {resumeProgress.pct}% ({resumeProgress.watched}/{resumeProgress.total})
+                </Text>
+              </View>
             </View>
           </TouchableOpacity>
         ) : (
@@ -642,6 +737,270 @@ export const HomeScreen: React.FC = () => {
         </View>
         </FadeInView>
       </ScrollView>
+
+      {/* IN-TREE EXPANDED BLURRED OVERLAY (ZERO MODAL WINDOW JITTER) */}
+      {expandedCard !== null && (
+        <Pressable
+          style={[styles.modalBackdropWrap, { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100 }]}
+          onPress={closeExpandedCard}
+        >
+          <Animated.View
+            renderToHardwareTextureAndroid
+            style={[
+              StyleSheet.absoluteFill,
+              { opacity: expandAnim },
+            ]}
+          >
+            <BlurView
+              intensity={38}
+              tint="dark"
+              blurMethod="dimezisBlurViewSdk31Plus"
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={styles.modalScrim} />
+          </Animated.View>
+
+          <Pressable onPress={(e) => e.stopPropagation()} style={styles.modalCardCenter}>
+            <Animated.View
+              renderToHardwareTextureAndroid
+              style={[
+                styles.expandedPopupCard,
+                {
+                  overflow: 'hidden',
+                  backgroundColor: colors.bgCard,
+                  borderColor: colors.border,
+                  opacity: expandAnim.interpolate({
+                    inputRange: [0, 0.12, 1],
+                    outputRange: [0.92, 1, 1],
+                  }),
+                  transform: [
+                    {
+                      translateX: expandAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [expandTransform.dx, 0],
+                      }),
+                    },
+                    {
+                      translateY: expandAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [expandTransform.dy, 0],
+                      }),
+                    },
+                    {
+                      scale: expandAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [expandTransform.sx, 1],
+                      }),
+                    },
+                  ],
+                },
+              ]}
+            >
+              {/* SAME SMALL CARD VIEW AT TOP */}
+              {expandedCard === 'streak' ? (
+                <View style={{ alignItems: 'center', gap: 4 }}>
+                  <View
+                    style={[
+                      styles.streakIconOrb,
+                      { backgroundColor: 'rgba(204, 120, 92, 0.12)', borderColor: 'rgba(204, 120, 92, 0.25)' },
+                    ]}
+                  >
+                    <Flame
+                      size={24}
+                      color={colors.accent}
+                      fill={metrics.streakDays > 0 ? colors.accent : 'transparent'}
+                    />
+                  </View>
+                  <Text style={[styles.streakBigNumber, { color: colors.text }]}>
+                    {metrics.streakDays}
+                  </Text>
+                  <Text style={[styles.streakBoxLabel, { color: colors.accent }]}>Day Streak</Text>
+                  <Text style={[styles.streakBoxHint, { color: colors.textDim }]}>
+                    {study7DayStats.activeDays} of last 7 days active
+                  </Text>
+                </View>
+              ) : (
+                <View style={{ gap: 2 }}>
+                  <View style={styles.statLineItem}>
+                    <View style={[styles.statLineIcon, { backgroundColor: 'rgba(204, 120, 92, 0.12)' }]}>
+                      <Clock size={14} color={colors.accent} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={[styles.statLineLabel, { color: colors.textDim }]}>
+                        Studied Today
+                      </Text>
+                      <Text style={[styles.statLineValue, { color: colors.text }]}>
+                        {formatStudyDuration(studyMinutesToday)}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View style={[styles.statDivider, { backgroundColor: colors.borderSubtle }]} />
+
+                  <View style={styles.statLineItem}>
+                    <View style={[styles.statLineIcon, { backgroundColor: colors.greenDim }]}>
+                      <CheckCircle2 size={14} color={colors.green} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={[styles.statLineLabel, { color: colors.textDim }]}>
+                        Lectures Done
+                      </Text>
+                      <Text style={[styles.statLineValue, { color: colors.text }]}>
+                        {metrics.lecturesToday} today • {metrics.totalWatched} total
+                      </Text>
+                    </View>
+                  </View>
+
+                  <View style={[styles.statDivider, { backgroundColor: colors.borderSubtle }]} />
+
+                  <View style={styles.statLineItem}>
+                    <View style={[styles.statLineIcon, { backgroundColor: colors.govtDim }]}>
+                      <Target size={14} color={colors.govtIndigo} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <View style={styles.goalHeaderRow}>
+                        <Text style={[styles.statLineLabel, { color: colors.textDim }]}>
+                          Weekly Goal
+                        </Text>
+                        <Text style={[styles.goalPctText, { color: colors.govtIndigo }]}>
+                          {metrics.weeklyGoalPct}%
+                        </Text>
+                      </View>
+                      <View style={[styles.goalTrack, { backgroundColor: colors.bgCardSubtle }]}>
+                        <View
+                          style={[
+                            styles.goalFill,
+                            {
+                              backgroundColor: colors.govtIndigo,
+                              width: `${Math.max(metrics.weeklyGoalPct, metrics.weeklyGoalPct > 0 ? 5 : 0)}%`,
+                            },
+                          ]}
+                        />
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              )}
+
+              {/* EXTRA DETAILS UNCROPPING SMOOTHLY AS CARD EXPANDS */}
+              <Animated.View
+                style={{
+                  gap: 14,
+                  opacity: expandAnim.interpolate({
+                    inputRange: [0.3, 0.9],
+                    outputRange: [0, 1],
+                    extrapolate: 'clamp',
+                  }),
+                }}
+              >
+                <View style={{ height: 1, backgroundColor: colors.borderSubtle }} />
+
+                {expandedCard === 'streak' ? (
+                  <>
+                    <View style={styles.weekGrid}>
+                      {last7Days.map((day) => (
+                        <View key={day.dateKey} style={styles.weekDayCol}>
+                          <Text
+                            style={[
+                              styles.weekDayLabel,
+                              { color: day.isToday ? colors.accent : colors.textDim },
+                            ]}
+                          >
+                            {day.isToday ? 'Today' : day.dayShort}
+                          </Text>
+                          <View
+                            style={[
+                              styles.weekDayOrb,
+                              day.isActive
+                                ? { backgroundColor: colors.accent, borderColor: colors.accent }
+                                : { backgroundColor: colors.bgCardSubtle, borderColor: colors.border },
+                              day.isToday && !day.isActive ? { borderStyle: 'dashed', borderColor: colors.accent } : null,
+                            ]}
+                          >
+                            {day.isActive ? (
+                              <Check size={14} color="#ffffff" strokeWidth={3} />
+                            ) : (
+                              <Text style={[styles.weekDayNum, { color: colors.textDim }]}>
+                                {day.dayNum}
+                              </Text>
+                            )}
+                          </View>
+                          <Text style={[styles.weekDayMeta, { color: day.isActive ? colors.text : colors.textDim }]}>
+                            {day.lecturesCount > 0 ? `${day.lecturesCount} lec` : day.minutes > 0 ? `${day.minutes}m` : '—'}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+
+                    <View style={[styles.popupFooterBanner, { backgroundColor: colors.bgCardSubtle, borderColor: colors.borderSubtle }]}>
+                      <Calendar size={14} color={colors.accent} />
+                      <Text style={[styles.popupFooterText, { color: colors.textMuted }]}>
+                        {metrics.streakDays > 0
+                          ? `Total ${metrics.totalWatched} lectures completed · Keep going daily!`
+                          : 'Watch 1 lecture or study 5+ mins today to start your streak.'}
+                      </Text>
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    <View style={styles.studySummaryRow}>
+                      <View style={[styles.studySummaryPill, { backgroundColor: colors.bgCardSubtle, borderColor: colors.borderSubtle }]}>
+                        <Text style={[styles.studyPillLabel, { color: colors.textDim }]}>7-Day Total</Text>
+                        <Text style={[styles.studyPillVal, { color: colors.text }]}>
+                          {formatStudyDuration(study7DayStats.totalMins)}
+                        </Text>
+                      </View>
+                      <View style={[styles.studySummaryPill, { backgroundColor: colors.bgCardSubtle, borderColor: colors.borderSubtle }]}>
+                        <Text style={[styles.studyPillLabel, { color: colors.textDim }]}>Daily Avg</Text>
+                        <Text style={[styles.studyPillVal, { color: colors.text }]}>
+                          {formatStudyDuration(study7DayStats.avgMins)}
+                        </Text>
+                      </View>
+                      <View style={[styles.studySummaryPill, { backgroundColor: colors.bgCardSubtle, borderColor: colors.borderSubtle }]}>
+                        <Text style={[styles.studyPillLabel, { color: colors.textDim }]}>Weekly Goal</Text>
+                        <Text style={[styles.studyPillVal, { color: colors.govtIndigo }]}>
+                          {metrics.weeklyGoalPct}%
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View style={styles.barChartRow}>
+                      {last7Days.map((day) => {
+                        const heightPct = day.minutes > 0 ? Math.max(12, Math.round((day.minutes / study7DayStats.maxMins) * 100)) : 4;
+                        return (
+                          <View key={day.dateKey} style={styles.barCol}>
+                            <Text style={[styles.barValueText, { color: day.isToday ? colors.accent : colors.textDim }]}>
+                              {day.minutes > 0 ? formatStudyDuration(day.minutes) : '0m'}
+                            </Text>
+                            <View style={[styles.barTrack, { backgroundColor: colors.bgCardSubtle }]}>
+                              <View
+                                style={[
+                                  styles.barFill,
+                                  {
+                                    height: `${heightPct}%`,
+                                    backgroundColor: day.isToday
+                                      ? colors.accent
+                                      : day.minutes > 0
+                                      ? 'rgba(204, 120, 92, 0.52)'
+                                      : colors.border,
+                                  },
+                                ]}
+                              />
+                            </View>
+                            <Text style={[styles.barDayText, { color: day.isToday ? colors.accent : colors.textDim }]}>
+                              {day.isToday ? 'Today' : day.dayShort}
+                            </Text>
+                          </View>
+                        );
+                      })}
+                    </View>
+                  </>
+                )}
+              </Animated.View>
+            </Animated.View>
+          </Pressable>
+        </Pressable>
+      )}
     </SafeAreaView>
   );
 };
@@ -959,6 +1318,237 @@ const styles = StyleSheet.create({
   },
   trackName: {
     fontSize: 13,
+    fontWeight: '700',
+  },
+  resumeBentoCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  resumeHeroWrap: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    backgroundColor: '#161412',
+    position: 'relative',
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  resumeHeroImg: {
+    width: '100%',
+    height: '100%',
+  },
+  resumeHeroFallback: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#161412',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  resumeHeroBadge: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radii.pill,
+    backgroundColor: 'rgba(18, 17, 16, 0.78)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.16)',
+  },
+  resumeHeroBadgeText: {
+    color: '#f5f1e8',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  resumeHeroPlayOrb: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: 'rgba(204, 120, 92, 0.92)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+  resumeBentoBody: {
+    padding: 14,
+    gap: 6,
+  },
+  modalBackdropWrap: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 18,
+  },
+  modalScrim: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(0, 0, 0, 0.35)',
+  },
+  modalCardCenter: {
+    width: '100%',
+    maxWidth: 400,
+  },
+  expandedPopupCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    padding: 18,
+    gap: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.25,
+    shadowRadius: 24,
+    elevation: 12,
+  },
+  popupHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  popupTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+    flex: 1,
+  },
+  popupIconOrb: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  popupTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+  },
+  popupSubtitle: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 1,
+  },
+  popupCloseBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  weekGrid: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 4,
+  },
+  weekDayCol: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 6,
+  },
+  weekDayLabel: {
+    fontSize: 10.5,
+    fontWeight: '700',
+  },
+  weekDayOrb: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  weekDayNum: {
+    fontSize: 11.5,
+    fontWeight: '700',
+  },
+  weekDayMeta: {
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  popupFooterBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+  },
+  popupFooterText: {
+    fontSize: 11.5,
+    fontWeight: '600',
+    flex: 1,
+    lineHeight: 16,
+  },
+  studySummaryRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  studySummaryPill: {
+    flex: 1,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    alignItems: 'center',
+    gap: 2,
+  },
+  studyPillLabel: {
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  studyPillVal: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  barChartRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 6,
+    height: 120,
+    paddingTop: 8,
+  },
+  barCol: {
+    flex: 1,
+    height: '100%',
+    alignItems: 'center',
+    gap: 5,
+  },
+  barValueText: {
+    fontSize: 9.5,
+    fontWeight: '700',
+  },
+  barTrack: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 26,
+    borderRadius: 6,
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
+  barFill: {
+    width: '100%',
+    borderRadius: 6,
+  },
+  barDayText: {
+    fontSize: 10.5,
     fontWeight: '700',
   },
   trackCount: {

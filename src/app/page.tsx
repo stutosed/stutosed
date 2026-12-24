@@ -224,6 +224,27 @@ export default function HomePage() {
   const [memberSince, setMemberSince] = useState<string>('August 2026');
   const [isEditingName, setIsEditingName] = useState<boolean>(false);
   const [primaryTrack, setPrimaryTrack] = useState<'all' | 'ssc-banking' | 'gate-ece'>('all');
+  const [brandTheme, setBrandTheme] = useState<'default' | 'stumaa'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem('stutosed-brand-theme') === 'stumaa' ? 'stumaa' : 'default';
+      } catch {}
+    }
+    return 'default';
+  });
+
+  const handleSelectBrandTheme = (next: 'default' | 'stumaa') => {
+    setBrandTheme(next);
+    try {
+      localStorage.setItem('stutosed-brand-theme', next);
+      document.documentElement.setAttribute('data-brand', next);
+      if (next === 'stumaa') {
+        localStorage.setItem('stutosed-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        setTheme('dark');
+      }
+    } catch {}
+  };
   const [showChangePassword, setShowChangePassword] = useState<boolean>(false);
   const [currentPasswordInput, setCurrentPasswordInput] = useState<string>('');
   const [newPasswordInput, setNewPasswordInput] = useState<string>('');
@@ -1920,6 +1941,78 @@ export default function HomePage() {
                   </div>
                 );
               })}
+            </div>
+
+            {/* 2b. App Theme (Stumaa Terracotta vs Sturple Dark Mode Only) */}
+            <div
+              style={{
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--r-xl)',
+                padding: '20px 24px',
+                boxShadow: 'var(--sh-card)',
+                marginBottom: '20px',
+              }}
+            >
+              <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>
+                App Theme
+              </div>
+              <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', margin: '0 0 14px' }}>
+                Choose between classic Stumaa (Terracotta) and Sturple (Dark Mode Only).
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                <button
+                  type="button"
+                  onClick={() => handleSelectBrandTheme('default')}
+                  style={{
+                    flex: '1 1 180px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    padding: '12px 16px',
+                    borderRadius: 'var(--r-lg)',
+                    border: `1.5px solid ${brandTheme === 'default' ? '#cc785c' : 'var(--border)'}`,
+                    background: brandTheme === 'default' ? 'rgba(204,120,92,0.12)' : 'var(--bg-card-subtle)',
+                    color: 'var(--text)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <span style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#cc785c', flexShrink: 0, display: 'inline-block' }} />
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700 }}>Stumaa</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-dim)' }}>Terracotta</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectBrandTheme('stumaa')}
+                  style={{
+                    flex: '1 1 180px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    padding: '12px 16px',
+                    borderRadius: 'var(--r-lg)',
+                    border: `1.5px solid ${brandTheme === 'stumaa' ? '#a855f7' : 'var(--border)'}`,
+                    background: brandTheme === 'stumaa' ? 'rgba(168,85,247,0.16)' : 'var(--bg-card-subtle)',
+                    color: 'var(--text)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <img
+                    src="/themes/stumaa-lotus.jpg"
+                    alt="Sturple"
+                    style={{ width: '34px', height: '34px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '1px solid rgba(168,85,247,0.5)' }}
+                  />
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700 }}>Sturple</div>
+                    <div style={{ fontSize: '11px', color: '#a855f7', fontWeight: 600 }}>Dark Mode Only</div>
+                  </div>
+                </button>
+              </div>
             </div>
 
             {/* 3. Target Exam / Track Preference */}

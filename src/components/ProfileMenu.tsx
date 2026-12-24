@@ -54,7 +54,29 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [brandTheme, setBrandTheme] = useState<'default' | 'stumaa'>('default');
   const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('stutosed-brand-theme');
+      if (saved === 'stumaa' || saved === 'default') {
+        setBrandTheme(saved);
+      }
+    } catch {}
+  }, []);
+
+  const handleSelectBrand = (next: 'default' | 'stumaa') => {
+    setBrandTheme(next);
+    try {
+      localStorage.setItem('stutosed-brand-theme', next);
+      document.documentElement.setAttribute('data-brand', next);
+      if (next === 'stumaa') {
+        localStorage.setItem('stutosed-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch {}
+  };
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -69,34 +91,210 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
 
-  // If user is not logged in, trigger auth modal
+  // Guest profile dropdown (no forced login — lets guests switch Stumaa/Sturple, theme, and sign in optionally)
   if (!user) {
     return (
-      <>
+      <div ref={menuRef} style={{ position: 'relative' }}>
         <button
-          onClick={onOpenAuth}
-          aria-label="Sign In"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-label="Guest Profile"
           className="header-signin-btn"
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: '7px',
-            padding: '7px 14px',
+            padding: '5px 12px 5px 6px',
             borderRadius: 'var(--r-pill)',
-            background: 'var(--accent)',
-            color: '#ffffff',
+            background: 'var(--bg-card)',
+            color: 'var(--text)',
             fontSize: '13px',
             fontWeight: 600,
-            border: 'none',
+            border: '1px solid var(--border)',
             cursor: 'pointer',
-            boxShadow: '0 2px 10px var(--accent-glow)',
             transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          <User width={15} height={15} />
-          <span className="header-signin-label">Sign In</span>
+          {brandTheme === 'stumaa' ? (
+            <img
+              src="/themes/stumaa-lotus.jpg"
+              alt="Guest"
+              style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover' }}
+            />
+          ) : (
+            <span
+              style={{
+                width: '24px',
+                height: '24px',
+                borderRadius: '50%',
+                background: 'var(--accent)',
+                color: '#ffffff',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <User width={13} height={13} />
+            </span>
+          )}
+          <span className="header-signin-label">Guest</span>
+          <ChevronDown width={13} height={13} style={{ color: 'var(--text-dim)' }} className="header-signin-label" />
         </button>
+
+        {isOpen && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 'calc(100% + 8px)',
+              right: 0,
+              width: '248px',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--r-xl)',
+              padding: '10px',
+              boxShadow: '0 16px 40px rgba(0,0,0,0.35)',
+              zIndex: 999,
+            }}
+          >
+            <div style={{ padding: '6px 8px 10px' }}>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)' }}>Guest Student</div>
+              <div style={{ fontSize: '11.5px', color: 'var(--text-dim)', marginTop: '2px' }}>
+                Sign in optionally to sync progress
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenAuth();
+                }}
+                style={{
+                  marginTop: '10px',
+                  width: '100%',
+                  padding: '8px 12px',
+                  borderRadius: 'var(--r-md)',
+                  background: 'var(--accent)',
+                  color: '#ffffff',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                Sign In / Sync Account
+              </button>
+            </div>
+
+            <div style={{ height: '1px', background: 'var(--border)', margin: '4px 0' }} />
+
+            <button
+              type="button"
+              onClick={(e) => onToggleTheme(e)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 10px',
+                borderRadius: 'var(--r-md)',
+                fontSize: '13px',
+                fontWeight: 500,
+                color: 'var(--text)',
+                width: '100%',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                {theme === 'light' ? (
+                  <Moon width={15} height={15} style={{ color: 'var(--accent)' }} />
+                ) : (
+                  <Sun width={15} height={15} style={{ color: 'var(--orange)' }} />
+                )}
+                <span>Theme</span>
+              </span>
+              <span style={{ fontSize: '11px', color: 'var(--text-dim)' }}>
+                {theme === 'light' ? 'Light' : 'Dark'}
+              </span>
+            </button>
+
+            <div style={{ display: 'flex', gap: '6px', padding: '6px 4px' }}>
+              <button
+                type="button"
+                onClick={() => handleSelectBrand('default')}
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '6px 8px',
+                  borderRadius: 'var(--r-md)',
+                  border: `1.5px solid ${brandTheme === 'default' ? '#cc785c' : 'var(--border)'}`,
+                  background: brandTheme === 'default' ? 'rgba(204,120,92,0.14)' : 'var(--bg-card-subtle)',
+                  color: 'var(--text)',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#cc785c' }} />
+                <span>Stumaa</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectBrand('stumaa')}
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '6px 8px',
+                  borderRadius: 'var(--r-md)',
+                  border: `1.5px solid ${brandTheme === 'stumaa' ? '#a855f7' : 'var(--border)'}`,
+                  background: brandTheme === 'stumaa' ? 'rgba(168,85,247,0.18)' : 'var(--bg-card-subtle)',
+                  color: 'var(--text)',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <img
+                  src="/themes/stumaa-lotus.jpg"
+                  alt="Sturple"
+                  style={{ width: '14px', height: '14px', borderRadius: '50%', objectFit: 'cover' }}
+                />
+                <span>Sturple</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                onSelectView('help');
+                setIsOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 10px',
+                borderRadius: 'var(--r-md)',
+                fontSize: '13px',
+                fontWeight: 500,
+                color: 'var(--text)',
+                width: '100%',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              <HelpCircle width={15} height={15} style={{ color: 'var(--govt-indigo)' }} />
+              <span>Help &amp; Community</span>
+            </button>
+          </div>
+        )}
+
         <style>{`
           @media (max-width: 768px) {
             .header-signin-btn {
@@ -110,7 +308,7 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
             }
           }
         `}</style>
-      </>
+      </div>
     );
   }
 
@@ -368,6 +566,58 @@ export const ProfileMenu: React.FC<ProfileMenuProps> = ({
                 {theme === 'light' ? 'Light' : 'Dark'}
               </span>
             </button>
+
+            {/* Brand Palette Switcher (Stumaa vs Sturple) */}
+            <div style={{ display: 'flex', gap: '6px', padding: '6px 8px' }}>
+              <button
+                type="button"
+                onClick={() => handleSelectBrand('default')}
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '6px 8px',
+                  borderRadius: 'var(--r-md)',
+                  border: `1.5px solid ${brandTheme === 'default' ? '#cc785c' : 'var(--border)'}`,
+                  background: brandTheme === 'default' ? 'rgba(204,120,92,0.14)' : 'var(--bg-card-subtle)',
+                  color: 'var(--text)',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#cc785c' }} />
+                <span>Stumaa</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectBrand('stumaa')}
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '6px 8px',
+                  borderRadius: 'var(--r-md)',
+                  border: `1.5px solid ${brandTheme === 'stumaa' ? '#a855f7' : 'var(--border)'}`,
+                  background: brandTheme === 'stumaa' ? 'rgba(168,85,247,0.18)' : 'var(--bg-card-subtle)',
+                  color: 'var(--text)',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <img
+                  src="/themes/stumaa-lotus.jpg"
+                  alt="Sturple"
+                  style={{ width: '14px', height: '14px', borderRadius: '50%', objectFit: 'cover' }}
+                />
+                <span>Sturple</span>
+              </button>
+            </div>
 
             <button
               onClick={() => {

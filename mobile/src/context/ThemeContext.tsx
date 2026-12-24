@@ -2,30 +2,36 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { View, Animated, Easing, Dimensions, StyleSheet } from 'react-native';
 import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { darkTheme, lightTheme, ThemeColors } from '../theme/colors';
+import { darkTheme, lightTheme, getThemeColors, BrandTheme, ThemeColors } from '../theme/colors';
 import { ThemeMode } from '../types';
 
 const THEME_STORAGE_KEY = 'stutosed-theme';
+const BRAND_STORAGE_KEY = 'stutosed-brand-theme';
 const HALO_HEIGHT = 120;
 
 interface ThemeContextValue {
   theme: ThemeMode;
   isDark: boolean;
+  brandTheme: BrandTheme;
   colors: ThemeColors;
   toggleTheme: () => void;
   setTheme: (mode: ThemeMode) => void;
+  setBrandTheme: (brand: BrandTheme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
   isDark: false,
+  brandTheme: 'default',
   colors: lightTheme,
   toggleTheme: () => {},
   setTheme: () => {},
+  setBrandTheme: () => {},
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>('light');
+  const [brandTheme, setBrandThemeState] = useState<BrandTheme>('default');
   const [sweepPrevBg, setSweepPrevBg] = useState<string | null>(null);
   const sweepY = useRef(new Animated.Value(0)).current;
   const sweepOpacity = useRef(new Animated.Value(1)).current;
@@ -39,6 +45,22 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
       })
       .catch(() => {});
+    AsyncStorage.getItem(BRAND_STORAGE_KEY)
+      .then((saved) => {
+        if (saved === 'default' || saved === 'stumaa') {
+          setBrandThemeState(saved);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const setBrandTheme = useCallback((brand: BrandTheme) => {
+    setBrandThemeState(brand);
+    AsyncStorage.setItem(BRAND_STORAGE_KEY, brand).catch(() => {});
+    if (brand === 'stumaa') {
+      setThemeState('dark');
+      AsyncStorage.setItem(THEME_STORAGE_KEY, 'dark').catch(() => {});
+    }
   }, []);
 
   const triggerTopToBottomSweep = useCallback(
@@ -97,7 +119,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   }, [triggerTopToBottomSweep]);
 
-  const colors = theme === 'light' ? lightTheme : darkTheme;
+  const colors = getThemeColors(theme, brandTheme);
   const screenH = Dimensions.get('window').height || 900;
 
   return (
@@ -105,9 +127,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       value={{
         theme,
         isDark: theme === 'dark',
+        brandTheme,
         colors,
         toggleTheme,
         setTheme,
+        setBrandTheme,
       }}
     >
       <View style={styles.root}>
